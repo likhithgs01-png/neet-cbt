@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEET CBT Practice Portal — Mock Test & Analyser</title>
+  <title>BishwasMedDiaries — NEET CBT Practice Portal</title>
   <!-- KaTeX for crisp Physics & Chemistry formulas -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -12,18 +12,18 @@
   <style>
     /* ================= THEME VARIABLES ================= */
     :root[data-theme="dark"] {
-      --bg-app: #0d1117;
-      --bg-surface: #161b22;
-      --bg-card: #1f2630;
-      --bg-header: #111827;
-      --text-primary: #f0f6fc;
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #182234;
+      --bg-card-hover: #1e2b42;
+      --text-primary: #f3f4f6;
       --text-secondary: #9ca3af;
-      --border-color: #30363d;
+      --border-color: #263248;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --banner-bg: #1e293b;
+      --banner-bg: #0f172a;
       --banner-text: #f8fafc;
-      --option-hover: #263040;
+      --option-hover: #1e293b;
       --option-selected: rgba(59, 130, 246, 0.18);
       --option-selected-border: #3b82f6;
       --success: #22c55e;
@@ -32,18 +32,18 @@
       --purple: #a855f7;
     }
 
-    /* Strict Classic White Interface */
+    /* Strict Classic NTA White Mode */
     :root[data-theme="nta"] {
       --bg-app: #eef2f6;
       --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-header: #1d4e89;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #eff6ff;
       --text-primary: #111827;
       --text-secondary: #4b5563;
       --border-color: #cbd5e1;
       --accent: #0056b3;
       --accent-hover: #003f82;
-      --banner-bg: #2b579a;
+      --banner-bg: #1d4e89;
       --banner-text: #ffffff;
       --option-hover: #f1f5f9;
       --option-selected: #e0f2fe;
@@ -73,53 +73,83 @@
     .btn-outline:hover { background: var(--option-hover); }
     .btn-danger { background: #dc2626; color: #fff; }
 
-    select, input[type="text"] {
-      background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color);
-      padding: 10px 12px; border-radius: 6px; font-size: 0.95rem; width: 100%;
+    input[type="text"], input[type="search"] {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; width: 100%;
     }
 
-    /* ================= TOP NAVBAR ================= */
+    /* ================= TOP BAR ================= */
     .topbar {
       background: var(--banner-bg); color: var(--banner-text); padding: 10px 20px;
       display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color);
     }
-    .brand { font-weight: 700; font-size: 1.02rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
     .badge-mode { background: #f59e0b; color: #000; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
     .theme-toggle {
-      background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3);
       padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
 
-    /* ================= START LOBBY (PAGE 1 ONLY BRANDING) ================= */
-    .lobby-container { max-width: 760px; margin: 28px auto; padding: 0 16px; width: 100%; }
-    .group-banner {
-      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
-      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px;
-    }
-    .group-logo-box {
-      width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
-    }
-    .group-name { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
-    .group-sub { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+    /* ================= 1ST PAGE: TEST HUB (LOGO ONLY HERE) ================= */
+    .hub-container { max-width: 1060px; margin: 24px auto; padding: 0 16px 40px; width: 100%; }
 
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
-      padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    .brand-hero {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
+      padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 18px;
     }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+    .brand-left { display: flex; align-items: center; gap: 16px; }
+    .brand-logo-img {
+      width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #fff; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-tagline { font-size: 0.88rem; color: var(--text-secondary); margin-top: 3px; }
+
+    .candidate-box { min-width: 240px; flex: 0 1 290px; }
+    .candidate-box label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+
+    .hub-toolbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .search-wrap { flex: 1; min-width: 240px; max-width: 420px; }
+    .hub-stats-pills { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; }
+    .pill {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      padding: 6px 12px; border-radius: 999px; font-weight: 600; color: var(--text-secondary);
+    }
+
+    .tests-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px; margin-bottom: 22px;
+    }
+    .test-box {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .test-box:hover {
+      transform: translateY(-2px); border-color: var(--accent); background: var(--bg-card);
+    }
+    .test-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 5px; background: rgba(59,130,246,0.16); color: var(--accent); margin-bottom: 10px;
+    }
+    .test-name { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+    .test-meta { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+
     .instructions-box {
-      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px;
-      padding: 16px; margin: 18px 0; font-size: 0.9rem; line-height: 1.55;
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 18px; font-size: 0.88rem; line-height: 1.55;
     }
-    .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; }
 
     /* ================= PALETTE SHAPES ================= */
     .p-badge {
-      width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.8rem; flex-shrink: 0; position: relative;
+      width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.78rem; flex-shrink: 0; position: relative;
     }
     .st-not-visited { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; border-radius: 4px; }
     .st-not-answered { background: #ef4444; color: #fff; clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
@@ -132,7 +162,7 @@
     }
 
     /* ================= EXAM INTERFACE ================= */
-    #examScreen { display: none; flex: 1; flex-direction: column; height: calc(100vh - 48px); }
+    #examScreen { display: none; flex: 1; flex-direction: column; height: calc(100vh - 46px); }
     .exam-subbar {
       background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 8px 16px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
@@ -140,11 +170,11 @@
     .subject-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .sub-tab {
       padding: 7px 14px; border-radius: 5px; border: 1px solid var(--border-color);
-      background: var(--bg-card); color: var(--text-primary); font-weight: 600; font-size: 0.86rem; cursor: pointer;
+      background: var(--bg-card); color: var(--text-primary); font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
     .sub-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .timer-box {
-      font-family: monospace; font-size: 1.15rem; font-weight: 700; padding: 6px 14px;
+      font-family: monospace; font-size: 1.12rem; font-weight: 700; padding: 6px 14px;
       border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border-color);
     }
     .timer-low { color: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
@@ -178,7 +208,6 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
 
-    /* Right Sidebar Palette */
     .palette-pane {
       width: 310px; border-left: 1px solid var(--border-color); background: var(--bg-surface);
       display: flex; flex-direction: column; overflow: hidden;
@@ -206,6 +235,7 @@
 
     /* ================= ANALYSER & RESULTS ================= */
     #resultScreen { display: none; max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; width: 100%; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; }
     .score-hero {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0;
     }
@@ -222,7 +252,7 @@
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
     th { background: var(--bg-card); font-weight: 700; }
 
-    .review-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 14px; }
+    .review-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
     .sol-card {
       background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px;
       padding: 18px; margin-bottom: 14px;
@@ -240,14 +270,14 @@
 
     @media (max-width: 860px) {
       .exam-workspace { flex-direction: column; overflow-y: auto; }
-      #examScreen { height: auto; min-height: calc(100vh - 48px); }
+      #examScreen { height: auto; min-height: calc(100vh - 46px); }
       .palette-pane { width: 100%; border-left: none; border-top: 1px solid var(--border-color); max-height: 340px; }
     }
 
     /* ================= PRINT / MISTAKE BOOK PDF ================= */
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      .topbar, #lobbyScreen, #examScreen, .no-print { display: none !important; }
+      .topbar, #hubScreen, #examScreen, .no-print { display: none !important; }
       #resultScreen { display: block !important; max-width: 100%; margin: 0; padding: 0; }
       .sol-card { break-inside: avoid; border: 1px solid #ccc; background: #fff; color: #000; }
       .explanation-box { background: #f8fafc; color: #000; border-left: 3px solid #16a34a; }
@@ -256,70 +286,59 @@
 </head>
 <body>
 
-  <!-- TOP HEADER -->
+  <!-- TOP BAR -->
   <header class="topbar">
     <div class="brand">
-      <span>NEET CBT PRACTICE PORTAL</span>
+      <span>NEET CBT TEST HUB</span>
       <span class="badge-mode">180 Qs • 720 Marks</span>
     </div>
-    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ Switch to Classic White Mode</button>
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ NTA White Mode</button>
   </header>
 
-  <!-- ==================== 1. START LOBBY (PAGE 1 ONLY) ==================== -->
-  <main id="lobbyScreen" class="lobby-container">
-    <!-- Bishwas Group Brand Header (Visible Only on First Page) -->
-    <div class="group-banner">
-      <div class="group-logo-box" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-          <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
-        </svg>
+  <!-- ==================== 1. FIRST PAGE: TEST HUB (LOGO ONLY HERE) ==================== -->
+  <main id="hubScreen" class="hub-container">
+    <div class="brand-hero">
+      <div class="brand-left">
+        <img src="logo.png" alt="BishwasMedDiaries Logo" class="brand-logo-img" onerror="this.style.display='none';" />
+        <div>
+          <div class="brand-title">BishwasMedDiaries</div>
+          <div class="brand-tagline">NEET CBT Mock Tests • Post-Test Analyser • Mistake Book PDF</div>
+        </div>
       </div>
-      <div>
-        <div class="group-name">Bishwas Group</div>
-        <div class="group-sub">NEET CBT Practice &amp; Smart Error Analysis</div>
+      <div class="candidate-box">
+        <label for="candidateName">Candidate Name</label>
+        <input type="text" id="candidateName" placeholder="Enter your name" />
       </div>
     </div>
 
-    <div class="card">
-      <h2 style="margin-bottom: 6px;">NEET UG Mock Test Portal</h2>
-      <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 20px;">
-        CBT exam interface with per-question time tracking, friendly post-test diagnosis &amp; 1-click Mistake Book PDF.
-      </p>
-
-      <div class="form-group">
-        <label for="candidateName">Candidate Name (Appears on Scorecard &amp; Mistake PDF)</label>
-        <input type="text" id="candidateName" placeholder="Enter your name" />
+    <div class="hub-toolbar">
+      <div class="search-wrap">
+        <input type="search" id="testSearch" placeholder="Search test by name..." oninput="renderTestBoxes()" />
       </div>
+      <div class="hub-stats-pills" id="hubStats"></div>
+    </div>
 
-      <div class="form-group">
-        <label for="testSelector">Select Mock Test Paper</label>
-        <select id="testSelector"></select>
+    <!-- Test Boxes Grid -->
+    <div class="tests-grid" id="testsGrid"></div>
+
+    <!-- Pattern & Palette Key -->
+    <div class="instructions-box">
+      <strong>NEET CBT Pattern &amp; Question Palette Legend:</strong>
+      <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+        <li><strong>Subjects:</strong> Physics (1–45), Chemistry (46–90), Botany (91–135), Zoology (136–180).</li>
+        <li><strong>Marking:</strong> <strong>+4</strong> Correct, <strong>-1</strong> Incorrect, <strong>0</strong> Unattempted. Timer auto-submits at 00:00.</li>
+      </ul>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="p-badge st-not-visited">1</span> Not Visited</div>
+        <div class="legend-item"><span class="p-badge st-not-answered">2</span> Not Answered</div>
+        <div class="legend-item"><span class="p-badge st-answered">3</span> Answered</div>
+        <div class="legend-item"><span class="p-badge st-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered &amp; Marked (Evaluated)</div>
       </div>
-
-      <div class="instructions-box">
-        <strong>Exam Pattern &amp; Instructions:</strong>
-        <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
-          <li><strong>Subjects:</strong> Physics (45), Chemistry (45), Botany (45), Zoology (45) — Total 180 Questions.</li>
-          <li><strong>Duration:</strong> 180 Minutes (3 Hours). Auto-submits when the clock hits 00:00.</li>
-          <li><strong>Marking Scheme:</strong> <strong>+4</strong> for correct answer, <strong>-1</strong> for wrong answer, <strong>0</strong> for unattempted.</li>
-        </ul>
-        <div class="legend-grid">
-          <div class="legend-item"><span class="p-badge st-not-visited">1</span> Not Visited</div>
-          <div class="legend-item"><span class="p-badge st-not-answered">2</span> Not Answered</div>
-          <div class="legend-item"><span class="p-badge st-answered">3</span> Answered</div>
-          <div class="legend-item"><span class="p-badge st-marked">4</span> Marked for Review</div>
-          <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered &amp; Marked (Evaluated)</div>
-        </div>
-      </div>
-
-      <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 13px; font-size: 1rem;" onclick="startExam()">
-        I am Ready to Begin Test →
-      </button>
     </div>
   </main>
 
-  <!-- ==================== 2. EXAM SCREEN ==================== -->
+  <!-- ==================== 2. EXAM SCREEN (NO LOGO, CLEAN CBT) ==================== -->
   <section id="examScreen">
     <div class="exam-subbar">
       <div class="subject-tabs" id="subjectTabs">
@@ -335,7 +354,6 @@
     </div>
 
     <div class="exam-workspace">
-      <!-- Left Question Pane -->
       <div class="question-pane">
         <div class="q-header">
           <span id="qNumberLabel">Question 1 of 180 • Physics</span>
@@ -361,13 +379,12 @@
         </div>
       </div>
 
-      <!-- Right Question Palette -->
       <aside class="palette-pane">
         <div class="candidate-strip">
-          <div class="avatar" id="avatarInitial">N</div>
+          <div class="avatar" id="avatarInitial">B</div>
           <div>
             <div style="font-weight:700;" id="displayCandidateName">NEET Aspirant</div>
-            <div style="font-size:0.75rem; color:var(--text-secondary);">NEET UG CBT Mode</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">NEET CBT Mode</div>
           </div>
         </div>
 
@@ -379,7 +396,7 @@
         </div>
 
         <div class="palette-grid-wrap">
-          <div style="font-size:0.8rem; font-weight:700; margin-bottom:8px; color:var(--text-secondary);" id="paletteSubHeading">
+          <div style="font-size:0.8rem; font-weight:700; margin-bottom:8px; color:var(--text-secondary);">
             Question Palette
           </div>
           <div class="palette-grid" id="paletteGrid"></div>
@@ -404,17 +421,13 @@
       <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="downloadMistakePDF()">📄 Save Mistake Book PDF</button>
         <button class="btn btn-success" onclick="copyTelegramSummary()">📋 Copy Score for Telegram</button>
-        <button class="btn btn-outline" onclick="location.reload()">↻ Take Another Test</button>
+        <button class="btn btn-outline" onclick="location.reload()">↻ Back to Test Hub</button>
       </div>
     </div>
 
-    <!-- Hero KPI Cards -->
     <div class="score-hero" id="scoreHeroCards"></div>
-
-    <!-- Friendly Mentor Diagnosis -->
     <div class="mentor-box" id="mentorDiagnosis"></div>
 
-    <!-- Subject Breakdown Table -->
     <div class="card" style="overflow-x:auto; margin-bottom:22px;">
       <h3 style="margin-bottom:8px;">Subject-Wise Breakdown &amp; Pacing</h3>
       <table>
@@ -433,7 +446,6 @@
       </table>
     </div>
 
-    <!-- Detailed Solutions & Mistake Review -->
     <div class="no-print">
       <h3>Detailed Solutions &amp; Mistake Review</h3>
       <div class="review-controls">
@@ -447,7 +459,7 @@
     <div id="solutionsContainer"></div>
   </section>
 
-  <!-- ==================== TEST REGISTRY (PASTE NEW TESTS HERE) ==================== -->
+  <!-- ==================== TEST REGISTRY (PASTE 1 LINE PER NEW TEST) ==================== -->
   <script>
     window.NEET_TESTS = [];
   </script>
@@ -457,41 +469,77 @@
   <!-- === PASTE NEW TEST SCRIPT TAGS ABOVE THIS LINE === -->
 
   <script>
-    /* ================= STATE & INITIALIZATION ================= */
     let activeTest = null;
     let questions = [];
     let currentIdx = 0;
-    let responses = [];      // null or 0,1,2,3
-    let statuses = [];       // 'not_visited', 'not_answered', 'answered', 'marked', 'marked_answered'
-    let timeSpent = [];      // seconds per question
+    let responses = [];
+    let statuses = [];
+    let timeSpent = [];
     let qStartTimestamp = null;
     let totalSecondsLeft = 180 * 60;
     let timerInterval = null;
     let candidateName = "NEET Aspirant";
+    let analysisCache = null;
 
     window.addEventListener("DOMContentLoaded", () => {
-      const sel = document.getElementById("testSelector");
-      if (!window.NEET_TESTS || window.NEET_TESTS.length === 0) {
-        sel.innerHTML = `<option value="">No tests found in tests/ folder</option>`;
+      renderTestBoxes();
+    });
+
+    function renderTestBoxes() {
+      const grid = document.getElementById("testsGrid");
+      const statsEl = document.getElementById("hubStats");
+      const query = (document.getElementById("testSearch")?.value || "").trim().toLowerCase();
+      const allTests = window.NEET_TESTS || [];
+
+      const totalQs = allTests.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
+      statsEl.innerHTML = `
+        <span class="pill">📚 ${allTests.length} Tests Available</span>
+        <span class="pill">❓ ${totalQs} Total Questions</span>
+      `;
+
+      const filtered = allTests
+        .map((t, realIdx) => ({ test: t, realIdx }))
+        .filter(({ test }) => !query || (test.title || "").toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No matching test boxes found.</div>`;
         return;
       }
-      window.NEET_TESTS.forEach((t, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `${t.title} (${t.questions.length} Qs • ${t.durationMinutes || 180} Mins)`;
-        sel.appendChild(opt);
+
+      grid.innerHTML = "";
+      filtered.forEach(({ test, realIdx }) => {
+        const qCount = test.questions?.length || 0;
+        const mins = test.durationMinutes || 180;
+        const maxMarks = qCount * 4;
+        const box = document.createElement("div");
+        box.className = "test-box";
+        box.innerHTML = `
+          <div>
+            <span class="test-tag">NEET CBT TEST</span>
+            <div class="test-name">${test.title}</div>
+            <div class="test-meta">
+              <span>❓ ${qCount} Qs</span>
+              <span>🏆 ${maxMarks} Marks</span>
+              <span>⏱️ ${mins} Mins</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="startExam(${realIdx})">
+            Start Test →
+          </button>
+        `;
+        grid.appendChild(box);
       });
-    });
+    }
 
     function toggleTheme() {
       const root = document.documentElement;
       const btn = document.getElementById("themeToggleBtn");
       if (root.getAttribute("data-theme") === "dark") {
         root.setAttribute("data-theme", "nta");
-        btn.textContent = "🌙 Switch to Dark Mode";
+        btn.textContent = "🌙 Dark Mode";
       } else {
         root.setAttribute("data-theme", "dark");
-        btn.textContent = "☀️ Switch to Classic White Mode";
+        btn.textContent = "☀️ NTA White Mode";
       }
     }
 
@@ -503,15 +551,13 @@
       return "Zoology";
     }
 
-    /* ================= START EXAM ================= */
-    function startExam() {
-      const selIdx = document.getElementById("testSelector").value;
-      if (selIdx === "") return alert("Please select a test first.");
-      activeTest = window.NEET_TESTS[Number(selIdx)];
-      questions = activeTest.questions;
+    function startExam(testIdx) {
+      activeTest = window.NEET_TESTS[testIdx];
+      if (!activeTest) return;
+      questions = activeTest.questions || [];
 
       const nameInput = document.getElementById("candidateName").value.trim();
-      if (nameInput) candidateName = nameInput;
+      candidateName = nameInput || "NEET Aspirant";
 
       document.getElementById("displayCandidateName").textContent = candidateName;
       document.getElementById("avatarInitial").textContent = candidateName.charAt(0).toUpperCase();
@@ -523,7 +569,7 @@
       timeSpent = new Array(n).fill(0);
       totalSecondsLeft = (activeTest.durationMinutes || 180) * 60;
 
-      document.getElementById("lobbyScreen").style.display = "none";
+      document.getElementById("hubScreen").style.display = "none";
       document.getElementById("examScreen").style.display = "flex";
 
       buildPalette();
@@ -553,7 +599,6 @@
       if (totalSecondsLeft <= 600) el.classList.add("timer-low");
     }
 
-    /* ================= QUESTION NAVIGATION & TIME TRACKING ================= */
     function recordTimeOnCurrent() {
       if (qStartTimestamp !== null) {
         const elapsed = Math.round((Date.now() - qStartTimestamp) / 1000);
@@ -642,7 +687,6 @@
       if (firstIdx !== -1) loadQuestion(firstIdx);
     }
 
-    /* ================= PALETTE RENDERING ================= */
     function buildPalette() {
       const grid = document.getElementById("paletteGrid");
       grid.innerHTML = "";
@@ -681,9 +725,6 @@
         finishExam();
       }
     }
-
-    /* ================= POST-TEST ANALYSER ================= */
-    let analysisCache = null;
 
     function finishExam() {
       recordTimeOnCurrent();
@@ -731,7 +772,7 @@
       analysisCache = { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats };
 
       document.getElementById("resHeaderTitle").textContent = `${candidateName} — ${activeTest.title}`;
-      document.getElementById("resSubTitle").textContent = `Completed on ${new Date().toLocaleDateString('en-IN')} • Total Time Used: ${formatSec(totalTime)}`;
+      document.getElementById("resSubTitle").textContent = `BishwasMedDiaries • ${new Date().toLocaleDateString('en-IN')} • Time Used: ${formatSec(totalTime)}`;
 
       document.getElementById("scoreHeroCards").innerHTML = `
         <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.85rem;">NET SCORE</div><div class="stat-val" style="color:var(--accent)">${netScore} <span style="font-size:1rem;color:var(--text-secondary)">/ ${maxMarks}</span></div></div>
@@ -741,15 +782,15 @@
       `;
 
       let mentorLines = [];
-      if (accuracy >= 85) mentorLines.push(`🔥 <strong>Sharp accuracy (${accuracy}%)!</strong> Your conceptual clarity is solid—now focus on pushing attempt volume safely.`);
-      else if (accuracy >= 70) mentorLines.push(`👍 <strong>Decent foundation (${accuracy}% accuracy)</strong>, but <strong>${totalWrong} negatives</strong> pulled your score down by ${totalWrong} marks.`);
-      else mentorLines.push(`⚠️ <strong>Guesswork alert (${accuracy}% accuracy):</strong> You lost <strong>${totalWrong} marks</strong> to negative marking. Skip doubtful questions in Round 1.`);
+      if (accuracy >= 85) mentorLines.push(`🔥 <strong>Sharp accuracy (${accuracy}%)!</strong> Conceptual clarity looks strong—focus on building steady speed without forcing guesses.`);
+      else if (accuracy >= 70) mentorLines.push(`👍 <strong>Solid base (${accuracy}% accuracy)</strong>, though <strong>${totalWrong} wrong answers</strong> cost ${totalWrong} marks.`);
+      else mentorLines.push(`⚠️ <strong>Negative marking alert (${accuracy}% accuracy):</strong> You lost <strong>${totalWrong} marks</strong> to wrong attempts. Skip doubtful ones in Round 1.`);
 
-      if (overtimeTraps > 0) mentorLines.push(`⏱️ <strong>Overtime Traps:</strong> You spent over 90 seconds on <strong>${overtimeTraps} questions</strong> and still got them wrong. Practice the 60-second rule: if stuck, mark &amp; move on.`);
-      if (sillyMistakes > 0) mentorLines.push(`⚡ <strong>Rushed Errors:</strong> <strong>${sillyMistakes} questions</strong> were answered in under 15 seconds and went wrong—watch out for "NOT / INCORRECT" keywords in NCERT lines.`);
+      if (overtimeTraps > 0) mentorLines.push(`⏱️ <strong>Overtime Traps:</strong> You spent &gt;90s on <strong>${overtimeTraps} wrong questions</strong>. Move on fast when a question stalls.`);
+      if (sillyMistakes > 0) mentorLines.push(`⚡ <strong>Rushed Errors:</strong> <strong>${sillyMistakes} wrong questions</strong> took &lt;15s—slow down on <em>NOT / INCORRECT / EXCEPT</em> words.`);
 
       const bioTime = (subStats["Botany"]?.time || 0) + (subStats["Zoology"]?.time || 0);
-      if (bioTime > 55 * 60) mentorLines.push(`🧬 <strong>Biology Pacing:</strong> Bio took <strong>${Math.round(bioTime/60)} mins</strong>. Aim to wrap Botany + Zoology under 45–50 mins so Physics gets breathing room.`);
+      if (bioTime > 55 * 60) mentorLines.push(`🧬 <strong>Bio Pacing:</strong> Biology took <strong>${Math.round(bioTime/60)} mins</strong>. Try keeping Bio around 45–50 mins for Physics.`);
 
       document.getElementById("mentorDiagnosis").innerHTML = `<strong>🩺 Friendly Post-Test Diagnosis:</strong><br><div style="margin-top:6px;">${mentorLines.join("<br>")}</div>`;
 
@@ -784,7 +825,6 @@
         const userAns = responses[idx];
         const isCorrect = userAns === q.answer;
         const isWrong = userAns !== null && !isCorrect;
-        const isSkip = userAns === null;
         const isTrap = isWrong && timeSpent[idx] > 90;
 
         if (filterMode === "mistakes" && isCorrect) return;
@@ -840,7 +880,7 @@
       if (!analysisCache) return;
       const { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats } = analysisCache;
       const text = [
-        `📊 *NEET CBT Scorecard*`,
+        `📊 *BishwasMedDiaries — NEET CBT Scorecard*`,
         `👤 *Name:* ${candidateName}`,
         `📝 *Test:* ${activeTest.title}`,
         `🏆 *Score:* *${netScore} / ${maxMarks}* (${accuracy}% Accuracy)`,
