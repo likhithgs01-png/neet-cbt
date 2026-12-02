@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET CBT Portal — NTA Style Mock Test & Analyser</title>
+  <!-- KaTeX for crisp Physics & Chemistry formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* ================= THEME VARIABLES ================= */
+    :root[data-theme="dark"] {
+      --bg-app: #0d1117;
+      --bg-surface: #161b22;
+      --bg-card: #1f2630;
+      --bg-header: #111827;
+      --text-primary: #f0f6fc;
+      --text-secondary: #9ca3af;
+      --border-color: #30363d;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --nta-banner: #1e293b;
+      --nta-banner-text: #f8fafc;
+      --option-hover: #263040;
+      --option-selected: rgba(59, 130, 246, 0.18);
+      --option-selected-border: #3b82f6;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #a855f7;
+    }
+
+    /* Strict Classic NTA White Interface */
+    :root[data-theme="nta"] {
+      --bg-app: #eef2f6;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-header: #1d4e89;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border-color: #cbd5e1;
+      --accent: #0056b3;
+      --accent-hover: #003f82;
+      --nta-banner: #2b579a;
+      --nta-banner-text: #ffffff;
+      --option-hover: #f1f5f9;
+      --option-selected: #e0f2fe;
+      --option-selected-border: #0284c7;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7e22ce;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg-app); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ================= BUTTONS & INPUTS ================= */
+    .btn {
+      padding: 9px 16px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-purple { background: #7e22ce; color: #fff; }
+    .btn-purple:hover { background: #6b21a8; }
+    .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
+    .btn-outline:hover { background: var(--option-hover); }
+    .btn-danger { background: #dc2626; color: #fff; }
+
+    select, input[type="text"] {
+      background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color);
+      padding: 10px 12px; border-radius: 6px; font-size: 0.95rem; width: 100%;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .topbar {
+      background: var(--nta-banner); color: var(--nta-banner-text); padding: 10px 20px;
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color);
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
+    .badge-nta { background: #f59e0b; color: #000; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
+    .theme-toggle {
+      background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* ================= START LOBBY ================= */
+    .lobby-container { max-width: 760px; margin: 36px auto; padding: 0 16px; width: 100%; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+    .instructions-box {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 16px; margin: 18px 0; font-size: 0.9rem; line-height: 1.55;
+    }
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }
+
+    /* ================= NTA PALETTE SHAPES ================= */
+    .p-badge {
+      width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.8rem; flex-shrink: 0; position: relative;
+    }
+    .st-not-visited { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; border-radius: 4px; }
+    .st-not-answered { background: #ef4444; color: #fff; clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
+    .st-answered { background: #22c55e; color: #fff; clip-path: polygon(0 28%, 50% 0, 100% 28%, 100% 100%, 0 100%); }
+    .st-marked { background: #9333ea; color: #fff; border-radius: 50%; }
+    .st-marked-answered { background: #9333ea; color: #fff; border-radius: 50%; }
+    .st-marked-answered::after {
+      content: "✓"; position: absolute; bottom: -2px; right: -2px; background: #22c55e; color: #fff;
+      font-size: 9px; width: 13px; height: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ================= EXAM INTERFACE ================= */
+    #examScreen { display: none; flex: 1; flex-direction: column; height: calc(100vh - 48px); }
+    .exam-subbar {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 8px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .subject-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sub-tab {
+      padding: 7px 14px; border-radius: 5px; border: 1px solid var(--border-color);
+      background: var(--bg-card); color: var(--text-primary); font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    .sub-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .timer-box {
+      font-family: monospace; font-size: 1.15rem; font-weight: 700; padding: 6px 14px;
+      border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border-color);
+    }
+    .timer-low { color: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.6; } }
+
+    .exam-workspace { display: flex; flex: 1; overflow: hidden; }
+    .question-pane { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .q-header {
+      padding: 10px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-surface);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 600;
+    }
+    .q-scroll { flex: 1; overflow-y: auto; padding: 20px; }
+    .q-text { font-size: 1.05rem; line-height: 1.65; margin-bottom: 18px; }
+    .q-img { max-width: 100%; max-height: 260px; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border-color); display: block; }
+
+    .options-list { display: flex; flex-direction: column; gap: 11px; max-width: 820px; }
+    .option-card {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-surface); cursor: pointer; transition: 0.12s;
+    }
+    .option-card:hover { background: var(--option-hover); }
+    .option-card.selected { background: var(--option-selected); border-color: var(--option-selected-border); }
+    .opt-radio {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--text-secondary);
+      display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .option-card.selected .opt-radio { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .q-footer {
+      padding: 12px 20px; border-top: 1px solid var(--border-color); background: var(--bg-surface);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Right Sidebar Palette */
+    .palette-pane {
+      width: 310px; border-left: 1px solid var(--border-color); background: var(--bg-surface);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .candidate-strip {
+      padding: 10px 14px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px;
+      background: var(--bg-card); font-size: 0.88rem;
+    }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+    .palette-legend {
+      padding: 10px 12px; border-bottom: 1px solid var(--border-color); display: grid;
+      grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.76rem;
+    }
+    .palette-grid-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .pal-btn {
+      height: 36px; border: none; cursor: pointer; font-weight: 700; font-size: 0.84rem;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .pal-btn.current-q { outline: 2.5px solid var(--warning); outline-offset: 2px; }
+    .palette-footer { padding: 12px; border-top: 1px solid var(--border-color); }
+
+    /* ================= ANALYSER & RESULTS ================= */
+    #resultScreen { display: none; max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; width: 100%; }
+    .score-hero {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0;
+    }
+    .stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px;
+    }
+    .stat-val { font-size: 1.75rem; font-weight: 800; margin-top: 4px; }
+    .mentor-box {
+      background: var(--bg-surface); border-left: 4px solid var(--accent); border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+      border-radius: 8px; padding: 18px; margin-bottom: 20px; line-height: 1.6;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th { background: var(--bg-card); font-weight: 700; }
+
+    .review-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 14px; }
+    .sol-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .sol-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.83rem; margin-bottom: 10px; }
+    .tag { padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.76rem; }
+    .tag-correct { background: rgba(34,197,94,0.18); color: #22c55e; }
+    .tag-wrong { background: rgba(239,68,68,0.18); color: #ef4444; }
+    .tag-skip { background: rgba(148,163,184,0.2); color: var(--text-secondary); }
+    .tag-trap { background: rgba(245,158,11,0.2); color: #f59e0b; }
+    .explanation-box {
+      margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--bg-card);
+      border-left: 3px solid var(--success); font-size: 0.92rem; line-height: 1.55;
+    }
+
+    @media (max-width: 860px) {
+      .exam-workspace { flex-direction: column; overflow-y: auto; }
+      #examScreen { height: auto; min-height: calc(100vh - 48px); }
+      .palette-pane { width: 100%; border-left: none; border-top: 1px solid var(--border-color); max-height: 340px; }
+    }
+
+    /* ================= PRINT / MISTAKE BOOK PDF ================= */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, #lobbyScreen, #examScreen, .no-print { display: none !important; }
+      #resultScreen { display: block !important; max-width: 100%; margin: 0; padding: 0; }
+      .sol-card { break-inside: avoid; border: 1px solid #ccc; background: #fff; color: #000; }
+      .explanation-box { background: #f8fafc; color: #000; border-left: 3px solid #16a34a; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span>NATIONAL TESTING AGENCY — NEET CBT</span>
+      <span class="badge-nta">180 Qs • 720 Marks</span>
+    </div>
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ Switch to NTA White Mode</button>
+  </header>
+
+  <!-- ==================== 1. START LOBBY ==================== -->
+  <main id="lobbyScreen" class="lobby-container">
+    <div class="card">
+      <h2 style="margin-bottom: 6px;">NEET UG Mock Test Portal</h2>
+      <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 20px;">
+        Real NTA CBT environment with per-question time tracking, friendly post-test diagnosis & 1-click Mistake Book PDF.
+      </p>
+
+      <div class="form-group">
+        <label for="candidateName">Candidate Name (Appears on Scorecard & Mistake PDF)</label>
+        <input type="text" id="candidateName" placeholder="Enter your name (e.g., Likhith)" />
+      </div>
+
+      <div class="form-group">
+        <label for="testSelector">Select Mock Test Paper</label>
+        <select id="testSelector"></select>
+      </div>
+
+      <div class="instructions-box">
+        <strong>Exam Pattern & Instructions:</strong>
+        <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
+          <li><strong>Subjects:</strong> Physics (45), Chemistry (45), Botany (45), Zoology (45) — Total 180 Questions.</li>
+          <li><strong>Duration:</strong> 180 Minutes (3 Hours). Auto-submits when the clock hits 00:00.</li>
+          <li><strong>Marking Scheme:</strong> <strong>+4</strong> for correct answer, <strong>-1</strong> for wrong answer, <strong>0</strong> for unattempted.</li>
+        </ul>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="p-badge st-not-visited">1</span> Not Visited</div>
+          <div class="legend-item"><span class="p-badge st-not-answered">2</span> Not Answered</div>
+          <div class="legend-item"><span class="p-badge st-answered">3</span> Answered</div>
+          <div class="legend-item"><span class="p-badge st-marked">4</span> Marked for Review</div>
+          <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered & Marked (Evaluated)</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 13px; font-size: 1rem;" onclick="startExam()">
+        I am Ready to Begin Test →
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 2. EXAM SCREEN ==================== -->
+  <section id="examScreen">
+    <div class="exam-subbar">
+      <div class="subject-tabs" id="subjectTabs">
+        <button class="sub-tab active" data-sub="Physics" onclick="jumpSubject('Physics')">Physics (1-45)</button>
+        <button class="sub-tab" data-sub="Chemistry" onclick="jumpSubject('Chemistry')">Chemistry (46-90)</button>
+        <button class="sub-tab" data-sub="Botany" onclick="jumpSubject('Botany')">Botany (91-135)</button>
+        <button class="sub-tab" data-sub="Zoology" onclick="jumpSubject('Zoology')">Zoology (136-180)</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:0.84rem; color:var(--text-secondary);" id="testTitleBanner"></span>
+        <div class="timer-box" id="examTimer">03:00:00</div>
+      </div>
+    </div>
+
+    <div class="exam-workspace">
+      <!-- Left Question Pane -->
+      <div class="question-pane">
+        <div class="q-header">
+          <span id="qNumberLabel">Question 1 of 180 • Physics</span>
+          <span>Marks: <strong style="color:var(--success)">+4</strong> / <strong style="color:var(--danger)">-1</strong></span>
+        </div>
+
+        <div class="q-scroll" id="questionArea">
+          <div class="q-text" id="qText"></div>
+          <img id="qImage" class="q-img" style="display:none;" alt="Question Diagram" />
+          <div class="options-list" id="optionsContainer"></div>
+        </div>
+
+        <div class="q-footer">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-success" onclick="saveAndNext()">Save & Next</button>
+            <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+            <button class="btn btn-purple" onclick="markReviewAndNext()">Mark for Review & Next</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" onclick="navigateRelative(-1)">← Previous</button>
+            <button class="btn btn-primary" onclick="navigateRelative(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Question Palette -->
+      <aside class="palette-pane">
+        <div class="candidate-strip">
+          <div class="avatar" id="avatarInitial">N</div>
+          <div>
+            <div style="font-weight:700;" id="displayCandidateName">NEET Aspirant</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">NEET UG CBT Mode</div>
+          </div>
+        </div>
+
+        <div class="palette-legend">
+          <div class="legend-item"><span class="p-badge st-answered" id="cntAns">0</span> Answered</div>
+          <div class="legend-item"><span class="p-badge st-not-answered" id="cntNotAns">0</span> Not Answered</div>
+          <div class="legend-item"><span class="p-badge st-not-visited" id="cntNotVis">180</span> Not Visited</div>
+          <div class="legend-item"><span class="p-badge st-marked" id="cntMarked">0</span> Marked</div>
+        </div>
+
+        <div class="palette-grid-wrap">
+          <div style="font-size:0.8rem; font-weight:700; margin-bottom:8px; color:var(--text-secondary);" id="paletteSubHeading">
+            Question Palette
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="palette-footer">
+          <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="confirmSubmit()">
+            Submit Test
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. POST-TEST ANALYSER ==================== -->
+  <section id="resultScreen">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 id="resHeaderTitle">Performance Analysis Report</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;" id="resSubTitle"></p>
+      </div>
+      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="downloadMistakePDF()">📄 Save Mistake Book PDF</button>
+        <button class="btn btn-success" onclick="copyTelegramSummary()">📋 Copy Score for Telegram</button>
+        <button class="btn btn-outline" onclick="location.reload()">↻ Take Another Test</button>
+      </div>
+    </div>
+
+    <!-- Hero KPI Cards -->
+    <div class="score-hero" id="scoreHeroCards"></div>
+
+    <!-- Friendly Mentor Diagnosis -->
+    <div class="mentor-box" id="mentorDiagnosis"></div>
+
+    <!-- Subject Breakdown Table -->
+    <div class="card" style="overflow-x:auto; margin-bottom:22px;">
+      <h3 style="margin-bottom:8px;">Subject-Wise Breakdown & Pacing</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Attempted</th>
+            <th>Correct (+4)</th>
+            <th>Wrong (-1)</th>
+            <th>Net Score</th>
+            <th>Accuracy</th>
+            <th>Time Spent</th>
+          </tr>
+        </thead>
+        <tbody id="subjectTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Detailed Solutions & Mistake Review -->
+    <div class="no-print">
+      <h3>Detailed Solutions & Mistake Review</h3>
+      <div class="review-controls">
+        <button class="btn btn-primary" onclick="renderSolutions('mistakes')">Wrong + Skipped (Mistake Book)</button>
+        <button class="btn btn-outline" onclick="renderSolutions('wrong')">Wrong Only</button>
+        <button class="btn btn-outline" onclick="renderSolutions('traps')">⏱️ Time Traps (&gt;90s Wrong)</button>
+        <button class="btn btn-outline" onclick="renderSolutions('all')">All Questions</button>
+      </div>
+    </div>
+
+    <div id="solutionsContainer"></div>
+  </section>
+
+  <!-- ==================== TEST REGISTRY (PASTE NEW TESTS HERE) ==================== -->
+  <script>
+    window.NEET_TESTS = [];
+  </script>
+
+  <!-- === PASTE NEW TEST SCRIPT TAGS BELOW THIS LINE === -->
+  <script src="tests/demo-neet-test.js"></script>
+  <!-- === PASTE NEW TEST SCRIPT TAGS ABOVE THIS LINE === -->
+
+  <script>
+    /* ================= STATE & INITIALIZATION ================= */
+    let activeTest = null;
+    let questions = [];
+    let currentIdx = 0;
+    let responses = [];      // null or 0,1,2,3
+    let statuses = [];       // 'not_visited', 'not_answered', 'answered', 'marked', 'marked_answered'
+    let timeSpent = [];      // seconds per question
+    let qStartTimestamp = null;
+    let totalSecondsLeft = 180 * 60;
+    let timerInterval = null;
+    let candidateName = "NEET Aspirant";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const sel = document.getElementById("testSelector");
+      if (!window.NEET_TESTS || window.NEET_TESTS.length === 0) {
+        sel.innerHTML = `<option value="">No tests found in tests/ folder</option>`;
+        return;
+      }
+      window.NEET_TESTS.forEach((t, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${t.title} (${t.questions.length} Qs • ${t.durationMinutes || 180} Mins)`;
+        sel.appendChild(opt);
+      });
+    });
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggleBtn");
+      if (root.getAttribute("data-theme") === "dark") {
+        root.setAttribute("data-theme", "nta");
+        btn.textContent = "🌙 Switch to Dark Mode";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        btn.textContent = "☀️ Switch to NTA White Mode";
+      }
+    }
+
+    function getSubjectForIndex(idx, qObj) {
+      if (qObj && qObj.subject) return qObj.subject;
+      if (idx < 45) return "Physics";
+      if (idx < 90) return "Chemistry";
+      if (idx < 135) return "Botany";
+      return "Zoology";
+    }
+
+    /* ================= START EXAM ================= */
+    function startExam() {
+      const selIdx = document.getElementById("testSelector").value;
+      if (selIdx === "") return alert("Please select a test first.");
+      activeTest = window.NEET_TESTS[Number(selIdx)];
+      questions = activeTest.questions;
+
+      const nameInput = document.getElementById("candidateName").value.trim();
+      if (nameInput) candidateName = nameInput;
+
+      document.getElementById("displayCandidateName").textContent = candidateName;
+      document.getElementById("avatarInitial").textContent = candidateName.charAt(0).toUpperCase();
+      document.getElementById("testTitleBanner").textContent = activeTest.title;
+
+      const n = questions.length;
+      responses = new Array(n).fill(null);
+      statuses = new Array(n).fill("not_visited");
+      timeSpent = new Array(n).fill(0);
+      totalSecondsLeft = (activeTest.durationMinutes || 180) * 60;
+
+      document.getElementById("lobbyScreen").style.display = "none";
+      document.getElementById("examScreen").style.display = "flex";
+
+      buildPalette();
+      loadQuestion(0);
+      startClock();
+    }
+
+    function startClock() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        totalSecondsLeft--;
+        updateTimerDisplay();
+        if (totalSecondsLeft <= 0) {
+          clearInterval(timerInterval);
+          alert("Time is up! Your test is being submitted automatically.");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const hrs = Math.floor(totalSecondsLeft / 3600);
+      const mins = Math.floor((totalSecondsLeft % 3600) / 60);
+      const secs = totalSecondsLeft % 60;
+      const el = document.getElementById("examTimer");
+      el.textContent = `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+      if (totalSecondsLeft <= 600) el.classList.add("timer-low");
+    }
+
+    /* ================= QUESTION NAVIGATION & TIME TRACKING ================= */
+    function recordTimeOnCurrent() {
+      if (qStartTimestamp !== null) {
+        const elapsed = Math.round((Date.now() - qStartTimestamp) / 1000);
+        timeSpent[currentIdx] += elapsed;
+      }
+      qStartTimestamp = Date.now();
+    }
+
+    function loadQuestion(idx) {
+      recordTimeOnCurrent();
+      currentIdx = idx;
+      if (statuses[idx] === "not_visited") {
+        statuses[idx] = "not_answered";
+      }
+
+      const q = questions[idx];
+      const subj = getSubjectForIndex(idx, q);
+      document.getElementById("qNumberLabel").textContent = `Question ${idx + 1} of ${questions.length} • ${subj}`;
+      document.getElementById("qText").innerHTML = q.question;
+
+      const imgEl = document.getElementById("qImage");
+      if (q.image) {
+        imgEl.src = q.image;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
+
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      q.options.forEach((optText, oIdx) => {
+        const div = document.createElement("div");
+        div.className = "option-card" + (responses[idx] === oIdx ? " selected" : "");
+        div.onclick = () => selectOption(oIdx);
+        div.innerHTML = `<div class="opt-radio">${labels[oIdx]}</div><div>${optText}</div>`;
+        optContainer.appendChild(div);
+      });
+
+      // Highlight active subject tab
+      document.querySelectorAll(".sub-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sub === subj);
+      });
+
+      updatePaletteUI();
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById("questionArea"), {
+          delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
+        });
+      }
+    }
+
+    function selectOption(oIdx) {
+      responses[currentIdx] = oIdx;
+      document.querySelectorAll(".option-card").forEach((card, i) => {
+        card.classList.toggle("selected", i === oIdx);
+      });
+    }
+
+    function saveAndNext() {
+      statuses[currentIdx] = responses[currentIdx] !== null ? "answered" : "not_answered";
+      navigateRelative(1);
+    }
+
+    function clearResponse() {
+      responses[currentIdx] = null;
+      statuses[currentIdx] = "not_answered";
+      loadQuestion(currentIdx);
+    }
+
+    function markReviewAndNext() {
+      statuses[currentIdx] = responses[currentIdx] !== null ? "marked_answered" : "marked";
+      navigateRelative(1);
+    }
+
+    function navigateRelative(step) {
+      const next = currentIdx + step;
+      if (next >= 0 && next < questions.length) {
+        loadQuestion(next);
+      } else {
+        updatePaletteUI();
+      }
+    }
+
+    function jumpSubject(subName) {
+      const firstIdx = questions.findIndex((q, i) => getSubjectForIndex(i, q) === subName);
+      if (firstIdx !== -1) loadQuestion(firstIdx);
+    }
+
+    /* ================= PALETTE RENDERING ================= */
+    function buildPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "pal-btn st-not-visited";
+        btn.textContent = idx + 1;
+        btn.id = `pal-${idx}`;
+        btn.onclick = () => loadQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePaletteUI() {
+      let ans = 0, notAns = 0, notVis = 0, marked = 0;
+      statuses.forEach((st, idx) => {
+        const btn = document.getElementById(`pal-${idx}`);
+        btn.className = "pal-btn";
+        if (st === "not_visited") { btn.classList.add("st-not-visited"); notVis++; }
+        else if (st === "not_answered") { btn.classList.add("st-not-answered"); notAns++; }
+        else if (st === "answered") { btn.classList.add("st-answered"); ans++; }
+        else if (st === "marked") { btn.classList.add("st-marked"); marked++; }
+        else if (st === "marked_answered") { btn.classList.add("st-marked-answered"); marked++; ans++; }
+
+        if (idx === currentIdx) btn.classList.add("current-q");
+      });
+      document.getElementById("cntAns").textContent = ans;
+      document.getElementById("cntNotAns").textContent = notAns;
+      document.getElementById("cntNotVis").textContent = notVis;
+      document.getElementById("cntMarked").textContent = marked;
+    }
+
+    function confirmSubmit() {
+      const answeredCount = responses.filter(r => r !== null).length;
+      if (confirm(`Submit test now?\nAnswered: ${answeredCount} / ${questions.length}\nUnattempted: ${questions.length - answeredCount}`)) {
+        finishExam();
+      }
+    }
+
+    /* ================= POST-TEST ANALYSER ================= */
+    let analysisCache = null;
+
+    function finishExam() {
+      recordTimeOnCurrent();
+      clearInterval(timerInterval);
+      document.getElementById("examScreen").style.display = "none";
+      document.getElementById("resultScreen").style.display = "block";
+
+      const subjects = ["Physics", "Chemistry", "Botany", "Zoology"];
+      const subStats = {};
+      subjects.forEach(s => subStats[s] = { attempted: 0, correct: 0, wrong: 0, score: 0, time: 0, total: 0 });
+
+      let totalCorrect = 0, totalWrong = 0, totalSkipped = 0, totalTime = 0, overtimeTraps = 0, sillyMistakes = 0;
+
+      questions.forEach((q, idx) => {
+        const sub = getSubjectForIndex(idx, q);
+        if (!subStats[sub]) subStats[sub] = { attempted: 0, correct: 0, wrong: 0, score: 0, time: 0, total: 0 };
+        subStats[sub].total++;
+        subStats[sub].time += timeSpent[idx];
+        totalTime += timeSpent[idx];
+
+        const userAns = responses[idx];
+        if (userAns === null) {
+          totalSkipped++;
+        } else {
+          subStats[sub].attempted++;
+          if (userAns === q.answer) {
+            totalCorrect++;
+            subStats[sub].correct++;
+            subStats[sub].score += 4;
+          } else {
+            totalWrong++;
+            subStats[sub].wrong++;
+            subStats[sub].score -= 1;
+            if (timeSpent[idx] > 90) overtimeTraps++;
+            if (timeSpent[idx] < 15) sillyMistakes++;
+          }
+        }
+      });
+
+      const maxMarks = questions.length * 4;
+      const netScore = (totalCorrect * 4) - totalWrong;
+      const attempted = totalCorrect + totalWrong;
+      const accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+      analysisCache = { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats };
+
+      document.getElementById("resHeaderTitle").textContent = `${candidateName} — ${activeTest.title}`;
+      document.getElementById("resSubTitle").textContent = `Completed on ${new Date().toLocaleDateString('en-IN')} • Total Time Used: ${formatSec(totalTime)}`;
+
+      document.getElementById("scoreHeroCards").innerHTML = `
+        <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.85rem;">NET SCORE</div><div class="stat-val" style="color:var(--accent)">${netScore} <span style="font-size:1rem;color:var(--text-secondary)">/ ${maxMarks}</span></div></div>
+        <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.85rem;">ACCURACY</div><div class="stat-val" style="color:var(--success)">${accuracy}%</div></div>
+        <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.85rem;">CORRECT / WRONG</div><div class="stat-val"><span style="color:var(--success)">+${totalCorrect}</span> / <span style="color:var(--danger)">-${totalWrong}</span></div></div>
+        <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.85rem;">NEGATIVE LOSS</div><div class="stat-val" style="color:var(--danger)">-${totalWrong} Marks</div></div>
+      `;
+
+      // Friendly Mentor Feedback
+      let mentorLines = [];
+      if (accuracy >= 85) mentorLines.push(`🔥 <strong>Sharp accuracy (${accuracy}%)!</strong> Your conceptual clarity is solid—now focus on pushing attempt volume safely.`);
+      else if (accuracy >= 70) mentorLines.push(`👍 <strong>Decent foundation (${accuracy}% accuracy)</strong>, but <strong>${totalWrong} negatives</strong> pulled your score down by ${totalWrong} marks.`);
+      else mentorLines.push(`⚠️ <strong>Guesswork alert (${accuracy}% accuracy):</strong> You lost <strong>${totalWrong} marks</strong> to negative marking. Skip doubtful questions in Round 1.`);
+
+      if (overtimeTraps > 0) mentorLines.push(`⏱️ <strong>Overtime Traps:</strong> You spent over 90 seconds on <strong>${overtimeTraps} questions</strong> and still got them wrong. Practice the 60-second rule: if stuck, mark & move on.`);
+      if (sillyMistakes > 0) mentorLines.push(`⚡ <strong>Rushed Errors:</strong> <strong>${sillyMistakes} questions</strong> were answered in under 15 seconds and went wrong—watch out for "NOT / INCORRECT" keywords in NCERT lines.`);
+
+      const bioTime = (subStats["Botany"]?.time || 0) + (subStats["Zoology"]?.time || 0);
+      if (bioTime > 55 * 60) mentorLines.push(`🧬 <strong>Biology Pacing:</strong> Bio took <strong>${Math.round(bioTime/60)} mins</strong>. Aim to wrap Botany + Zoology under 45–50 mins so Physics gets breathing room.`);
+
+      document.getElementById("mentorDiagnosis").innerHTML = `<strong>🩺 Friendly Post-Test Diagnosis:</strong><br><div style="margin-top:6px;">${mentorLines.join("<br>")}</div>`;
+
+      // Subject Table
+      const tbody = document.getElementById("subjectTableBody");
+      tbody.innerHTML = "";
+      Object.entries(subStats).forEach(([sub, st]) => {
+        if (st.total === 0) return;
+        const acc = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 0;
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${sub}</strong></td>
+            <td>${st.attempted} / ${st.total}</td>
+            <td style="color:var(--success);font-weight:600;">${st.correct}</td>
+            <td style="color:var(--danger);font-weight:600;">${st.wrong}</td>
+            <td><strong>${st.score}</strong> / ${st.total * 4}</td>
+            <td>${acc}%</td>
+            <td>${formatSec(st.time)}</td>
+          </tr>
+        `;
+      });
+
+      renderSolutions("mistakes");
+    }
+
+    function renderSolutions(filterMode) {
+      const container = document.getElementById("solutionsContainer");
+      container.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      let shown = 0;
+
+      questions.forEach((q, idx) => {
+        const userAns = responses[idx];
+        const isCorrect = userAns === q.answer;
+        const isWrong = userAns !== null && !isCorrect;
+        const isSkip = userAns === null;
+        const isTrap = isWrong && timeSpent[idx] > 90;
+
+        if (filterMode === "mistakes" && isCorrect) return;
+        if (filterMode === "wrong" && !isWrong) return;
+        if (filterMode === "traps" && !isTrap) return;
+
+        shown++;
+        const statusTag = isCorrect
+          ? `<span class="tag tag-correct">✓ Correct (+4)</span>`
+          : isWrong
+            ? `<span class="tag tag-wrong">✗ Wrong (-1)</span>`
+            : `<span class="tag tag-skip">Skipped (0)</span>`;
+
+        const trapTag = isTrap ? `<span class="tag tag-trap">⏱️ Overtime Trap (${timeSpent[idx]}s)</span>` : "";
+
+        const card = document.createElement("div");
+        card.className = "sol-card";
+        card.innerHTML = `
+          <div class="sol-meta">
+            <div><strong>Q${idx + 1}.</strong> [${getSubjectForIndex(idx, q)}] • Time: <strong>${timeSpent[idx]}s</strong></div>
+            <div style="display:flex;gap:6px;">${trapTag}${statusTag}</div>
+          </div>
+          <div style="margin-bottom:10px;line-height:1.55;">${q.question}</div>
+          ${q.image ? `<img src="${q.image}" class="q-img" />` : ""}
+          <div style="font-size:0.9rem;margin-bottom:6px;">
+            Your Answer: <strong>${userAns !== null ? labels[userAns] + ") " + q.options[userAns] : "Not Attempted"}</strong> &nbsp;|&nbsp;
+            Correct Answer: <strong style="color:var(--success)">${labels[q.answer]}) ${q.options[q.answer]}</strong>
+          </div>
+          <div class="explanation-box">
+            <strong>Solution:</strong> ${q.explanation || "Refer to NCERT / standard key."}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (shown === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-secondary);">No questions in this filter category!</div>`;
+      }
+
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
+        });
+      }
+    }
+
+    function downloadMistakePDF() {
+      renderSolutions("mistakes");
+      setTimeout(() => window.print(), 250);
+    }
+
+    function copyTelegramSummary() {
+      if (!analysisCache) return;
+      const { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats } = analysisCache;
+      const text = [
+        `📊 *NEET CBT Scorecard*`,
+        `👤 *Name:* ${candidateName}`,
+        `📝 *Test:* ${activeTest.title}`,
+        `🏆 *Score:* *${netScore} / ${maxMarks}* (${accuracy}% Accuracy)`,
+        `✅ Correct: ${totalCorrect} | ❌ Wrong: ${totalWrong} | ⏭️ Skipped: ${totalSkipped}`,
+        `⏱️ Time Taken: ${formatSec(totalTime)}`,
+        `• Phy: ${subStats.Physics?.score ?? 0} | Chem: ${subStats.Chemistry?.score ?? 0}`,
+        `• Bot: ${subStats.Botany?.score ?? 0} | Zoo: ${subStats.Zoology?.score ?? 0}`
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Scorecard copied! Paste it directly in your Telegram group.");
+      });
+    }
+
+    function formatSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}m ${s}s`;
+    }
+  </script>
+</body>
+</html>
