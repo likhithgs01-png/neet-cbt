@@ -32,7 +32,7 @@
       --purple: #a855f7;
     }
 
-    /* Strict Classic NTA White Mode */
+    /* Strict Classic White Interface */
     :root[data-theme="nta"] {
       --bg-app: #eef2f6;
       --bg-surface: #ffffff;
@@ -90,24 +90,37 @@
       padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
 
-    /* ================= 1ST PAGE: TEST HUB (LOGO ONLY HERE) ================= */
-    .hub-container { max-width: 1060px; margin: 24px auto; padding: 0 16px 40px; width: 100%; }
+    /* ================= 1ST PAGE: TEST HUB (CORNER LOGO ONLY HERE) ================= */
+    .hub-container { max-width: 1060px; margin: 20px auto; padding: 0 16px 40px; width: 100%; }
 
-    .brand-hero {
-      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
-      padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 18px;
+    .hub-top-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
     }
-    .brand-left { display: flex; align-items: center; gap: 16px; }
-    .brand-logo-img {
-      width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--accent); background: #fff; flex-shrink: 0;
-    }
-    .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.2px; }
-    .brand-tagline { font-size: 0.88rem; color: var(--text-secondary); margin-top: 3px; }
+    .hub-intro { flex: 1; min-width: 260px; }
+    .hub-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.2px; }
+    .hub-sub { font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px; }
 
-    .candidate-box { min-width: 240px; flex: 0 1 290px; }
-    .candidate-box label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+    /* Clean Separate Corner Brand Box on Page 1 Only */
+    .corner-brand-box {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      padding: 8px 14px 8px 8px; border-radius: 999px; flex-shrink: 0;
+    }
+    .corner-logo-jpg {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid var(--accent); background: #fff; display: block;
+    }
+    .corner-brand-name { font-size: 0.9rem; font-weight: 800; line-height: 1.1; }
+    .corner-brand-tag { font-size: 0.72rem; color: var(--text-secondary); }
+
+    .candidate-strip-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .candidate-input-wrap { flex: 1; min-width: 240px; max-width: 380px; }
+    .candidate-input-wrap label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
 
     .hub-toolbar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
@@ -295,27 +308,36 @@
     <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ NTA White Mode</button>
   </header>
 
-  <!-- ==================== 1. FIRST PAGE: TEST HUB (LOGO ONLY HERE) ==================== -->
+  <!-- ==================== 1. FIRST PAGE: TEST HUB (CORNER LOGO ONLY HERE) ==================== -->
   <main id="hubScreen" class="hub-container">
-    <div class="brand-hero">
-      <div class="brand-left">
-        <img src="logo.png" alt="BishwasMedDiaries Logo" class="brand-logo-img" onerror="this.style.display='none';" />
+    <div class="hub-top-row">
+      <div class="hub-intro">
+        <div class="hub-title">Choose a Test to Begin</div>
+        <div class="hub-sub">Select any test card below for CBT practice, time analysis &amp; mistake PDF.</div>
+      </div>
+
+      <!-- Separate Corner Brand Badge (Only on Page 1) -->
+      <div class="corner-brand-box">
+        <img src="logo.jpg" alt="BishwasMedDiaries" class="corner-logo-jpg" onerror="this.style.display='none';" />
         <div>
-          <div class="brand-title">BishwasMedDiaries</div>
-          <div class="brand-tagline">NEET CBT Mock Tests • Post-Test Analyser • Mistake Book PDF</div>
+          <div class="corner-brand-name">BishwasMedDiaries</div>
+          <div class="corner-brand-tag">NEET Practice Hub</div>
         </div>
       </div>
-      <div class="candidate-box">
+    </div>
+
+    <div class="candidate-strip-card">
+      <div class="candidate-input-wrap">
         <label for="candidateName">Candidate Name</label>
         <input type="text" id="candidateName" placeholder="Enter your name" />
       </div>
+      <div class="hub-stats-pills" id="hubStats"></div>
     </div>
 
     <div class="hub-toolbar">
       <div class="search-wrap">
         <input type="search" id="testSearch" placeholder="Search test by name..." oninput="renderTestBoxes()" />
       </div>
-      <div class="hub-stats-pills" id="hubStats"></div>
     </div>
 
     <!-- Test Boxes Grid -->
