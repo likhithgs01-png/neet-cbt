@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEET CBT Portal — NTA Style Mock Test & Analyser</title>
+  <title>NEET CBT Practice Portal — Mock Test & Analyser</title>
   <!-- KaTeX for crisp Physics & Chemistry formulas -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -21,8 +21,8 @@
       --border-color: #30363d;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --nta-banner: #1e293b;
-      --nta-banner-text: #f8fafc;
+      --banner-bg: #1e293b;
+      --banner-text: #f8fafc;
       --option-hover: #263040;
       --option-selected: rgba(59, 130, 246, 0.18);
       --option-selected-border: #3b82f6;
@@ -32,7 +32,7 @@
       --purple: #a855f7;
     }
 
-    /* Strict Classic NTA White Interface */
+    /* Strict Classic White Interface */
     :root[data-theme="nta"] {
       --bg-app: #eef2f6;
       --bg-surface: #ffffff;
@@ -43,8 +43,8 @@
       --border-color: #cbd5e1;
       --accent: #0056b3;
       --accent-hover: #003f82;
-      --nta-banner: #2b579a;
-      --nta-banner-text: #ffffff;
+      --banner-bg: #2b579a;
+      --banner-text: #ffffff;
       --option-hover: #f1f5f9;
       --option-selected: #e0f2fe;
       --option-selected-border: #0284c7;
@@ -80,18 +80,29 @@
 
     /* ================= TOP NAVBAR ================= */
     .topbar {
-      background: var(--nta-banner); color: var(--nta-banner-text); padding: 10px 20px;
+      background: var(--banner-bg); color: var(--banner-text); padding: 10px 20px;
       display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color);
     }
-    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
-    .badge-nta { background: #f59e0b; color: #000; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
+    .brand { font-weight: 700; font-size: 1.02rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
+    .badge-mode { background: #f59e0b; color: #000; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
     .theme-toggle {
       background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
       padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
 
-    /* ================= START LOBBY ================= */
-    .lobby-container { max-width: 760px; margin: 36px auto; padding: 0 16px; width: 100%; }
+    /* ================= START LOBBY (PAGE 1 ONLY BRANDING) ================= */
+    .lobby-container { max-width: 760px; margin: 28px auto; padding: 0 16px; width: 100%; }
+    .group-banner {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px;
+    }
+    .group-logo-box {
+      width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
+    }
+    .group-name { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
+    .group-sub { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+
     .card {
       background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
       padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
@@ -105,7 +116,7 @@
     .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
     .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }
 
-    /* ================= NTA PALETTE SHAPES ================= */
+    /* ================= PALETTE SHAPES ================= */
     .p-badge {
       width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 0.8rem; flex-shrink: 0; position: relative;
@@ -248,23 +259,37 @@
   <!-- TOP HEADER -->
   <header class="topbar">
     <div class="brand">
-      <span>NATIONAL TESTING AGENCY — NEET CBT</span>
-      <span class="badge-nta">180 Qs • 720 Marks</span>
+      <span>NEET CBT PRACTICE PORTAL</span>
+      <span class="badge-mode">180 Qs • 720 Marks</span>
     </div>
-    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ Switch to NTA White Mode</button>
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ Switch to Classic White Mode</button>
   </header>
 
-  <!-- ==================== 1. START LOBBY ==================== -->
+  <!-- ==================== 1. START LOBBY (PAGE 1 ONLY) ==================== -->
   <main id="lobbyScreen" class="lobby-container">
+    <!-- Bishwas Group Brand Header (Visible Only on First Page) -->
+    <div class="group-banner">
+      <div class="group-logo-box" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="group-name">Bishwas Group</div>
+        <div class="group-sub">NEET CBT Practice &amp; Smart Error Analysis</div>
+      </div>
+    </div>
+
     <div class="card">
       <h2 style="margin-bottom: 6px;">NEET UG Mock Test Portal</h2>
       <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 20px;">
-        Real NTA CBT environment with per-question time tracking, friendly post-test diagnosis & 1-click Mistake Book PDF.
+        CBT exam interface with per-question time tracking, friendly post-test diagnosis &amp; 1-click Mistake Book PDF.
       </p>
 
       <div class="form-group">
-        <label for="candidateName">Candidate Name (Appears on Scorecard & Mistake PDF)</label>
-        <input type="text" id="candidateName" placeholder="Enter your name (e.g., Likhith)" />
+        <label for="candidateName">Candidate Name (Appears on Scorecard &amp; Mistake PDF)</label>
+        <input type="text" id="candidateName" placeholder="Enter your name" />
       </div>
 
       <div class="form-group">
@@ -273,7 +298,7 @@
       </div>
 
       <div class="instructions-box">
-        <strong>Exam Pattern & Instructions:</strong>
+        <strong>Exam Pattern &amp; Instructions:</strong>
         <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
           <li><strong>Subjects:</strong> Physics (45), Chemistry (45), Botany (45), Zoology (45) — Total 180 Questions.</li>
           <li><strong>Duration:</strong> 180 Minutes (3 Hours). Auto-submits when the clock hits 00:00.</li>
@@ -284,7 +309,7 @@
           <div class="legend-item"><span class="p-badge st-not-answered">2</span> Not Answered</div>
           <div class="legend-item"><span class="p-badge st-answered">3</span> Answered</div>
           <div class="legend-item"><span class="p-badge st-marked">4</span> Marked for Review</div>
-          <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered & Marked (Evaluated)</div>
+          <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered &amp; Marked (Evaluated)</div>
         </div>
       </div>
 
@@ -325,9 +350,9 @@
 
         <div class="q-footer">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-success" onclick="saveAndNext()">Save & Next</button>
+            <button class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
             <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
-            <button class="btn btn-purple" onclick="markReviewAndNext()">Mark for Review & Next</button>
+            <button class="btn btn-purple" onclick="markReviewAndNext()">Mark for Review &amp; Next</button>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-outline" onclick="navigateRelative(-1)">← Previous</button>
@@ -391,7 +416,7 @@
 
     <!-- Subject Breakdown Table -->
     <div class="card" style="overflow-x:auto; margin-bottom:22px;">
-      <h3 style="margin-bottom:8px;">Subject-Wise Breakdown & Pacing</h3>
+      <h3 style="margin-bottom:8px;">Subject-Wise Breakdown &amp; Pacing</h3>
       <table>
         <thead>
           <tr>
@@ -410,7 +435,7 @@
 
     <!-- Detailed Solutions & Mistake Review -->
     <div class="no-print">
-      <h3>Detailed Solutions & Mistake Review</h3>
+      <h3>Detailed Solutions &amp; Mistake Review</h3>
       <div class="review-controls">
         <button class="btn btn-primary" onclick="renderSolutions('mistakes')">Wrong + Skipped (Mistake Book)</button>
         <button class="btn btn-outline" onclick="renderSolutions('wrong')">Wrong Only</button>
@@ -466,7 +491,7 @@
         btn.textContent = "🌙 Switch to Dark Mode";
       } else {
         root.setAttribute("data-theme", "dark");
-        btn.textContent = "☀️ Switch to NTA White Mode";
+        btn.textContent = "☀️ Switch to Classic White Mode";
       }
     }
 
@@ -568,7 +593,6 @@
         optContainer.appendChild(div);
       });
 
-      // Highlight active subject tab
       document.querySelectorAll(".sub-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.sub === subj);
       });
@@ -716,13 +740,12 @@
         <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.85rem;">NEGATIVE LOSS</div><div class="stat-val" style="color:var(--danger)">-${totalWrong} Marks</div></div>
       `;
 
-      // Friendly Mentor Feedback
       let mentorLines = [];
       if (accuracy >= 85) mentorLines.push(`🔥 <strong>Sharp accuracy (${accuracy}%)!</strong> Your conceptual clarity is solid—now focus on pushing attempt volume safely.`);
       else if (accuracy >= 70) mentorLines.push(`👍 <strong>Decent foundation (${accuracy}% accuracy)</strong>, but <strong>${totalWrong} negatives</strong> pulled your score down by ${totalWrong} marks.`);
       else mentorLines.push(`⚠️ <strong>Guesswork alert (${accuracy}% accuracy):</strong> You lost <strong>${totalWrong} marks</strong> to negative marking. Skip doubtful questions in Round 1.`);
 
-      if (overtimeTraps > 0) mentorLines.push(`⏱️ <strong>Overtime Traps:</strong> You spent over 90 seconds on <strong>${overtimeTraps} questions</strong> and still got them wrong. Practice the 60-second rule: if stuck, mark & move on.`);
+      if (overtimeTraps > 0) mentorLines.push(`⏱️ <strong>Overtime Traps:</strong> You spent over 90 seconds on <strong>${overtimeTraps} questions</strong> and still got them wrong. Practice the 60-second rule: if stuck, mark &amp; move on.`);
       if (sillyMistakes > 0) mentorLines.push(`⚡ <strong>Rushed Errors:</strong> <strong>${sillyMistakes} questions</strong> were answered in under 15 seconds and went wrong—watch out for "NOT / INCORRECT" keywords in NCERT lines.`);
 
       const bioTime = (subStats["Botany"]?.time || 0) + (subStats["Zoology"]?.time || 0);
@@ -730,7 +753,6 @@
 
       document.getElementById("mentorDiagnosis").innerHTML = `<strong>🩺 Friendly Post-Test Diagnosis:</strong><br><div style="margin-top:6px;">${mentorLines.join("<br>")}</div>`;
 
-      // Subject Table
       const tbody = document.getElementById("subjectTableBody");
       tbody.innerHTML = "";
       Object.entries(subStats).forEach(([sub, st]) => {
