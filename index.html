@@ -32,7 +32,7 @@
       --purple: #a855f7;
     }
 
-    /* Strict Classic White Interface */
+    /* Strict Classic NTA White Interface */
     :root[data-theme="nta"] {
       --bg-app: #eef2f6;
       --bg-surface: #ffffff;
@@ -55,12 +55,21 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: var(--bg-app); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+    html, body { background: var(--bg-app); color: var(--text-primary); min-height: 100vh; }
+    body { display: flex; flex-direction: column; }
+
+    /* Lock viewport during exam so Save & Next is ALWAYS visible without page scrolling */
+    body.exam-active {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
 
     /* ================= BUTTONS & INPUTS ================= */
     .btn {
-      padding: 9px 16px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+      padding: 8px 14px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.88rem;
       cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #fff; }
@@ -72,6 +81,7 @@
     .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
     .btn-outline:hover { background: var(--option-hover); }
     .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
 
     input[type="text"], input[type="search"] {
       background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
@@ -80,32 +90,42 @@
 
     /* ================= TOP BAR ================= */
     .topbar {
-      background: var(--banner-bg); color: var(--banner-text); padding: 10px 20px;
-      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color);
+      background: var(--banner-bg); color: var(--banner-text); padding: 8px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border-color); flex-shrink: 0; gap: 10px;
     }
-    .brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
-    .badge-mode { background: #f59e0b; color: #000; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
+    .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .badge-mode { background: #f59e0b; color: #000; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
     .theme-toggle {
       background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      padding: 5px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Mobile 3-line Hamburger Toggle Button (hidden on desktop) */
+    .mobile-palette-btn {
+      display: none;
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 5px 10px; border-radius: 6px; font-size: 1.1rem; line-height: 1; cursor: pointer;
+      align-items: center; gap: 6px; font-weight: 700;
     }
 
     /* ================= 1ST PAGE: TEST HUB (CORNER LOGO ONLY HERE) ================= */
-    .hub-container { max-width: 1060px; margin: 20px auto; padding: 0 16px 40px; width: 100%; }
+    .hub-container { max-width: 1060px; margin: 22px auto; padding: 0 16px 40px; width: 100%; }
 
     .hub-top-row {
       display: flex; justify-content: space-between; align-items: flex-start;
       gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
     }
-    .hub-intro { flex: 1; min-width: 260px; }
+    .hub-intro { flex: 1; min-width: 240px; }
     .hub-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.2px; }
     .hub-sub { font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px; }
 
-    /* Clean Separate Corner Brand Box on Page 1 Only */
+    /* Separate Corner Brand Box on Page 1 Only */
     .corner-brand-box {
       display: flex; align-items: center; gap: 10px;
       background: var(--bg-surface); border: 1px solid var(--border-color);
-      padding: 8px 14px 8px 8px; border-radius: 999px; flex-shrink: 0;
+      padding: 7px 14px 7px 7px; border-radius: 999px; flex-shrink: 0;
     }
     .corner-logo-jpg {
       width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
@@ -119,14 +139,14 @@
       padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center;
       justify-content: space-between; flex-wrap: wrap; gap: 14px;
     }
-    .candidate-input-wrap { flex: 1; min-width: 240px; max-width: 380px; }
+    .candidate-input-wrap { flex: 1; min-width: 220px; max-width: 380px; }
     .candidate-input-wrap label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
 
     .hub-toolbar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
       gap: 12px; margin-bottom: 16px;
     }
-    .search-wrap { flex: 1; min-width: 240px; max-width: 420px; }
+    .search-wrap { flex: 1; min-width: 220px; max-width: 420px; }
     .hub-stats-pills { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; }
     .pill {
       background: var(--bg-surface); border: 1px solid var(--border-color);
@@ -134,17 +154,15 @@
     }
 
     .tests-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px; margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
     }
     .test-box {
       background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px;
       padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .test-box:hover {
-      transform: translateY(-2px); border-color: var(--accent); background: var(--bg-card);
-    }
+    .test-box:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--bg-card); }
     .test-tag {
       display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
       border-radius: 5px; background: rgba(59,130,246,0.16); color: var(--accent); margin-bottom: 10px;
@@ -152,17 +170,43 @@
     .test-name { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
     .test-meta { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .instructions-box {
-      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px;
-      padding: 18px; font-size: 0.88rem; line-height: 1.55;
+    /* ================= INSTRUCTIONS POPUP MODAL ================= */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      z-index: 2000; align-items: center; justify-content: center; padding: 16px;
+      backdrop-filter: blur(3px);
     }
-    .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 12px; }
-    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
+      max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.15rem; font-weight: 800; }
+    .modal-sub { font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px; }
+    .modal-close {
+      background: transparent; border: none; color: var(--text-secondary); font-size: 1.4rem;
+      cursor: pointer; line-height: 1; padding: 2px 6px;
+    }
+    .modal-close:hover { color: var(--text-primary); }
+    .modal-rules { font-size: 0.9rem; line-height: 1.6; color: var(--text-primary); }
+    .modal-rules ul { margin-left: 18px; margin-top: 6px; color: var(--text-secondary); }
+    .modal-rules li { margin-bottom: 5px; }
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin-top: 14px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .modal-actions {
+      display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
+      padding-top: 14px; border-top: 1px solid var(--border-color);
+    }
 
     /* ================= PALETTE SHAPES ================= */
     .p-badge {
-      width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.78rem; flex-shrink: 0; position: relative;
+      width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.76rem; flex-shrink: 0; position: relative;
     }
     .st-not-visited { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; border-radius: 4px; }
     .st-not-answered { background: #ef4444; color: #fff; clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
@@ -174,38 +218,52 @@
       font-size: 9px; width: 13px; height: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     }
 
-    /* ================= EXAM INTERFACE ================= */
-    #examScreen { display: none; flex: 1; flex-direction: column; height: calc(100vh - 46px); }
+    /* ================= EXAM INTERFACE (FIXED VIEWPORT, ZERO PAGE SCROLL) ================= */
+    #examScreen {
+      display: none; flex: 1; min-height: 0; flex-direction: column; overflow: hidden;
+    }
     .exam-subbar {
-      background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 8px 16px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 7px 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      flex-shrink: 0;
     }
     .subject-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .sub-tab {
-      padding: 7px 14px; border-radius: 5px; border: 1px solid var(--border-color);
-      background: var(--bg-card); color: var(--text-primary); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      padding: 6px 12px; border-radius: 5px; border: 1px solid var(--border-color);
+      background: var(--bg-card); color: var(--text-primary); font-weight: 600; font-size: 0.83rem; cursor: pointer;
     }
     .sub-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .timer-strip { display: flex; align-items: center; gap: 10px; }
     .timer-box {
-      font-family: monospace; font-size: 1.12rem; font-weight: 700; padding: 6px 14px;
+      font-family: monospace; font-size: 1.08rem; font-weight: 700; padding: 5px 12px;
       border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border-color);
     }
     .timer-low { color: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
     @keyframes pulse { 50% { opacity: 0.6; } }
 
-    .exam-workspace { display: flex; flex: 1; overflow: hidden; }
-    .question-pane { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-    .q-header {
-      padding: 10px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-surface);
-      display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 600;
+    .exam-workspace {
+      display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative;
     }
-    .q-scroll { flex: 1; overflow-y: auto; padding: 20px; }
-    .q-text { font-size: 1.05rem; line-height: 1.65; margin-bottom: 18px; }
-    .q-img { max-width: 100%; max-height: 260px; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border-color); display: block; }
+    .question-pane {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .q-header {
+      padding: 8px 18px; border-bottom: 1px solid var(--border-color); background: var(--bg-surface);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .q-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px;
+    }
+    .q-text { font-size: 1.02rem; line-height: 1.62; margin-bottom: 16px; }
+    .q-img {
+      max-width: 100%; max-height: 250px; border-radius: 6px; margin: 10px 0 14px;
+      border: 1px solid var(--border-color); display: block; background: #fff; padding: 4px;
+    }
 
-    .options-list { display: flex; flex-direction: column; gap: 11px; max-width: 820px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
     .option-card {
-      display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 8px;
+      display: flex; align-items: flex-start; gap: 12px; padding: 11px 15px; border-radius: 8px;
       border: 1.5px solid var(--border-color); background: var(--bg-surface); cursor: pointer; transition: 0.12s;
     }
     .option-card:hover { background: var(--option-hover); }
@@ -216,45 +274,60 @@
     }
     .option-card.selected .opt-radio { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+    /* Always pinned at bottom of question pane */
     .q-footer {
-      padding: 12px 20px; border-top: 1px solid var(--border-color); background: var(--bg-surface);
+      padding: 10px 16px; border-top: 1px solid var(--border-color); background: var(--bg-surface);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      flex-shrink: 0;
     }
 
+    /* Right Sidebar Palette (Shows 45 Qs of Current Subject Only) */
     .palette-pane {
-      width: 310px; border-left: 1px solid var(--border-color); background: var(--bg-surface);
-      display: flex; flex-direction: column; overflow: hidden;
+      width: 295px; min-height: 0; border-left: 1px solid var(--border-color); background: var(--bg-surface);
+      display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
     }
     .candidate-strip {
-      padding: 10px 14px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px;
-      background: var(--bg-card); font-size: 0.88rem;
+      padding: 9px 12px; border-bottom: 1px solid var(--border-color); display: flex;
+      align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-card); font-size: 0.86rem; flex-shrink: 0;
     }
+    .cand-left { display: flex; align-items: center; gap: 9px; }
     .avatar {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: 700;
+      width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    .palette-close-btn {
+      display: none; background: transparent; border: 1px solid var(--border-color);
+      color: var(--text-primary); border-radius: 6px; padding: 3px 9px; font-size: 1rem; cursor: pointer;
     }
     .palette-legend {
-      padding: 10px 12px; border-bottom: 1px solid var(--border-color); display: grid;
-      grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.76rem;
+      padding: 8px 12px; border-bottom: 1px solid var(--border-color); display: grid;
+      grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.74rem; flex-shrink: 0;
     }
-    .palette-grid-wrap { flex: 1; overflow-y: auto; padding: 12px; }
-    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .palette-grid-wrap { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px; }
+    .palette-sub-head {
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; color: var(--accent);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .pal-btn {
-      height: 36px; border: none; cursor: pointer; font-weight: 700; font-size: 0.84rem;
+      height: 34px; border: none; cursor: pointer; font-weight: 700; font-size: 0.82rem;
       display: flex; align-items: center; justify-content: center; position: relative;
     }
     .pal-btn.current-q { outline: 2.5px solid var(--warning); outline-offset: 2px; }
-    .palette-footer { padding: 12px; border-top: 1px solid var(--border-color); }
+    .palette-footer { padding: 10px 12px; border-top: 1px solid var(--border-color); flex-shrink: 0; }
+
+    /* Mobile Drawer Backdrop */
+    .palette-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 900;
+    }
+    .palette-backdrop.open { display: block; }
 
     /* ================= ANALYSER & RESULTS ================= */
     #resultScreen { display: none; max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; width: 100%; }
     .card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; }
-    .score-hero {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0;
-    }
-    .stat-card {
-      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px;
-    }
+    .score-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
+    .stat-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; }
     .stat-val { font-size: 1.75rem; font-weight: 800; margin-top: 4px; }
     .mentor-box {
       background: var(--bg-surface); border-left: 4px solid var(--accent); border-top: 1px solid var(--border-color);
@@ -262,14 +335,11 @@
       border-radius: 8px; padding: 18px; margin-bottom: 20px; line-height: 1.6;
     }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
     th { background: var(--bg-card); font-weight: 700; }
 
     .review-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-    .sol-card {
-      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px;
-      padding: 18px; margin-bottom: 14px;
-    }
+    .sol-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 18px; margin-bottom: 14px; }
     .sol-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.83rem; margin-bottom: 10px; }
     .tag { padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.76rem; }
     .tag-correct { background: rgba(34,197,94,0.18); color: #22c55e; }
@@ -281,16 +351,31 @@
       border-left: 3px solid var(--success); font-size: 0.92rem; line-height: 1.55;
     }
 
+    /* ================= MOBILE RESPONSIVE (SLIDE-OUT PALETTE DRAWER) ================= */
     @media (max-width: 860px) {
-      .exam-workspace { flex-direction: column; overflow-y: auto; }
-      #examScreen { height: auto; min-height: calc(100vh - 46px); }
-      .palette-pane { width: 100%; border-left: none; border-top: 1px solid var(--border-color); max-height: 340px; }
+      .badge-mode { display: none; }
+      #testTitleBanner { display: none; }
+      body.exam-active .mobile-palette-btn { display: inline-flex; }
+
+      .exam-subbar { padding: 6px 10px; }
+      .sub-tab { padding: 5px 8px; font-size: 0.76rem; }
+      .timer-box { font-size: 0.92rem; padding: 4px 8px; }
+      .q-scroll { padding: 12px 14px; }
+      .q-footer { padding: 8px 10px; }
+      .q-footer .btn { padding: 7px 10px; font-size: 0.8rem; }
+
+      .palette-pane {
+        position: fixed; top: 0; right: -320px; bottom: 0; width: 295px; max-width: 86vw;
+        z-index: 1000; transition: right 0.25s ease; box-shadow: -8px 0 28px rgba(0,0,0,0.45);
+      }
+      .palette-pane.drawer-open { right: 0; }
+      .palette-close-btn { display: inline-block; }
     }
 
     /* ================= PRINT / MISTAKE BOOK PDF ================= */
     @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .topbar, #hubScreen, #examScreen, .no-print { display: none !important; }
+      body, body.exam-active { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; }
+      .topbar, #hubScreen, #examScreen, .no-print, .modal-backdrop, .palette-backdrop { display: none !important; }
       #resultScreen { display: block !important; max-width: 100%; margin: 0; padding: 0; }
       .sol-card { break-inside: avoid; border: 1px solid #ccc; background: #fff; color: #000; }
       .explanation-box { background: #f8fafc; color: #000; border-left: 3px solid #16a34a; }
@@ -305,10 +390,16 @@
       <span>NEET CBT TEST HUB</span>
       <span class="badge-mode">180 Qs • 720 Marks</span>
     </div>
-    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ NTA White Mode</button>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ NTA White</button>
+      <!-- Mobile 3-line Hamburger Button to Open/Hide Question Palette -->
+      <button class="mobile-palette-btn" id="mobilePaletteBtn" onclick="toggleMobilePalette()" aria-label="Toggle Question Palette">
+        ☰ <span style="font-size:0.78rem;">Palette</span>
+      </button>
+    </div>
   </header>
 
-  <!-- ==================== 1. FIRST PAGE: TEST HUB (CORNER LOGO ONLY HERE) ==================== -->
+  <!-- ==================== 1. FIRST PAGE: TEST HUB (CLEAN, NO INSTRUCTIONS AT BOTTOM) ==================== -->
   <main id="hubScreen" class="hub-container">
     <div class="hub-top-row">
       <div class="hub-intro">
@@ -342,25 +433,45 @@
 
     <!-- Test Boxes Grid -->
     <div class="tests-grid" id="testsGrid"></div>
-
-    <!-- Pattern & Palette Key -->
-    <div class="instructions-box">
-      <strong>NEET CBT Pattern &amp; Question Palette Legend:</strong>
-      <ul style="margin-left: 18px; margin-top: 6px; color: var(--text-secondary);">
-        <li><strong>Subjects:</strong> Physics (1–45), Chemistry (46–90), Botany (91–135), Zoology (136–180).</li>
-        <li><strong>Marking:</strong> <strong>+4</strong> Correct, <strong>-1</strong> Incorrect, <strong>0</strong> Unattempted. Timer auto-submits at 00:00.</li>
-      </ul>
-      <div class="legend-grid">
-        <div class="legend-item"><span class="p-badge st-not-visited">1</span> Not Visited</div>
-        <div class="legend-item"><span class="p-badge st-not-answered">2</span> Not Answered</div>
-        <div class="legend-item"><span class="p-badge st-answered">3</span> Answered</div>
-        <div class="legend-item"><span class="p-badge st-marked">4</span> Marked for Review</div>
-        <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered &amp; Marked (Evaluated)</div>
-      </div>
-    </div>
   </main>
 
-  <!-- ==================== 2. EXAM SCREEN (NO LOGO, CLEAN CBT) ==================== -->
+  <!-- ==================== INSTRUCTIONS POPUP MODAL (OPENS AFTER SELECTING TEST) ==================== -->
+  <div class="modal-backdrop" id="instructionsModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTestTitle">Test Instructions</div>
+          <div class="modal-sub" id="modalTestMeta">180 Questions • 720 Marks • 180 Minutes</div>
+        </div>
+        <button class="modal-close" onclick="closeInstructionsModal()" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-rules">
+        <strong>Please read carefully before starting:</strong>
+        <ul>
+          <li><strong>Subjects:</strong> Physics (Q1–45), Chemistry (Q46–90), Botany (Q91–135), Zoology (Q136–180).</li>
+          <li><strong>Marking Scheme:</strong> <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for unattempted.</li>
+          <li><strong>Auto-Submit:</strong> Test submits automatically when the countdown reaches <strong>00:00:00</strong>.</li>
+          <li><strong>Palette Navigation:</strong> Question palette automatically switches subject-wise (1–45, 46–90, 91–135, 136–180) as you move forward.</li>
+        </ul>
+
+        <div class="legend-grid">
+          <div class="legend-item"><span class="p-badge st-not-visited">1</span> Not Visited</div>
+          <div class="legend-item"><span class="p-badge st-not-answered">2</span> Not Answered</div>
+          <div class="legend-item"><span class="p-badge st-answered">3</span> Answered</div>
+          <div class="legend-item"><span class="p-badge st-marked">4</span> Marked for Review</div>
+          <div class="legend-item"><span class="p-badge st-marked-answered">5</span> Answered &amp; Marked</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeInstructionsModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmStartExam()">OK, Start Test →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. EXAM SCREEN (LOCKED VIEWPORT, NO PAGE SCROLL) ==================== -->
   <section id="examScreen">
     <div class="exam-subbar">
       <div class="subject-tabs" id="subjectTabs">
@@ -369,13 +480,14 @@
         <button class="sub-tab" data-sub="Botany" onclick="jumpSubject('Botany')">Botany (91-135)</button>
         <button class="sub-tab" data-sub="Zoology" onclick="jumpSubject('Zoology')">Zoology (136-180)</button>
       </div>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <span style="font-size:0.84rem; color:var(--text-secondary);" id="testTitleBanner"></span>
+      <div class="timer-strip">
+        <span style="font-size:0.82rem; color:var(--text-secondary);" id="testTitleBanner"></span>
         <div class="timer-box" id="examTimer">03:00:00</div>
       </div>
     </div>
 
     <div class="exam-workspace">
+      <!-- Left Question Pane -->
       <div class="question-pane">
         <div class="q-header">
           <span id="qNumberLabel">Question 1 of 180 • Physics</span>
@@ -389,37 +501,45 @@
         </div>
 
         <div class="q-footer">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
             <button class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
-            <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
-            <button class="btn btn-purple" onclick="markReviewAndNext()">Mark for Review &amp; Next</button>
+            <button class="btn btn-outline" onclick="clearResponse()">Clear</button>
+            <button class="btn btn-purple" onclick="markReviewAndNext()">Mark &amp; Next</button>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-outline" onclick="navigateRelative(-1)">← Previous</button>
+          <div style="display:flex; gap:7px;">
+            <button class="btn btn-outline" onclick="navigateRelative(-1)">← Prev</button>
             <button class="btn btn-primary" onclick="navigateRelative(1)">Next →</button>
           </div>
         </div>
       </div>
 
-      <aside class="palette-pane">
+      <!-- Mobile Drawer Backdrop -->
+      <div class="palette-backdrop" id="paletteBackdrop" onclick="closeMobilePalette()"></div>
+
+      <!-- Right Question Palette (Subject-wise 45 Qs at a time) -->
+      <aside class="palette-pane" id="palettePane">
         <div class="candidate-strip">
-          <div class="avatar" id="avatarInitial">B</div>
-          <div>
-            <div style="font-weight:700;" id="displayCandidateName">NEET Aspirant</div>
-            <div style="font-size:0.75rem; color:var(--text-secondary);">NEET CBT Mode</div>
+          <div class="cand-left">
+            <div class="avatar" id="avatarInitial">B</div>
+            <div>
+              <div style="font-weight:700;" id="displayCandidateName">NEET Aspirant</div>
+              <div style="font-size:0.73rem; color:var(--text-secondary);">NEET CBT Mode</div>
+            </div>
           </div>
+          <button class="palette-close-btn" onclick="closeMobilePalette()" aria-label="Close Palette">✕</button>
         </div>
 
         <div class="palette-legend">
           <div class="legend-item"><span class="p-badge st-answered" id="cntAns">0</span> Answered</div>
-          <div class="legend-item"><span class="p-badge st-not-answered" id="cntNotAns">0</span> Not Answered</div>
-          <div class="legend-item"><span class="p-badge st-not-visited" id="cntNotVis">180</span> Not Visited</div>
+          <div class="legend-item"><span class="p-badge st-not-answered" id="cntNotAns">0</span> Not Ans</div>
+          <div class="legend-item"><span class="p-badge st-not-visited" id="cntNotVis">45</span> Not Visited</div>
           <div class="legend-item"><span class="p-badge st-marked" id="cntMarked">0</span> Marked</div>
         </div>
 
         <div class="palette-grid-wrap">
-          <div style="font-size:0.8rem; font-weight:700; margin-bottom:8px; color:var(--text-secondary);">
-            Question Palette
+          <div class="palette-sub-head">
+            <span id="paletteSubLabel">Physics Palette (1–45)</span>
+            <span style="font-size:0.74rem; color:var(--text-secondary);" id="paletteTotalAns">Total: 0/180</span>
           </div>
           <div class="palette-grid" id="paletteGrid"></div>
         </div>
@@ -488,13 +608,14 @@
 
   <!-- === PASTE NEW TEST SCRIPT TAGS BELOW THIS LINE === -->
   <script src="tests/aits-02-neet.js"></script>
-  <script src="tests/demo-neet-test.js"></script>
   <!-- === PASTE NEW TEST SCRIPT TAGS ABOVE THIS LINE === -->
 
   <script>
+    let pendingTestIdx = null;
     let activeTest = null;
     let questions = [];
     let currentIdx = 0;
+    let currentPaletteSubject = null;
     let responses = [];
     let statuses = [];
     let timeSpent = [];
@@ -546,7 +667,7 @@
               <span>⏱️ ${mins} Mins</span>
             </div>
           </div>
-          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="startExam(${realIdx})">
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openInstructionsModal(${realIdx})">
             Start Test →
           </button>
         `;
@@ -554,6 +675,31 @@
       });
     }
 
+    /* ================= INSTRUCTIONS MODAL FLOW ================= */
+    function openInstructionsModal(testIdx) {
+      const test = window.NEET_TESTS[testIdx];
+      if (!test) return;
+      pendingTestIdx = testIdx;
+      const qCount = test.questions?.length || 0;
+      const mins = test.durationMinutes || 180;
+      document.getElementById("modalTestTitle").textContent = test.title;
+      document.getElementById("modalTestMeta").textContent = `${qCount} Questions • ${qCount * 4} Marks • ${mins} Minutes`;
+      document.getElementById("instructionsModal").classList.add("open");
+    }
+
+    function closeInstructionsModal() {
+      document.getElementById("instructionsModal").classList.remove("open");
+      pendingTestIdx = null;
+    }
+
+    function confirmStartExam() {
+      if (pendingTestIdx === null) return;
+      const idxToStart = pendingTestIdx;
+      closeInstructionsModal();
+      startExam(idxToStart);
+    }
+
+    /* ================= THEME & MOBILE PALETTE DRAWER ================= */
     function toggleTheme() {
       const root = document.documentElement;
       const btn = document.getElementById("themeToggleBtn");
@@ -562,8 +708,20 @@
         btn.textContent = "🌙 Dark Mode";
       } else {
         root.setAttribute("data-theme", "dark");
-        btn.textContent = "☀️ NTA White Mode";
+        btn.textContent = "☀️ NTA White";
       }
+    }
+
+    function toggleMobilePalette() {
+      const pane = document.getElementById("palettePane");
+      const backdrop = document.getElementById("paletteBackdrop");
+      const isOpen = pane.classList.toggle("drawer-open");
+      backdrop.classList.toggle("open", isOpen);
+    }
+
+    function closeMobilePalette() {
+      document.getElementById("palettePane").classList.remove("drawer-open");
+      document.getElementById("paletteBackdrop").classList.remove("open");
     }
 
     function getSubjectForIndex(idx, qObj) {
@@ -574,6 +732,7 @@
       return "Zoology";
     }
 
+    /* ================= START EXAM ================= */
     function startExam(testIdx) {
       activeTest = window.NEET_TESTS[testIdx];
       if (!activeTest) return;
@@ -591,11 +750,12 @@
       statuses = new Array(n).fill("not_visited");
       timeSpent = new Array(n).fill(0);
       totalSecondsLeft = (activeTest.durationMinutes || 180) * 60;
+      currentPaletteSubject = null;
 
+      document.body.classList.add("exam-active");
       document.getElementById("hubScreen").style.display = "none";
       document.getElementById("examScreen").style.display = "flex";
 
-      buildPalette();
       loadQuestion(0);
       startClock();
     }
@@ -661,11 +821,19 @@
         optContainer.appendChild(div);
       });
 
+      // Scroll question area back to top cleanly
+      document.getElementById("questionArea").scrollTop = 0;
+
       document.querySelectorAll(".sub-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.sub === subj);
       });
 
-      updatePaletteUI();
+      // Rebuild palette automatically whenever subject changes (e.g., Q45 -> Q46 switches to Chemistry 46-90)
+      if (currentPaletteSubject !== subj) {
+        buildSubjectPalette(subj);
+      }
+      updatePaletteUI(subj);
+
       if (window.renderMathInElement) {
         renderMathInElement(document.getElementById("questionArea"), {
           delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
@@ -701,7 +869,8 @@
       if (next >= 0 && next < questions.length) {
         loadQuestion(next);
       } else {
-        updatePaletteUI();
+        const subj = getSubjectForIndex(currentIdx, questions[currentIdx]);
+        updatePaletteUI(subj);
       }
     }
 
@@ -710,48 +879,78 @@
       if (firstIdx !== -1) loadQuestion(firstIdx);
     }
 
-    function buildPalette() {
+    /* ================= SUBJECT-WISE PALETTE (1-45, 46-90, 91-135, 136-180) ================= */
+    function buildSubjectPalette(subj) {
+      currentPaletteSubject = subj;
       const grid = document.getElementById("paletteGrid");
       grid.innerHTML = "";
-      questions.forEach((_, idx) => {
+
+      const indices = [];
+      questions.forEach((q, idx) => {
+        if (getSubjectForIndex(idx, q) === subj) indices.push(idx);
+      });
+
+      if (indices.length > 0) {
+        const firstNum = indices[0] + 1;
+        const lastNum = indices[indices.length - 1] + 1;
+        document.getElementById("paletteSubLabel").textContent = `${subj} (${firstNum}–${lastNum})`;
+      } else {
+        document.getElementById("paletteSubLabel").textContent = `${subj} Palette`;
+      }
+
+      indices.forEach(idx => {
         const btn = document.createElement("button");
         btn.className = "pal-btn st-not-visited";
         btn.textContent = idx + 1;
         btn.id = `pal-${idx}`;
-        btn.onclick = () => loadQuestion(idx);
+        btn.onclick = () => {
+          loadQuestion(idx);
+          closeMobilePalette();
+        };
         grid.appendChild(btn);
       });
     }
 
-    function updatePaletteUI() {
-      let ans = 0, notAns = 0, notVis = 0, marked = 0;
-      statuses.forEach((st, idx) => {
-        const btn = document.getElementById(`pal-${idx}`);
-        btn.className = "pal-btn";
-        if (st === "not_visited") { btn.classList.add("st-not-visited"); notVis++; }
-        else if (st === "not_answered") { btn.classList.add("st-not-answered"); notAns++; }
-        else if (st === "answered") { btn.classList.add("st-answered"); ans++; }
-        else if (st === "marked") { btn.classList.add("st-marked"); marked++; }
-        else if (st === "marked_answered") { btn.classList.add("st-marked-answered"); marked++; ans++; }
+    function updatePaletteUI(subj) {
+      let ans = 0, notAns = 0, notVis = 0, marked = 0, overallAns = 0;
 
-        if (idx === currentIdx) btn.classList.add("current-q");
+      statuses.forEach((st, idx) => {
+        if (st === "answered" || st === "marked_answered") overallAns++;
+
+        if (getSubjectForIndex(idx, questions[idx]) === subj) {
+          const btn = document.getElementById(`pal-${idx}`);
+          if (btn) {
+            btn.className = "pal-btn";
+            if (st === "not_visited") { btn.classList.add("st-not-visited"); notVis++; }
+            else if (st === "not_answered") { btn.classList.add("st-not-answered"); notAns++; }
+            else if (st === "answered") { btn.classList.add("st-answered"); ans++; }
+            else if (st === "marked") { btn.classList.add("st-marked"); marked++; }
+            else if (st === "marked_answered") { btn.classList.add("st-marked-answered"); marked++; ans++; }
+            if (idx === currentIdx) btn.classList.add("current-q");
+          }
+        }
       });
+
       document.getElementById("cntAns").textContent = ans;
       document.getElementById("cntNotAns").textContent = notAns;
       document.getElementById("cntNotVis").textContent = notVis;
       document.getElementById("cntMarked").textContent = marked;
+      document.getElementById("paletteTotalAns").textContent = `Total: ${overallAns}/${questions.length}`;
     }
 
     function confirmSubmit() {
       const answeredCount = responses.filter(r => r !== null).length;
       if (confirm(`Submit test now?\nAnswered: ${answeredCount} / ${questions.length}\nUnattempted: ${questions.length - answeredCount}`)) {
+        closeMobilePalette();
         finishExam();
       }
     }
 
+    /* ================= POST-TEST ANALYSER ================= */
     function finishExam() {
       recordTimeOnCurrent();
       clearInterval(timerInterval);
+      document.body.classList.remove("exam-active");
       document.getElementById("examScreen").style.display = "none";
       document.getElementById("resultScreen").style.display = "block";
 
