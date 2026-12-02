@@ -32,7 +32,6 @@
       --purple: #a855f7;
     }
 
-    /* Strict Classic NTA White Interface */
     :root[data-theme="nta"] {
       --bg-app: #eef2f6;
       --bg-surface: #ffffff;
@@ -58,7 +57,7 @@
     html, body { background: var(--bg-app); color: var(--text-primary); min-height: 100vh; }
     body { display: flex; flex-direction: column; }
 
-    /* Lock viewport during exam so Save & Next is ALWAYS visible without page scrolling */
+    /* Lock viewport during exam so Save & Next stays pinned at bottom */
     body.exam-active {
       height: 100vh;
       height: 100dvh;
@@ -67,32 +66,33 @@
 
     /* ================= BUTTONS & INPUTS ================= */
     .btn {
-      padding: 8px 14px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.88rem;
+      padding: 8px 14px; border: none; border-radius: 7px; font-weight: 600; font-size: 0.87rem;
       cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap;
+      white-space: nowrap; justify-content: center;
     }
     .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled {
-      opacity: 0.45; cursor: not-allowed; filter: grayscale(40%);
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(40%); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
     .btn-success { background: #16a34a; color: #fff; }
     .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-warning:hover:not(:disabled) { background: #b45309; }
     .btn-purple { background: #7e22ce; color: #fff; }
     .btn-purple:hover:not(:disabled) { background: #6b21a8; }
     .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
-    .btn-outline:hover:not(:disabled) { background: var(--option-hover); }
+    .btn-outline:hover:not(:disabled) { background: var(--option-hover); border-color: var(--accent); }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     input[type="text"], input[type="search"] {
       background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
-      padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; width: 100%; outline: none;
+      padding: 10px 13px; border-radius: 8px; font-size: 0.94rem; width: 100%; outline: none;
     }
-    input[type="text"]:focus, input[type="search"]:focus {
-      border-color: var(--accent);
-    }
+    input[type="text"]:focus, input[type="search"]:focus { border-color: var(--accent); }
+
+    .svg-ic { width: 15px; height: 15px; flex-shrink: 0; vertical-align: -2px; }
 
     /* ================= TOP BAR ================= */
     .topbar {
@@ -100,34 +100,31 @@
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid var(--border-color); flex-shrink: 0; gap: 10px;
     }
-    .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .badge-mode { background: #f59e0b; color: #000; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 800; }
     .topbar-right { display: flex; align-items: center; gap: 8px; }
     .theme-toggle {
       background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3);
       padding: 5px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
-
-    /* Mobile 3-line Hamburger Toggle Button (hidden on desktop) */
     .mobile-palette-btn {
       display: none;
       background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35);
-      padding: 5px 10px; border-radius: 6px; font-size: 1.1rem; line-height: 1; cursor: pointer;
+      padding: 5px 10px; border-radius: 6px; font-size: 1.05rem; line-height: 1; cursor: pointer;
       align-items: center; gap: 6px; font-weight: 700;
     }
 
-    /* ================= 1ST PAGE: TEST HUB (CORNER LOGO ONLY HERE) ================= */
+    /* ================= HUB & CATEGORY CONTAINERS ================= */
     .hub-container {
       max-width: 1060px; margin: 22px auto 0; padding: 0 16px 28px; width: 100%;
       flex: 1; display: flex; flex-direction: column;
     }
-
     .hub-top-row {
       display: flex; justify-content: space-between; align-items: flex-start;
       gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
     }
     .hub-intro { flex: 1; min-width: 240px; }
-    .hub-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.2px; }
+    .hub-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.2px; }
     .hub-sub { font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px; }
 
     /* Separate Corner Brand Box on Page 1 Only */
@@ -143,19 +140,70 @@
     .corner-brand-name { font-size: 0.9rem; font-weight: 800; line-height: 1.1; }
     .corner-brand-tag { font-size: 0.72rem; color: var(--text-secondary); }
 
-    .hub-toolbar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 12px; margin-bottom: 18px;
+    /* Resume Banner (Surprise #2: Crash Recovery) */
+    .resume-banner {
+      display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid var(--warning);
+      border-radius: 12px; padding: 13px 16px; margin-bottom: 18px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
-    .search-wrap { flex: 1; min-width: 220px; max-width: 420px; }
-    .hub-stats-pills { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; }
+    .resume-banner.visible { display: flex; }
+    .resume-info { font-size: 0.88rem; line-height: 1.45; }
+    .resume-info strong { color: var(--warning); }
+
+    .hub-stats-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center;
+    }
     .pill {
       background: var(--bg-surface); border: 1px solid var(--border-color);
-      padding: 6px 12px; border-radius: 999px; font-weight: 600; color: var(--text-secondary);
+      padding: 6px 13px; border-radius: 999px; font-weight: 600; font-size: 0.82rem;
+      color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;
     }
 
+    /* ================= 3 CATEGORY FOLDER CARDS (FRONT PAGE) ================= */
+    .categories-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px; margin-top: 4px;
+    }
+    .cat-box {
+      background: var(--bg-surface); border: 1.5px solid var(--border-color); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      position: relative; overflow: hidden;
+    }
+    .cat-box:hover {
+      transform: translateY(-3px); border-color: var(--accent); background: var(--bg-card);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    }
+    .cat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .cat-icon {
+      width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 800; flex-shrink: 0;
+    }
+    .cat-ic-p1 { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+    .cat-ic-p2 { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.35); }
+    .cat-ic-ot { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .cat-count-badge {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);
+    }
+    .cat-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 5px; }
+    .cat-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 18px; }
+    .cat-foot {
+      display: flex; justify-content: space-between; align-items: center; padding-top: 12px;
+      border-top: 1px solid var(--border-color); font-size: 0.82rem; font-weight: 700; color: var(--accent);
+    }
+
+    /* ================= CATEGORY TESTS VIEW (2ND PAGE) ================= */
+    #categoryScreen { display: none; }
+    .cat-nav-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .cat-nav-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .search-wrap { flex: 1; min-width: 220px; max-width: 360px; }
+
     .tests-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 16px;
     }
     .test-box {
@@ -164,12 +212,24 @@
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .test-box:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--bg-card); }
+    .test-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .test-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
-      border-radius: 5px; background: rgba(59,130,246,0.16); color: var(--accent); margin-bottom: 10px;
+      display: inline-block; font-size: 0.71rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 5px; background: rgba(59,130,246,0.16); color: var(--accent);
     }
-    .test-name { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
-    .test-meta { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .best-score-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+      background: rgba(34, 197, 94, 0.16); color: var(--success); border: 1px solid rgba(34,197,94,0.3);
+    }
+    .test-name { font-size: 1.04rem; font-weight: 700; line-height: 1.38; margin-bottom: 10px; }
+    .test-meta {
+      font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 16px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    }
+    .meta-chip { display: inline-flex; align-items: center; gap: 5px; }
+    .test-actions-row { display: flex; gap: 8px; }
+    .test-actions-row .btn-syllabus { flex: 0.9; }
+    .test-actions-row .btn-start { flex: 1.3; }
 
     /* Subtle Low-Visibility Footer Credit */
     .subtle-credit {
@@ -178,7 +238,7 @@
       opacity: 0.34; user-select: none;
     }
 
-    /* ================= INSTRUCTIONS POPUP MODAL (WITH STRICT NAME INPUT) ================= */
+    /* ================= MODALS (SYLLABUS + INSTRUCTIONS) ================= */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74);
       z-index: 2000; align-items: center; justify-content: center; padding: 16px;
@@ -187,7 +247,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
-      max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto;
+      max-width: 650px; width: 100%; max-height: 92vh; overflow-y: auto;
       padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
     .modal-header {
@@ -202,27 +262,36 @@
     }
     .modal-close:hover { color: var(--text-primary); }
 
+    .syllabus-block {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .syllabus-sub-title {
+      font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 5px; display: flex; align-items: center; gap: 6px;
+    }
+    .syl-phy { color: #60a5fa; }
+    .syl-chem { color: #f59e0b; }
+    .syl-bio { color: #4ade80; }
+    .syllabus-topics { font-size: 0.88rem; color: var(--text-primary); line-height: 1.55; }
+
     .modal-name-box {
       background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
       padding: 13px 14px; margin-bottom: 16px;
     }
-    .modal-name-box label {
-      display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; color: var(--text-primary);
-    }
+    .modal-name-box label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
     .req-star { color: var(--danger); }
-    .name-hint {
-      font-size: 0.76rem; color: var(--danger); margin-top: 6px; display: block;
-    }
+    .name-hint { font-size: 0.76rem; color: var(--danger); margin-top: 6px; display: block; }
     .name-hint.valid { color: var(--success); }
 
-    .modal-rules { font-size: 0.89rem; line-height: 1.58; color: var(--text-primary); }
+    .modal-rules { font-size: 0.89rem; line-height: 1.58; }
     .modal-rules ul { margin-left: 18px; margin-top: 6px; color: var(--text-secondary); }
     .modal-rules li { margin-bottom: 5px; }
     .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin-top: 14px; }
     .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
     .modal-actions {
       display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;
-      padding-top: 14px; border-top: 1px solid var(--border-color);
+      padding-top: 14px; border-top: 1px solid var(--border-color); flex-wrap: wrap;
     }
 
     /* ================= PALETTE SHAPES ================= */
@@ -240,10 +309,8 @@
       font-size: 9px; width: 13px; height: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     }
 
-    /* ================= EXAM INTERFACE (FIXED VIEWPORT, ZERO PAGE SCROLL) ================= */
-    #examScreen {
-      display: none; flex: 1; min-height: 0; flex-direction: column; overflow: hidden;
-    }
+    /* ================= EXAM INTERFACE ================= */
+    #examScreen { display: none; flex: 1; min-height: 0; flex-direction: column; overflow: hidden; }
     .exam-subbar {
       background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 7px 14px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -263,30 +330,32 @@
     .timer-low { color: #ef4444; border-color: #ef4444; animation: pulse 1s infinite; }
     @keyframes pulse { 50% { opacity: 0.6; } }
 
-    .exam-workspace {
-      display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative;
-    }
-    .question-pane {
-      flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
-    }
+    .exam-workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative; }
+    .question-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
     .q-header {
       padding: 8px 18px; border-bottom: 1px solid var(--border-color); background: var(--bg-surface);
-      display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600;
-      flex-shrink: 0;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; font-weight: 600;
+      flex-shrink: 0; gap: 8px; flex-wrap: wrap;
     }
-    .q-scroll {
-      flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px;
+    .q-header-right { display: flex; align-items: center; gap: 10px; }
+    .zoom-controls { display: inline-flex; gap: 4px; }
+    .zoom-btn {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);
+      border-radius: 5px; padding: 2px 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
-    .q-text { font-size: 1.02rem; line-height: 1.62; margin-bottom: 16px; }
+    .zoom-btn:hover { border-color: var(--accent); }
+
+    .q-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px; }
+    .q-text { font-size: var(--q-font-size, 1.02rem); line-height: 1.62; margin-bottom: 16px; }
     .q-img {
       max-width: 100%; max-height: 250px; border-radius: 6px; margin: 10px 0 14px;
       border: 1px solid var(--border-color); display: block; background: #fff; padding: 4px;
     }
-
     .options-list { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
     .option-card {
       display: flex; align-items: flex-start; gap: 12px; padding: 11px 15px; border-radius: 8px;
       border: 1.5px solid var(--border-color); background: var(--bg-surface); cursor: pointer; transition: 0.12s;
+      font-size: var(--q-font-size, 0.98rem);
     }
     .option-card:hover { background: var(--option-hover); }
     .option-card.selected { background: var(--option-selected); border-color: var(--option-selected-border); }
@@ -296,14 +365,14 @@
     }
     .option-card.selected .opt-radio { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* Always pinned at bottom of question pane */
     .q-footer {
       padding: 10px 16px; border-top: 1px solid var(--border-color); background: var(--bg-surface);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
       flex-shrink: 0;
     }
+    .kbd-hint { font-size: 0.72rem; color: var(--text-secondary); opacity: 0.75; }
 
-    /* Right Sidebar Palette (Shows 45 Qs of Current Subject Only) */
+    /* Right Sidebar Palette */
     .palette-pane {
       width: 295px; min-height: 0; border-left: 1px solid var(--border-color); background: var(--bg-surface);
       display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
@@ -338,14 +407,10 @@
     }
     .pal-btn.current-q { outline: 2.5px solid var(--warning); outline-offset: 2px; }
     .palette-footer { padding: 10px 12px; border-top: 1px solid var(--border-color); flex-shrink: 0; }
-
-    /* Mobile Drawer Backdrop */
-    .palette-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 900;
-    }
+    .palette-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 900; }
     .palette-backdrop.open { display: block; }
 
-    /* ================= ANALYSER & RESULTS ================= */
+    /* ================= POST-TEST ANALYSER & MISTAKE TAGS ================= */
     #resultScreen { display: none; max-width: 1120px; margin: 24px auto; padding: 0 16px 40px; width: 100%; }
     .card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; }
     .score-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
@@ -360,6 +425,20 @@
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
     th { background: var(--bg-card); font-weight: 700; }
 
+    /* Mistake Tag Summary Bar */
+    .mistake-summary-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .mistake-summary-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .ms-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
+      cursor: pointer; transition: 0.12s;
+    }
+    .ms-pill.has-count { border-color: var(--accent); color: var(--text-primary); }
+    .ms-pill.active-filter { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     .review-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
     .sol-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 18px; margin-bottom: 14px; }
     .sol-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.83rem; margin-bottom: 10px; }
@@ -373,19 +452,39 @@
       border-left: 3px solid var(--success); font-size: 0.92rem; line-height: 1.55;
     }
 
-    /* ================= MOBILE RESPONSIVE (SLIDE-OUT PALETTE DRAWER) ================= */
-    @media (max-width: 860px) {
-      .badge-mode { display: none; }
-      #testTitleBanner { display: none; }
-      body.exam-active .mobile-palette-btn { display: inline-flex; }
+    /* Interactive Mistake Tag Picker on Solution Cards */
+    .mistake-tags-row {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color);
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .mt-label { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); margin-right: 4px; }
+    .mtag-btn {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary);
+      cursor: pointer; transition: 0.12s;
+    }
+    .mtag-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .mtag-btn.selected { color: #fff; border-color: transparent; }
+    .mtag-btn.selected[data-tag="Silly Mistake"] { background: #eab308; color: #000; }
+    .mtag-btn.selected[data-tag="Conceptual Gap"] { background: #ef4444; }
+    .mtag-btn.selected[data-tag="Formula / NCERT Miss"] { background: #8b5cf6; }
+    .mtag-btn.selected[data-tag="Calculation Error"] { background: #f97316; }
+    .mtag-btn.selected[data-tag="Time Pressure"] { background: #0ea5e9; }
+    .mtag-btn.selected[data-tag="Guesswork"] { background: #64748b; }
 
+    /* Print-only selected tags display */
+    .print-tags-line { display: none; margin-top: 8px; font-size: 0.82rem; font-weight: 700; }
+
+    /* ================= MOBILE RESPONSIVE ================= */
+    @media (max-width: 860px) {
+      .badge-mode, #testTitleBanner, .kbd-hint { display: none; }
+      body.exam-active .mobile-palette-btn { display: inline-flex; }
       .exam-subbar { padding: 6px 10px; }
       .sub-tab { padding: 5px 8px; font-size: 0.76rem; }
       .timer-box { font-size: 0.92rem; padding: 4px 8px; }
       .q-scroll { padding: 12px 14px; }
       .q-footer { padding: 8px 10px; }
       .q-footer .btn { padding: 7px 10px; font-size: 0.8rem; }
-
       .palette-pane {
         position: fixed; top: 0; right: -320px; bottom: 0; width: 295px; max-width: 86vw;
         z-index: 1000; transition: right 0.25s ease; box-shadow: -8px 0 28px rgba(0,0,0,0.45);
@@ -397,10 +496,16 @@
     /* ================= PRINT / MISTAKE BOOK PDF ================= */
     @media print {
       body, body.exam-active { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; }
-      .topbar, #hubScreen, #examScreen, .no-print, .modal-backdrop, .palette-backdrop, .subtle-credit { display: none !important; }
+      .topbar, #hubScreen, #categoryScreen, #examScreen, .no-print, .modal-backdrop, .palette-backdrop, .subtle-credit { display: none !important; }
       #resultScreen { display: block !important; max-width: 100%; margin: 0; padding: 0; }
-      .sol-card { break-inside: avoid; border: 1px solid #ccc; background: #fff; color: #000; }
-      .explanation-box { background: #f8fafc; color: #000; border-left: 3px solid #16a34a; }
+      .card, .stat-card, .mentor-box, .mistake-summary-card, .sol-card {
+        background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important;
+      }
+      .sol-card { break-inside: avoid; }
+      .explanation-box { background: #f8fafc !important; color: #000 !important; border-left: 3px solid #16a34a !important; }
+      .mistake-tags-row { display: none !important; }
+      .print-tags-line.has-tags { display: block !important; color: #b91c1c !important; }
+      .ms-pill { border: 1px solid #94a3b8 !important; color: #000 !important; background: #f1f5f9 !important; }
     }
   </style>
 </head>
@@ -408,28 +513,26 @@
 
   <!-- TOP BAR -->
   <header class="topbar">
-    <div class="brand">
+    <div class="brand" onclick="goHomeIfSafe()">
       <span>NEET CBT TEST HUB</span>
       <span class="badge-mode">180 Qs • 720 Marks</span>
     </div>
     <div class="topbar-right">
       <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">☀️ NTA White</button>
-      <!-- Mobile 3-line Hamburger Button to Open/Hide Question Palette -->
       <button class="mobile-palette-btn" id="mobilePaletteBtn" onclick="toggleMobilePalette()" aria-label="Toggle Question Palette">
         ☰ <span style="font-size:0.78rem;">Palette</span>
       </button>
     </div>
   </header>
 
-  <!-- ==================== 1. FIRST PAGE: TEST HUB ==================== -->
+  <!-- ==================== 1. FRONT PAGE: CATEGORY FOLDERS ==================== -->
   <main id="hubScreen" class="hub-container">
     <div class="hub-top-row">
       <div class="hub-intro">
-        <div class="hub-title">Choose a Test to Begin</div>
-        <div class="hub-sub">Select any test card below for CBT practice, time analysis &amp; mistake PDF.</div>
+        <div class="hub-title">Choose a Test Series</div>
+        <div class="hub-sub">Select a phase below to view available tests, syllabus, and launch CBT mode.</div>
       </div>
 
-      <!-- Separate Corner Brand Badge (Only on Page 1) -->
       <div class="corner-brand-box">
         <img src="logo.jpg" alt="BishwasMedDiaries" class="corner-logo-jpg" onerror="this.style.display='none';" />
         <div>
@@ -439,19 +542,62 @@
       </div>
     </div>
 
-    <div class="hub-toolbar">
-      <div class="search-wrap">
-        <input type="search" id="testSearch" placeholder="Search test by name..." oninput="renderTestBoxes()" />
+    <!-- Surprise #2: Crash/Refresh Auto-Resume Banner -->
+    <div class="resume-banner" id="resumeBanner">
+      <div class="resume-info" id="resumeInfoText"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-warning btn-sm" onclick="resumeSavedExam()">▶ Resume Test</button>
+        <button class="btn btn-outline btn-sm" onclick="discardSavedExam()">Discard</button>
       </div>
-      <div class="hub-stats-pills" id="hubStats"></div>
     </div>
 
-    <!-- Test Boxes Grid -->
-    <div class="tests-grid" id="testsGrid"></div>
+    <div class="hub-stats-bar" id="hubStats"></div>
 
-    <!-- Subtle Low-Visibility Footer -->
+    <!-- 3 Category Folder Boxes -->
+    <div class="categories-grid" id="categoriesGrid"></div>
+
     <footer class="subtle-credit">by Likhith</footer>
   </main>
+
+  <!-- ==================== 1B. CATEGORY TESTS LIST VIEW ==================== -->
+  <section id="categoryScreen" class="hub-container">
+    <div class="cat-nav-bar">
+      <div class="cat-nav-left">
+        <button class="btn btn-outline" onclick="backToCategories()">← All Series</button>
+        <div>
+          <div class="hub-title" id="catPageTitle" style="font-size:1.25rem;">RTS Phase 1</div>
+          <div class="hub-sub" id="catPageSub"></div>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="testSearch" placeholder="Search test in this series..." oninput="renderCategoryTests()" />
+      </div>
+    </div>
+
+    <div class="tests-grid" id="testsGrid"></div>
+
+    <footer class="subtle-credit">by Likhith</footer>
+  </section>
+
+  <!-- ==================== SYLLABUS POPUP MODAL ==================== -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="sylTestTitle">Test Syllabus</div>
+          <div class="modal-sub" id="sylTestMeta">Topics covered in this test</div>
+        </div>
+        <button class="modal-close" onclick="closeSyllabusModal()" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="syllabusBody"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeSyllabusModal()">Close</button>
+        <button class="btn btn-primary" id="sylStartBtn" onclick="startFromSyllabus()">Start This Test →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== INSTRUCTIONS POPUP MODAL (STRICT NAME REQUIRED) ==================== -->
   <div class="modal-backdrop" id="instructionsModal" role="dialog" aria-modal="true">
@@ -464,7 +610,6 @@
         <button class="modal-close" onclick="closeInstructionsModal()" aria-label="Close">&times;</button>
       </div>
 
-      <!-- Strict Candidate Name Input -->
       <div class="modal-name-box">
         <label for="candidateName">Enter Your Full Name <span class="req-star">*</span></label>
         <input type="text" id="candidateName" placeholder="Type your name to unlock Start Test..." autocomplete="name" oninput="validateNameInput()" />
@@ -476,8 +621,8 @@
         <ul>
           <li><strong>Subjects:</strong> Physics (Q1–45), Chemistry (Q46–90), Botany (Q91–135), Zoology (Q136–180).</li>
           <li><strong>Marking Scheme:</strong> <strong>+4</strong> for each correct answer, <strong>-1</strong> for each wrong answer, <strong>0</strong> for unattempted.</li>
-          <li><strong>Auto-Submit:</strong> Test submits automatically when the countdown reaches <strong>00:00:00</strong>.</li>
-          <li><strong>Palette Navigation:</strong> Question palette automatically switches subject-wise (1–45, 46–90, 91–135, 136–180) as you move forward.</li>
+          <li><strong>Auto-Save Protection:</strong> Your progress &amp; timer auto-save every few seconds in case your browser refreshes.</li>
+          <li><strong>Palette Navigation:</strong> Question palette automatically switches subject-wise (1–45, 46–90, 91–135, 136–180).</li>
         </ul>
 
         <div class="legend-grid">
@@ -496,7 +641,7 @@
     </div>
   </div>
 
-  <!-- ==================== 2. EXAM SCREEN (LOCKED VIEWPORT, NO PAGE SCROLL) ==================== -->
+  <!-- ==================== 2. EXAM SCREEN ==================== -->
   <section id="examScreen">
     <div class="exam-subbar">
       <div class="subject-tabs" id="subjectTabs">
@@ -512,11 +657,16 @@
     </div>
 
     <div class="exam-workspace">
-      <!-- Left Question Pane -->
       <div class="question-pane">
         <div class="q-header">
           <span id="qNumberLabel">Question 1 of 180 • Physics</span>
-          <span>Marks: <strong style="color:var(--success)">+4</strong> / <strong style="color:var(--danger)">-1</strong></span>
+          <div class="q-header-right">
+            <div class="zoom-controls" title="Adjust Question Text Size">
+              <button class="zoom-btn" onclick="changeFontSize(-0.08)">A-</button>
+              <button class="zoom-btn" onclick="changeFontSize(0.08)">A+</button>
+            </div>
+            <span>Marks: <strong style="color:var(--success)">+4</strong> / <strong style="color:var(--danger)">-1</strong></span>
+          </div>
         </div>
 
         <div class="q-scroll" id="questionArea">
@@ -526,10 +676,11 @@
         </div>
 
         <div class="q-footer">
-          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
             <button class="btn btn-outline" onclick="clearResponse()">Clear</button>
             <button class="btn btn-purple" onclick="markReviewAndNext()">Mark &amp; Next</button>
+            <span class="kbd-hint">Keys: A–D select • Enter save • ←/→ move</span>
           </div>
           <div style="display:flex; gap:7px;">
             <button class="btn btn-outline" onclick="navigateRelative(-1)">← Prev</button>
@@ -538,17 +689,15 @@
         </div>
       </div>
 
-      <!-- Mobile Drawer Backdrop -->
       <div class="palette-backdrop" id="paletteBackdrop" onclick="closeMobilePalette()"></div>
 
-      <!-- Right Question Palette (Subject-wise 45 Qs at a time) -->
       <aside class="palette-pane" id="palettePane">
         <div class="candidate-strip">
           <div class="cand-left">
             <div class="avatar" id="avatarInitial">B</div>
             <div>
               <div style="font-weight:700;" id="displayCandidateName">NEET Aspirant</div>
-              <div style="font-size:0.73rem; color:var(--text-secondary);">NEET CBT Mode</div>
+              <div style="font-size:0.73rem; color:var(--text-secondary);" id="examModeSub">NEET CBT Mode</div>
             </div>
           </div>
           <button class="palette-close-btn" onclick="closeMobilePalette()" aria-label="Close Palette">✕</button>
@@ -563,14 +712,14 @@
 
         <div class="palette-grid-wrap">
           <div class="palette-sub-head">
-            <span id="paletteSubLabel">Physics Palette (1–45)</span>
+            <span id="paletteSubLabel">Physics (1–45)</span>
             <span style="font-size:0.74rem; color:var(--text-secondary);" id="paletteTotalAns">Total: 0/180</span>
           </div>
           <div class="palette-grid" id="paletteGrid"></div>
         </div>
 
         <div class="palette-footer">
-          <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="confirmSubmit()">
+          <button class="btn btn-danger" style="width:100%;" onclick="confirmSubmit()">
             Submit Test
           </button>
         </div>
@@ -585,7 +734,8 @@
         <h2 id="resHeaderTitle">Performance Analysis Report</h2>
         <p style="color:var(--text-secondary); font-size:0.9rem;" id="resSubTitle"></p>
       </div>
-      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+      <div class="no-print" style="display:flex; gap:9px; flex-wrap:wrap;">
+        <button class="btn btn-warning" id="reattemptMistakesBtn" onclick="startMistakesReattempt()">🔁 Re-attempt Mistakes</button>
         <button class="btn btn-primary" onclick="downloadMistakePDF()">📄 Save Mistake Book PDF</button>
         <button class="btn btn-success" onclick="copyTelegramSummary()">📋 Copy Score for Telegram</button>
         <button class="btn btn-outline" onclick="location.reload()">↻ Back to Test Hub</button>
@@ -595,7 +745,7 @@
     <div class="score-hero" id="scoreHeroCards"></div>
     <div class="mentor-box" id="mentorDiagnosis"></div>
 
-    <div class="card" style="overflow-x:auto; margin-bottom:22px;">
+    <div class="card" style="overflow-x:auto; margin-bottom:20px;">
       <h3 style="margin-bottom:8px;">Subject-Wise Breakdown &amp; Pacing</h3>
       <table>
         <thead>
@@ -613,13 +763,22 @@
       </table>
     </div>
 
+    <!-- Mistake Tag Tracker Summary (Also prints in Mistake Book PDF) -->
+    <div class="mistake-summary-card" id="mistakeSummaryCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="font-size:1rem;">🏷️ Mistake Tag Analysis <span class="no-print" style="font-size:0.78rem; font-weight:500; color:var(--text-secondary);">(Tag your mistakes below—saved automatically in Mistake PDF)</span></h3>
+      </div>
+      <div class="mistake-summary-pills" id="mistakeSummaryPills"></div>
+    </div>
+
     <div class="no-print">
       <h3>Detailed Solutions &amp; Mistake Review</h3>
-      <div class="review-controls">
-        <button class="btn btn-primary" onclick="renderSolutions('mistakes')">Wrong + Skipped (Mistake Book)</button>
-        <button class="btn btn-outline" onclick="renderSolutions('wrong')">Wrong Only</button>
-        <button class="btn btn-outline" onclick="renderSolutions('traps')">⏱️ Time Traps (&gt;90s Wrong)</button>
-        <button class="btn btn-outline" onclick="renderSolutions('all')">All Questions</button>
+      <div class="review-controls" id="reviewFilterBar">
+        <button class="btn btn-primary" data-filter="mistakes" onclick="renderSolutions('mistakes')">Wrong + Skipped (Mistake Book)</button>
+        <button class="btn btn-outline" data-filter="wrong" onclick="renderSolutions('wrong')">Wrong Only</button>
+        <button class="btn btn-outline" data-filter="traps" onclick="renderSolutions('traps')">⏱️ Time Traps (&gt;90s Wrong)</button>
+        <button class="btn btn-outline" data-filter="tagged" onclick="renderSolutions('tagged')">🏷️ Tagged Only</button>
+        <button class="btn btn-outline" data-filter="all" onclick="renderSolutions('all')">All Questions</button>
       </div>
     </div>
 
@@ -627,21 +786,79 @@
     <div class="subtle-credit">by Likhith</div>
   </section>
 
-  <!-- ==================== TEST REGISTRY (PASTE 1 LINE PER NEW TEST) ==================== -->
+  <!-- ==================== TEST REGISTRY ==================== -->
   <script>
     window.NEET_TESTS = [];
   </script>
 
   <!-- === PASTE NEW TEST SCRIPT TAGS BELOW THIS LINE === -->
-  <script src="tests/nrts-08-neet.js"></script>
   <script src="tests/aits-02-neet.js"></script>
+  <script src="tests/nrts-08-neet.js"></script>
   <!-- === PASTE NEW TEST SCRIPT TAGS ABOVE THIS LINE === -->
 
   <script>
     /* ================= GOOGLE SHEET LIVE TRACKER CONFIG ================= */
     // Paste your deployed Google Apps Script Web App URL between the quotes below:
-    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz5ts3Yw5hW3Rto7kYbu7z3rSX0SJ5jwtvytT1SleaFz35z7DBYbTPPC0DafjVmvi2-VQ/exec";
+    const GOOGLE_SHEET_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 
+    /* ================= CATEGORIES & BUILT-IN SYLLABUS ================= */
+    const CATEGORIES = [
+      {
+        id: "rts-phase-1",
+        title: "RTS Phase 1",
+        short: "P1",
+        iconClass: "cat-ic-p1",
+        desc: "Physics Wallah Real Test Series — Dropper NEET 2027 (Phase 1)"
+      },
+      {
+        id: "rts-phase-2",
+        title: "RTS Phase 2",
+        short: "P2",
+        iconClass: "cat-ic-p2",
+        desc: "Physics Wallah Real Test Series — Dropper NEET 2027 (Phase 2)"
+      },
+      {
+        id: "other",
+        title: "Other Tests",
+        short: "OT",
+        iconClass: "cat-ic-ot",
+        desc: "All India Test Series (AITS), Mock Papers & Custom Practice Tests"
+      }
+    ];
+
+    const BUILTIN_SYLLABUS = {
+      "nrts-08-neet-2027": {
+        physics: "Basic Maths & Calculus (Mathematical Tools), Vectors, Units and Measurements, Motion in a Straight Line, Motion in a Plane, Laws of Motion, Work, Energy and Power, Centre of Mass & System of Particles, Rotational Motion, Gravitation, Mechanical Properties of Solids",
+        chemistry: "Some Basic Concepts of Chemistry, Redox Reactions, Solutions, Thermodynamics & Thermochemistry, Chemical Equilibrium, Ionic Equilibrium, Electrochemistry, Chemical Kinetics, Structure of Atom, Classification of Elements & Periodicity in Properties, Chemical Bonding and Molecular Structure",
+        biology: "Cell: The Unit of Life, Cell Cycle and Cell Division, The Living World, Biological Classification, Plant Kingdom, Morphology of Flowering Plants, Anatomy of Flowering Plants, Respiration in Plants, Structural Organization in Animals, Breathing and Exchange of Gases, Body Fluids and Circulation, Excretory Products & Their Elimination, Locomotion & Movement, Neural Control & Coordination"
+      },
+      "aits-02-set-1": {
+        physics: "Units and Measurements, Laws of Motion, Work, Energy and Power, Centre of Mass & System of Particles",
+        chemistry: "Structure of Atom, Thermodynamics & Thermochemistry",
+        biology: "Cell Cycle and Cell Division, Breathing and Exchange of Gases, Body Fluids and Circulation"
+      }
+    };
+
+    const MISTAKE_TAGS = [
+      "Silly Mistake",
+      "Conceptual Gap",
+      "Formula / NCERT Miss",
+      "Calculation Error",
+      "Time Pressure",
+      "Guesswork"
+    ];
+
+    const SAVE_KEY = "bmd_neet_cbt_autosave_v1";
+    const BEST_KEY = "bmd_neet_cbt_bests_v1";
+
+    /* ================= CLEAN INLINE SVG ICONS ================= */
+    const IC_LIST = `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M5 6h.01M5 12h.01M5 18h.01"/></svg>`;
+    const IC_TROPHY = `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`;
+    const IC_CLOCK = `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+    const IC_BOOK = `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+    const IC_FOLDER = `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+
+    /* ================= TRACKER HELPERS ================= */
     function getDeviceInfo() {
       const ua = navigator.userAgent || "";
       let deviceType = "Desktop";
@@ -663,12 +880,7 @@
       else if (/Firefox/i.test(ua)) browser = "Firefox";
       else if (/Safari/i.test(ua)) browser = "Safari";
 
-      return {
-        deviceType,
-        os,
-        browser,
-        screen: `${window.screen.width}x${window.screen.height}`
-      };
+      return { deviceType, os, browser, screen: `${window.screen.width}x${window.screen.height}` };
     }
 
     function logToGoogleSheet(eventName, extra = {}) {
@@ -695,31 +907,73 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-      } catch (e) {
-        // Silent fail so tracking never interrupts exam flow
-      }
+      } catch (e) {}
     }
 
     /* ================= STATE ================= */
+    let activeCategoryId = null;
+    let syllabusTestIdx = null;
     let pendingTestIdx = null;
     let activeTest = null;
+    let isMistakeReattempt = false;
     let questions = [];
     let currentIdx = 0;
     let currentPaletteSubject = null;
     let responses = [];
     let statuses = [];
     let timeSpent = [];
+    let questionMistakeTags = {}; // { qIdx: ["Silly Mistake", ...] }
+    let activeSolFilter = "mistakes";
+    let activeTagFilter = null;
     let qStartTimestamp = null;
     let totalSecondsLeft = 180 * 60;
     let timerInterval = null;
     let candidateName = "";
     let analysisCache = null;
+    let qFontSize = 1.02;
 
+    function getTestCategory(test) {
+      if (test.category) return test.category;
+      const text = ((test.id || "") + " " + (test.title || "")).toLowerCase();
+      if (text.includes("phase 2") || text.includes("phase-2") || text.includes("p2")) return "rts-phase-2";
+      if (text.includes("real test series") || text.includes("nrts") || text.includes("rts")) return "rts-phase-1";
+      return "other";
+    }
+
+    function getTestSyllabus(test) {
+      if (test.syllabus) return test.syllabus;
+      if (test.id && BUILTIN_SYLLABUS[test.id]) return BUILTIN_SYLLABUS[test.id];
+      return null;
+    }
+
+    function getBestScores() {
+      try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; }
+    }
+
+    function saveBestScore(testId, score, maxMarks) {
+      if (!testId || isMistakeReattempt) return;
+      try {
+        const bests = getBestScores();
+        const prev = bests[testId];
+        if (!prev) {
+          bests[testId] = { best: score, max: maxMarks, attempts: 1 };
+        } else {
+          bests[testId] = {
+            best: Math.max(prev.best, score),
+            max: maxMarks,
+            attempts: (prev.attempts || 1) + 1
+          };
+        }
+        localStorage.setItem(BEST_KEY, JSON.stringify(bests));
+      } catch (e) {}
+    }
+
+    /* ================= INIT ================= */
     window.addEventListener("DOMContentLoaded", () => {
-      renderTestBoxes();
+      renderCategoryHub();
+      checkSavedExam();
       logToGoogleSheet("Page Visit", { name: "—", testTitle: "Test Hub" });
 
-      // Allow pressing Enter inside name box when valid
       const nameEl = document.getElementById("candidateName");
       nameEl.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -727,26 +981,110 @@
           confirmStartExam();
         }
       });
+
+      // Keyboard shortcuts during exam (Surprise #3)
+      document.addEventListener("keydown", (e) => {
+        if (!document.body.classList.contains("exam-active")) return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        const k = e.key.toLowerCase();
+        if (k === "a" || k === "1") selectOption(0);
+        else if (k === "b" || k === "2") selectOption(1);
+        else if (k === "c" || k === "3") selectOption(2);
+        else if (k === "d" || k === "4") selectOption(3);
+        else if (k === "enter") { e.preventDefault(); saveAndNext(); }
+        else if (k === "m") { e.preventDefault(); markReviewAndNext(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); navigateRelative(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); navigateRelative(-1); }
+      });
     });
 
-    function renderTestBoxes() {
+    function goHomeIfSafe() {
+      if (document.body.classList.contains("exam-active")) return;
+      document.getElementById("resultScreen").style.display = "none";
+      document.getElementById("categoryScreen").style.display = "none";
+      document.getElementById("hubScreen").style.display = "flex";
+      renderCategoryHub();
+      checkSavedExam();
+    }
+
+    /* ================= 1. FRONT PAGE: CATEGORY FOLDERS ================= */
+    function renderCategoryHub() {
+      const allTests = window.NEET_TESTS || [];
+      const totalQs = allTests.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
+
+      document.getElementById("hubStats").innerHTML = `
+        <span class="pill">${IC_FOLDER} ${CATEGORIES.length} Test Series</span>
+        <span class="pill">${IC_LIST} ${allTests.length} Total Tests</span>
+        <span class="pill">${IC_BOOK} ${totalQs} Total Questions</span>
+      `;
+
+      const grid = document.getElementById("categoriesGrid");
+      grid.innerHTML = "";
+
+      CATEGORIES.forEach(cat => {
+        const testsInCat = allTests.filter(t => getTestCategory(t) === cat.id);
+        const count = testsInCat.length;
+        const qCount = testsInCat.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
+
+        const box = document.createElement("div");
+        box.className = "cat-box";
+        box.onclick = () => openCategory(cat.id);
+        box.innerHTML = `
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon ${cat.iconClass}">${cat.short}</div>
+              <span class="cat-count-badge">${count} ${count === 1 ? "Test" : "Tests"}</span>
+            </div>
+            <div class="cat-title">${cat.title}</div>
+            <div class="cat-desc">${cat.desc}</div>
+          </div>
+          <div class="cat-foot">
+            <span style="color:var(--text-secondary); font-weight:600;">${qCount} Questions</span>
+            <span>Open Series →</span>
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    function openCategory(catId) {
+      activeCategoryId = catId;
+      const cat = CATEGORIES.find(c => c.id === catId);
+      document.getElementById("catPageTitle").textContent = cat ? cat.title : "Tests";
+      document.getElementById("catPageSub").textContent = cat ? cat.desc : "";
+      document.getElementById("testSearch").value = "";
+
+      document.getElementById("hubScreen").style.display = "none";
+      document.getElementById("categoryScreen").style.display = "flex";
+      renderCategoryTests();
+      window.scrollTo(0, 0);
+    }
+
+    function backToCategories() {
+      activeCategoryId = null;
+      document.getElementById("categoryScreen").style.display = "none";
+      document.getElementById("hubScreen").style.display = "flex";
+      renderCategoryHub();
+      checkSavedExam();
+    }
+
+    function renderCategoryTests() {
       const grid = document.getElementById("testsGrid");
-      const statsEl = document.getElementById("hubStats");
       const query = (document.getElementById("testSearch")?.value || "").trim().toLowerCase();
       const allTests = window.NEET_TESTS || [];
-
-      const totalQs = allTests.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
-      statsEl.innerHTML = `
-        <span class="pill">📚 ${allTests.length} Tests Available</span>
-        <span class="pill">❓ ${totalQs} Total Questions</span>
-      `;
+      const bests = getBestScores();
 
       const filtered = allTests
         .map((t, realIdx) => ({ test: t, realIdx }))
+        .filter(({ test }) => getTestCategory(test) === activeCategoryId)
         .filter(({ test }) => !query || (test.title || "").toLowerCase().includes(query));
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">No matching test boxes found.</div>`;
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1/-1; text-align:center; padding:34px; color:var(--text-secondary);">
+            <div style="font-size:1rem; font-weight:700; margin-bottom:6px; color:var(--text-primary);">No tests uploaded in this series yet</div>
+            <div style="font-size:0.86rem;">New tests will appear here automatically as soon as they are added.</div>
+          </div>`;
         return;
       }
 
@@ -755,27 +1093,78 @@
         const qCount = test.questions?.length || 0;
         const mins = test.durationMinutes || 180;
         const maxMarks = qCount * 4;
+        const rec = test.id ? bests[test.id] : null;
+        const bestHtml = rec ? `<span class="best-score-badge">Best: ${rec.best}/${rec.max} (${rec.attempts}x)</span>` : "";
+
         const box = document.createElement("div");
         box.className = "test-box";
         box.innerHTML = `
           <div>
-            <span class="test-tag">NEET CBT TEST</span>
+            <div class="test-head-row">
+              <span class="test-tag">NEET CBT TEST</span>
+              ${bestHtml}
+            </div>
             <div class="test-name">${test.title}</div>
             <div class="test-meta">
-              <span>❓ ${qCount} Qs</span>
-              <span>🏆 ${maxMarks} Marks</span>
-              <span>⏱️ ${mins} Mins</span>
+              <span class="meta-chip">${IC_LIST} ${qCount} Qs</span>
+              <span class="meta-chip">${IC_TROPHY} ${maxMarks} Marks</span>
+              <span class="meta-chip">${IC_CLOCK} ${mins} Mins</span>
             </div>
           </div>
-          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openInstructionsModal(${realIdx})">
-            Start Test →
-          </button>
+          <div class="test-actions-row">
+            <button class="btn btn-outline btn-syllabus" onclick="openSyllabusModal(${realIdx})">${IC_BOOK} Syllabus</button>
+            <button class="btn btn-primary btn-start" onclick="openInstructionsModal(${realIdx})">Start Test →</button>
+          </div>
         `;
         grid.appendChild(box);
       });
     }
 
-    /* ================= INSTRUCTIONS MODAL & STRICT NAME VALIDATION ================= */
+    /* ================= SYLLABUS MODAL ================= */
+    function openSyllabusModal(testIdx) {
+      const test = window.NEET_TESTS[testIdx];
+      if (!test) return;
+      syllabusTestIdx = testIdx;
+      const qCount = test.questions?.length || 0;
+      const mins = test.durationMinutes || 180;
+      document.getElementById("sylTestTitle").textContent = test.title;
+      document.getElementById("sylTestMeta").textContent = `${qCount} Questions • ${qCount * 4} Marks • ${mins} Minutes`;
+
+      const syl = getTestSyllabus(test);
+      const body = document.getElementById("syllabusBody");
+      if (syl) {
+        body.innerHTML = `
+          <div class="syllabus-block">
+            <div class="syllabus-sub-title syl-phy">⚛️ Physics</div>
+            <div class="syllabus-topics">${syl.physics || "Full Syllabus"}</div>
+          </div>
+          <div class="syllabus-block">
+            <div class="syllabus-sub-title syl-chem">🧪 Chemistry</div>
+            <div class="syllabus-topics">${syl.chemistry || "Full Syllabus"}</div>
+          </div>
+          <div class="syllabus-block">
+            <div class="syllabus-sub-title syl-bio">🧬 Biology (Botany &amp; Zoology)</div>
+            <div class="syllabus-topics">${syl.biology || "Full Syllabus"}</div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `<div class="syllabus-block"><div class="syllabus-topics" style="color:var(--text-secondary);">Detailed chapter-wise syllabus has not been added for this paper yet.</div></div>`;
+      }
+
+      document.getElementById("syllabusModal").classList.add("open");
+    }
+
+    function closeSyllabusModal() {
+      document.getElementById("syllabusModal").classList.remove("open");
+    }
+
+    function startFromSyllabus() {
+      const idx = syllabusTestIdx;
+      closeSyllabusModal();
+      if (idx !== null) openInstructionsModal(idx);
+    }
+
+    /* ================= INSTRUCTIONS MODAL & STRICT NAME ================= */
     function openInstructionsModal(testIdx) {
       const test = window.NEET_TESTS[testIdx];
       if (!test) return;
@@ -829,7 +1218,83 @@
       startExam(idxToStart);
     }
 
-    /* ================= THEME & MOBILE PALETTE DRAWER ================= */
+    /* ================= SURPRISE #2: AUTO-SAVE & CRASH RECOVERY ================= */
+    function persistExamState() {
+      if (!activeTest || isMistakeReattempt) return;
+      try {
+        const state = {
+          testId: activeTest.id || activeTest.title,
+          testTitle: activeTest.title,
+          candidateName,
+          currentIdx,
+          responses,
+          statuses,
+          timeSpent,
+          totalSecondsLeft,
+          savedAt: Date.now()
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function clearSavedExam() {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    }
+
+    function checkSavedExam() {
+      const banner = document.getElementById("resumeBanner");
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) { banner.classList.remove("visible"); return; }
+        const st = JSON.parse(raw);
+        const testExists = (window.NEET_TESTS || []).some(t => (t.id || t.title) === st.testId);
+        if (!testExists || !st.totalSecondsLeft || st.totalSecondsLeft <= 0) {
+          clearSavedExam();
+          banner.classList.remove("visible");
+          return;
+        }
+        const ansCount = (st.responses || []).filter(r => r !== null).length;
+        const minsLeft = Math.ceil(st.totalSecondsLeft / 60);
+        document.getElementById("resumeInfoText").innerHTML =
+          `<strong>⚡ Unfinished Test Found:</strong> ${st.testTitle} (${st.candidateName}) — <strong>${ansCount}/${st.responses.length}</strong> answered • <strong>${minsLeft} mins</strong> left`;
+        banner.classList.add("visible");
+      } catch (e) {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function resumeSavedExam() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        const idx = (window.NEET_TESTS || []).findIndex(t => (t.id || t.title) === st.testId);
+        if (idx === -1) { clearSavedExam(); return; }
+
+        activeTest = window.NEET_TESTS[idx];
+        isMistakeReattempt = false;
+        questions = activeTest.questions || [];
+        candidateName = st.candidateName || "NEET Aspirant";
+        responses = st.responses;
+        statuses = st.statuses;
+        timeSpent = st.timeSpent;
+        totalSecondsLeft = st.totalSecondsLeft;
+        currentPaletteSubject = null;
+
+        launchExamUI(st.currentIdx || 0, "NEET CBT Mode");
+      } catch (e) {
+        clearSavedExam();
+      }
+    }
+
+    function discardSavedExam() {
+      if (confirm("Discard your saved unfinished test progress?")) {
+        clearSavedExam();
+        checkSavedExam();
+      }
+    }
+
+    /* ================= THEME, ZOOM & MOBILE PALETTE ================= */
     function toggleTheme() {
       const root = document.documentElement;
       const btn = document.getElementById("themeToggleBtn");
@@ -840,6 +1305,11 @@
         root.setAttribute("data-theme", "dark");
         btn.textContent = "☀️ NTA White";
       }
+    }
+
+    function changeFontSize(delta) {
+      qFontSize = Math.min(1.45, Math.max(0.82, +(qFontSize + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--q-font-size", qFontSize + "rem");
     }
 
     function toggleMobilePalette() {
@@ -862,15 +1332,12 @@
       return "Zoology";
     }
 
-    /* ================= START EXAM ================= */
+    /* ================= START EXAM (NORMAL & MISTAKE RE-ATTEMPT) ================= */
     function startExam(testIdx) {
       activeTest = window.NEET_TESTS[testIdx];
       if (!activeTest) return;
+      isMistakeReattempt = false;
       questions = activeTest.questions || [];
-
-      document.getElementById("displayCandidateName").textContent = candidateName;
-      document.getElementById("avatarInitial").textContent = candidateName.charAt(0).toUpperCase();
-      document.getElementById("testTitleBanner").textContent = activeTest.title;
 
       const n = questions.length;
       responses = new Array(n).fill(null);
@@ -879,21 +1346,82 @@
       totalSecondsLeft = (activeTest.durationMinutes || 180) * 60;
       currentPaletteSubject = null;
 
+      logToGoogleSheet("Test Started", { name: candidateName, testTitle: activeTest.title });
+      launchExamUI(0, "NEET CBT Mode");
+    }
+
+    /* Surprise #1: Re-attempt Wrong + Skipped Only (Mini-CBT) */
+    function startMistakesReattempt() {
+      const mistakeQs = questions.filter((q, idx) => responses[idx] !== q.answer);
+      if (mistakeQs.length === 0) {
+        alert("Zero mistakes! You got 100% correct on this test!");
+        return;
+      }
+      isMistakeReattempt = true;
+      const baseTitle = activeTest.title.replace(" [Mistakes Re-attempt]", "");
+      activeTest = {
+        id: (activeTest.id || "test") + "-mistakes",
+        title: `${baseTitle} [Mistakes Re-attempt]`,
+        durationMinutes: Math.max(5, mistakeQs.length),
+        questions: mistakeQs
+      };
+      questions = mistakeQs;
+
+      const n = questions.length;
+      responses = new Array(n).fill(null);
+      statuses = new Array(n).fill("not_visited");
+      timeSpent = new Array(n).fill(0);
+      totalSecondsLeft = activeTest.durationMinutes * 60;
+      currentPaletteSubject = null;
+
+      document.getElementById("resultScreen").style.display = "none";
+      launchExamUI(0, "Mistake Re-attempt Mode");
+    }
+
+    function launchExamUI(startIdx, modeLabel) {
+      document.getElementById("displayCandidateName").textContent = candidateName;
+      document.getElementById("avatarInitial").textContent = candidateName.charAt(0).toUpperCase();
+      document.getElementById("examModeSub").textContent = modeLabel;
+      document.getElementById("testTitleBanner").textContent = activeTest.title;
+
+      // Dynamically configure subject tabs based on available questions
+      const subjectsOrder = ["Physics", "Chemistry", "Botany", "Zoology"];
+      const tabsEl = document.getElementById("subjectTabs");
+      tabsEl.innerHTML = "";
+      subjectsOrder.forEach(sub => {
+        const indices = [];
+        questions.forEach((q, i) => { if (getSubjectForIndex(i, q) === sub) indices.push(i); });
+        if (indices.length > 0) {
+          const rangeText = indices.length === 1 ? `${indices[0]+1}` : `${indices[0]+1}-${indices[indices.length-1]+1}`;
+          const btn = document.createElement("button");
+          btn.className = "sub-tab";
+          btn.dataset.sub = sub;
+          btn.textContent = `${sub} (${rangeText})`;
+          btn.onclick = () => jumpSubject(sub);
+          tabsEl.appendChild(btn);
+        }
+      });
+
       document.body.classList.add("exam-active");
       document.getElementById("hubScreen").style.display = "none";
+      document.getElementById("categoryScreen").style.display = "none";
       document.getElementById("examScreen").style.display = "flex";
+      document.getElementById("examTimer").classList.remove("timer-low");
 
-      logToGoogleSheet("Test Started", { name: candidateName, testTitle: activeTest.title });
-
-      loadQuestion(0);
+      qStartTimestamp = null;
+      loadQuestion(startIdx);
       startClock();
     }
 
     function startClock() {
+      clearInterval(timerInterval);
       updateTimerDisplay();
+      let tickCounter = 0;
       timerInterval = setInterval(() => {
         totalSecondsLeft--;
+        tickCounter++;
         updateTimerDisplay();
+        if (tickCounter % 5 === 0) persistExamState();
         if (totalSecondsLeft <= 0) {
           clearInterval(timerInterval);
           alert("Time is up! Your test is being submitted automatically.");
@@ -922,9 +1450,7 @@
     function loadQuestion(idx) {
       recordTimeOnCurrent();
       currentIdx = idx;
-      if (statuses[idx] === "not_visited") {
-        statuses[idx] = "not_answered";
-      }
+      if (statuses[idx] === "not_visited") statuses[idx] = "not_answered";
 
       const q = questions[idx];
       const subj = getSubjectForIndex(idx, q);
@@ -956,10 +1482,9 @@
         btn.classList.toggle("active", btn.dataset.sub === subj);
       });
 
-      if (currentPaletteSubject !== subj) {
-        buildSubjectPalette(subj);
-      }
+      if (currentPaletteSubject !== subj) buildSubjectPalette(subj);
       updatePaletteUI(subj);
+      persistExamState();
 
       if (window.renderMathInElement) {
         renderMathInElement(document.getElementById("questionArea"), {
@@ -973,6 +1498,7 @@
       document.querySelectorAll(".option-card").forEach((card, i) => {
         card.classList.toggle("selected", i === oIdx);
       });
+      persistExamState();
     }
 
     function saveAndNext() {
@@ -998,6 +1524,7 @@
       } else {
         const subj = getSubjectForIndex(currentIdx, questions[currentIdx]);
         updatePaletteUI(subj);
+        persistExamState();
       }
     }
 
@@ -1006,7 +1533,7 @@
       if (firstIdx !== -1) loadQuestion(firstIdx);
     }
 
-    /* ================= SUBJECT-WISE PALETTE (1-45, 46-90, 91-135, 136-180) ================= */
+    /* ================= SUBJECT-WISE PALETTE ================= */
     function buildSubjectPalette(subj) {
       currentPaletteSubject = subj;
       const grid = document.getElementById("paletteGrid");
@@ -1043,7 +1570,6 @@
 
       statuses.forEach((st, idx) => {
         if (st === "answered" || st === "marked_answered") overallAns++;
-
         if (getSubjectForIndex(idx, questions[idx]) === subj) {
           const btn = document.getElementById(`pal-${idx}`);
           if (btn) {
@@ -1073,13 +1599,20 @@
       }
     }
 
-    /* ================= POST-TEST ANALYSER ================= */
+    /* ================= POST-TEST ANALYSER & MISTAKE TAGS ================= */
     function finishExam() {
       recordTimeOnCurrent();
       clearInterval(timerInterval);
+      if (!isMistakeReattempt) clearSavedExam();
+
       document.body.classList.remove("exam-active");
       document.getElementById("examScreen").style.display = "none";
       document.getElementById("resultScreen").style.display = "block";
+      window.scrollTo(0, 0);
+
+      questionMistakeTags = {};
+      activeSolFilter = "mistakes";
+      activeTagFilter = null;
 
       const subjects = ["Physics", "Chemistry", "Botany", "Zoology"];
       const subStats = {};
@@ -1117,11 +1650,21 @@
       const netScore = (totalCorrect * 4) - totalWrong;
       const attempted = totalCorrect + totalWrong;
       const accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+      const mistakeCount = totalWrong + totalSkipped;
 
       analysisCache = { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats };
 
-      // Log submission to Google Sheet
-      logToGoogleSheet("Test Submitted", {
+      saveBestScore(activeTest.id, netScore, maxMarks);
+
+      const reBtn = document.getElementById("reattemptMistakesBtn");
+      if (mistakeCount > 0) {
+        reBtn.style.display = "inline-flex";
+        reBtn.textContent = `🔁 Re-attempt Mistakes (${mistakeCount} Qs)`;
+      } else {
+        reBtn.style.display = "none";
+      }
+
+      logToGoogleSheet(isMistakeReattempt ? "Mistake Re-attempt Submitted" : "Test Submitted", {
         name: candidateName,
         testTitle: activeTest.title,
         score: `${netScore}/${maxMarks}`,
@@ -1150,7 +1693,7 @@
       const bioTime = (subStats["Botany"]?.time || 0) + (subStats["Zoology"]?.time || 0);
       if (bioTime > 55 * 60) mentorLines.push(`🧬 <strong>Bio Pacing:</strong> Biology took <strong>${Math.round(bioTime/60)} mins</strong>. Try keeping Bio around 45–50 mins for Physics.`);
 
-      document.getElementById("mentorDiagnosis").innerHTML = `<strong>🩺 Friendly Post-Test Diagnosis:</strong><br><div style="margin-top:6px;">${mentorLines.join("<br>")}</div>`;
+      document.getElementById("mentorDiagnosis").innerHTML = `<strong>🩺 Post-Test Diagnosis:</strong><br><div style="margin-top:6px;">${mentorLines.join("<br>")}</div>`;
 
       const tbody = document.getElementById("subjectTableBody");
       tbody.innerHTML = "";
@@ -1170,10 +1713,77 @@
         `;
       });
 
+      renderMistakeSummary();
       renderSolutions("mistakes");
     }
 
+    function toggleMistakeTag(qIdx, tagName) {
+      if (!questionMistakeTags[qIdx]) questionMistakeTags[qIdx] = [];
+      const arr = questionMistakeTags[qIdx];
+      const pos = arr.indexOf(tagName);
+      if (pos === -1) arr.push(tagName);
+      else arr.splice(pos, 1);
+
+      // Update button visual state in-place without scrolling away
+      const card = document.getElementById(`sol-card-${qIdx}`);
+      if (card) {
+        card.querySelectorAll(".mtag-btn").forEach(btn => {
+          btn.classList.toggle("selected", arr.includes(btn.dataset.tag));
+        });
+        const printEl = card.querySelector(".print-tags-line");
+        if (printEl) {
+          if (arr.length > 0) {
+            printEl.textContent = "Mistake Tag(s): " + arr.join(" • ");
+            printEl.classList.add("has-tags");
+          } else {
+            printEl.textContent = "";
+            printEl.classList.remove("has-tags");
+          }
+        }
+      }
+      renderMistakeSummary();
+    }
+
+    function renderMistakeSummary() {
+      const counts = {};
+      MISTAKE_TAGS.forEach(t => counts[t] = 0);
+      Object.values(questionMistakeTags).forEach(arr => {
+        arr.forEach(t => { if (counts[t] !== undefined) counts[t]++; });
+      });
+
+      const pillsEl = document.getElementById("mistakeSummaryPills");
+      pillsEl.innerHTML = "";
+      MISTAKE_TAGS.forEach(t => {
+        const c = counts[t];
+        const pill = document.createElement("button");
+        pill.className = "ms-pill" + (c > 0 ? " has-count" : "") + (activeTagFilter === t ? " active-filter" : "");
+        pill.textContent = `${t}: ${c}`;
+        pill.onclick = () => {
+          if (activeTagFilter === t) {
+            activeTagFilter = null;
+            renderSolutions(activeSolFilter);
+          } else {
+            activeTagFilter = t;
+            renderSolutions("by_tag");
+          }
+          renderMistakeSummary();
+        };
+        pillsEl.appendChild(pill);
+      });
+    }
+
     function renderSolutions(filterMode) {
+      if (filterMode !== "by_tag") {
+        activeSolFilter = filterMode;
+        activeTagFilter = null;
+        renderMistakeSummary();
+      }
+
+      document.querySelectorAll("#reviewFilterBar button").forEach(btn => {
+        const isMatch = filterMode !== "by_tag" && btn.dataset.filter === filterMode;
+        btn.className = isMatch ? "btn btn-primary" : "btn btn-outline";
+      });
+
       const container = document.getElementById("solutionsContainer");
       container.innerHTML = "";
       const labels = ["A", "B", "C", "D"];
@@ -1184,10 +1794,13 @@
         const isCorrect = userAns === q.answer;
         const isWrong = userAns !== null && !isCorrect;
         const isTrap = isWrong && timeSpent[idx] > 90;
+        const qTags = questionMistakeTags[idx] || [];
 
         if (filterMode === "mistakes" && isCorrect) return;
         if (filterMode === "wrong" && !isWrong) return;
         if (filterMode === "traps" && !isTrap) return;
+        if (filterMode === "tagged" && qTags.length === 0) return;
+        if (filterMode === "by_tag" && !qTags.includes(activeTagFilter)) return;
 
         shown++;
         const statusTag = isCorrect
@@ -1198,8 +1811,18 @@
 
         const trapTag = isTrap ? `<span class="tag tag-trap">⏱️ Overtime Trap (${timeSpent[idx]}s)</span>` : "";
 
+        const tagButtonsHtml = MISTAKE_TAGS.map(t => {
+          const sel = qTags.includes(t) ? " selected" : "";
+          return `<button type="button" class="mtag-btn${sel}" data-tag="${t}" onclick="toggleMistakeTag(${idx}, '${t}')">${t}</button>`;
+        }).join("");
+
+        const printTagsHtml = qTags.length > 0
+          ? `<div class="print-tags-line has-tags">Mistake Tag(s): ${qTags.join(" • ")}</div>`
+          : `<div class="print-tags-line"></div>`;
+
         const card = document.createElement("div");
         card.className = "sol-card";
+        card.id = `sol-card-${idx}`;
         card.innerHTML = `
           <div class="sol-meta">
             <div><strong>Q${idx + 1}.</strong> [${getSubjectForIndex(idx, q)}] • Time: <strong>${timeSpent[idx]}s</strong></div>
@@ -1213,6 +1836,11 @@
           </div>
           <div class="explanation-box">
             <strong>Solution:</strong> ${q.explanation || "Refer to NCERT / standard key."}
+          </div>
+          ${printTagsHtml}
+          <div class="mistake-tags-row no-print">
+            <span class="mt-label">Tag Mistake:</span>
+            ${tagButtonsHtml}
           </div>
         `;
         container.appendChild(card);
@@ -1237,7 +1865,15 @@
     function copyTelegramSummary() {
       if (!analysisCache) return;
       const { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats } = analysisCache;
-      const text = [
+      const tagSummary = MISTAKE_TAGS
+        .map(t => {
+          const c = Object.values(questionMistakeTags).filter(arr => arr.includes(t)).length;
+          return c > 0 ? `${t}: ${c}` : null;
+        })
+        .filter(Boolean)
+        .join(" | ");
+
+      const lines = [
         `📊 *BishwasMedDiaries — NEET CBT Scorecard*`,
         `👤 *Name:* ${candidateName}`,
         `📝 *Test:* ${activeTest.title}`,
@@ -1246,9 +1882,10 @@
         `⏱️ Time Taken: ${formatSec(totalTime)}`,
         `• Phy: ${subStats.Physics?.score ?? 0} | Chem: ${subStats.Chemistry?.score ?? 0}`,
         `• Bot: ${subStats.Botany?.score ?? 0} | Zoo: ${subStats.Zoology?.score ?? 0}`
-      ].join("\n");
+      ];
+      if (tagSummary) lines.push(`🏷️ *Mistakes:* ${tagSummary}`);
 
-      navigator.clipboard.writeText(text).then(() => {
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
         alert("Scorecard copied! Paste it directly in your Telegram group.");
       });
     }
