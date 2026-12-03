@@ -339,6 +339,321 @@
     .cm-val { font-size: 1.05rem; font-weight: 800; color: var(--text-primary); }
     .cm-lbl { font-size: 0.73rem; color: var(--text-secondary); margin-top: 2px; }
 
+
+    /* ================= V5: GLOBAL COMMAND BAR, QUICK LAUNCH & TWO-TIER HUB ================= */
+    .btn-glass-amber {
+      background: rgba(245, 158, 11, 0.13); color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+    }
+    .btn-glass-amber:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.25); box-shadow: 0 0 18px rgba(245, 158, 11, 0.32); color: #fff;
+    }
+    .btn-glass-emerald {
+      background: rgba(16, 185, 129, 0.13); color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    .btn-glass-emerald:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.25); box-shadow: 0 0 18px rgba(16, 185, 129, 0.32); color: #fff;
+    }
+    .btn-glass-indigo {
+      background: rgba(99, 102, 241, 0.14); color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.44);
+    }
+    .btn-glass-indigo:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.26); box-shadow: 0 0 18px rgba(99, 102, 241, 0.32); color: #fff;
+    }
+    .btn-glass-rose {
+      background: rgba(244, 63, 94, 0.13); color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.42);
+    }
+    .btn-glass-rose:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.25); box-shadow: 0 0 18px rgba(244, 63, 94, 0.32); color: #fff;
+    }
+    :root[data-theme="nta"] .btn-glass-amber,
+    :root[data-theme="nta"] .btn-glass-emerald,
+    :root[data-theme="nta"] .btn-glass-indigo,
+    :root[data-theme="nta"] .btn-glass-rose {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+
+    /* Additional Category Glow Themes */
+    .cat-aits { --spot-color: rgba(251, 191, 36, 0.16); }
+    .cat-aits:hover { border-color: rgba(251, 191, 36, 0.65); box-shadow: 0 12px 32px rgba(245, 158, 11, 0.18); }
+    .cat-aits .cat-top-glow { background: linear-gradient(90deg, #f59e0b, #f97316); box-shadow: 0 0 14px #f59e0b; }
+
+    .cat-np { --spot-color: rgba(52, 211, 153, 0.16); }
+    .cat-np:hover { border-color: rgba(52, 211, 153, 0.65); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.18); }
+    .cat-np .cat-top-glow { background: linear-gradient(90deg, #10b981, #14b8a6); box-shadow: 0 0 14px #10b981; }
+
+    .cat-al { --spot-color: rgba(129, 140, 248, 0.16); }
+    .cat-al:hover { border-color: rgba(129, 140, 248, 0.65); box-shadow: 0 12px 32px rgba(99, 102, 241, 0.18); }
+    .cat-al .cat-top-glow { background: linear-gradient(90deg, #6366f1, #3b82f6); box-shadow: 0 0 14px #6366f1; }
+
+    .cat-ak { --spot-color: rgba(251, 113, 133, 0.16); }
+    .cat-ak:hover { border-color: rgba(251, 113, 133, 0.65); box-shadow: 0 12px 32px rgba(244, 63, 94, 0.18); }
+    .cat-ak .cat-top-glow { background: linear-gradient(90deg, #f43f5e, #ec4899); box-shadow: 0 0 14px #f43f5e; }
+
+    .cb-aits { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .cb-np { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .cb-al { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.38); }
+    .cb-ak { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.38); }
+    :root[data-theme="nta"] .cb-p1 { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    :root[data-theme="nta"] .cb-p2 { background: #f3e8ff; color: #7e22ce; border-color: #d8b4fe; }
+    :root[data-theme="nta"] .cb-aits { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    :root[data-theme="nta"] .cb-np { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    :root[data-theme="nta"] .cb-al { background: #e0e7ff; color: #4338ca; border-color: #a5b4fc; }
+    :root[data-theme="nta"] .cb-ak { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    :root[data-theme="nta"] .cb-ot { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+    /* Global Command Search Bar + Quick Launch */
+    .global-command-bar {
+      background: var(--bg-surface); border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 15px; padding: 14px 16px; margin-bottom: 16px;
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 11px;
+    }
+    .global-search-row {
+      display: flex; align-items: center; gap: 10px; position: relative;
+    }
+    .global-search-icon {
+      position: absolute; left: 13px; color: var(--text-secondary); pointer-events: none;
+      display: inline-flex; align-items: center;
+    }
+    #globalTestSearch {
+      padding-left: 38px; padding-right: 72px; font-size: 0.92rem; border-radius: 10px;
+    }
+    .kbd-slash {
+      position: absolute; right: 11px; padding: 2px 7px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 800; color: var(--text-secondary);
+      background: rgba(148, 163, 184, 0.14); border: 1px solid var(--border-color);
+      pointer-events: none; font-family: monospace;
+    }
+    .global-search-clear {
+      position: absolute; right: 38px; background: transparent; border: none;
+      color: var(--text-secondary); font-size: 1rem; cursor: pointer; display: none; padding: 2px 5px;
+    }
+    .global-search-clear.visible { display: inline-flex; }
+    .global-search-clear:hover { color: var(--text-primary); }
+
+    .quick-launch-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .ql-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ql-chip {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease;
+    }
+    .ql-chip:hover { border-color: var(--accent); background: var(--option-hover); transform: translateY(-1px); }
+    .ql-chip.ql-primary { border-color: rgba(34, 211, 238, 0.42); color: #22d3ee; }
+    :root[data-theme="nta"] .ql-chip.ql-primary { color: #0056b3; border-color: #93c5fd; background: #eff6ff; }
+    .ql-chip.ql-warn { border-color: rgba(251, 191, 36, 0.4); color: #fbbf24; }
+    :root[data-theme="nta"] .ql-chip.ql-warn { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
+    .ql-hint { font-size: 0.74rem; color: var(--text-secondary); }
+
+    /* Global Search Inline Results */
+    #globalSearchResultsWrap { display: none; margin-bottom: 22px; }
+    #globalSearchResultsWrap.active { display: block; }
+    .search-results-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .match-snippet {
+      font-size: 0.75rem; color: #38bdf8; background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 7px; padding: 5px 9px;
+      margin-bottom: 11px; line-height: 1.4;
+    }
+    :root[data-theme="nta"] .match-snippet { color: #0369a1; background: #f0f9ff; border-color: #bae6fd; }
+
+    /* Pinned Watchlist Strip (Surprise #2) */
+    .pinned-strip {
+      display: none; background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(6, 182, 212, 0.06));
+      border: 1px solid rgba(251, 191, 36, 0.34); border-radius: 14px; padding: 13px 16px;
+      margin-bottom: 18px; backdrop-filter: var(--glass-blur);
+    }
+    .pinned-strip.visible { display: block; }
+    :root[data-theme="nta"] .pinned-strip { background: #fffbeb; border-color: #fcd34d; }
+    .pinned-strip-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;
+    }
+    .pinned-title { font-size: 0.84rem; font-weight: 800; color: #fbbf24; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
+    :root[data-theme="nta"] .pinned-title { color: #b45309; }
+    .pinned-cards-row {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
+    }
+    .pinned-mini-card {
+      flex: 0 0 auto; min-width: 245px; max-width: 300px;
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 11px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .pinned-mini-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pinned-mini-name { font-size: 0.84rem; font-weight: 700; line-height: 1.3; }
+    .btn-pin {
+      background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary);
+      border-radius: 7px; padding: 3px 8px; font-size: 0.8rem; cursor: pointer; transition: 0.15s;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-pin:hover { border-color: #fbbf24; color: #fbbf24; }
+    .btn-pin.pinned { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.55); color: #fbbf24; }
+    :root[data-theme="nta"] .btn-pin.pinned { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+
+    /* Two-Tier Organized Institution Rows */
+    .hub-section { margin-bottom: 24px; }
+    .hub-section-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 13px; padding-bottom: 9px; border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+    .hub-sec-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hub-sec-pill {
+      font-size: 0.69rem; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .hub-sec-pill.pw-pill { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.36); }
+    .hub-sec-pill.inst-pill { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.36); }
+    :root[data-theme="nta"] .hub-sec-pill.pw-pill { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    :root[data-theme="nta"] .hub-sec-pill.inst-pill { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    .hub-sec-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.15px; }
+    .hub-sec-sub { font-size: 0.79rem; color: var(--text-secondary); }
+    .hub-sec-count { font-size: 0.77rem; font-weight: 700; color: var(--text-secondary); }
+
+    .categories-grid.pw-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .categories-grid.inst-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .inst-grid .glass-card { padding: 18px; }
+    .inst-grid .cat-title { font-size: 1.12rem; }
+    .inst-grid .cat-desc { min-height: 38px; font-size: 0.81rem; margin-bottom: 14px; }
+
+    /* ================= SURPRISES #3, #4, #5: PERFORMANCE & DAILY WARMUP DECK ================= */
+    .dashboard-duo {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-bottom: 18px;
+    }
+    .dash-widget {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px;
+      padding: 18px 20px; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 12px;
+    }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dash-title { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .dash-sub { font-size: 0.75rem; color: var(--text-secondary); }
+
+    /* Target Score Card (#3) */
+    .goal-presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .goal-chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
+      cursor: pointer; transition: 0.15s;
+    }
+    .goal-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+    .goal-chip.active { background: rgba(6, 182, 212, 0.18); border-color: #22d3ee; color: #22d3ee; }
+    :root[data-theme="nta"] .goal-chip.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    .goal-custom-inp {
+      width: 72px !important; padding: 4px 8px !important; font-size: 0.78rem !important;
+      text-align: center; font-weight: 700; border-radius: 8px !important;
+    }
+    .goal-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .goal-big { font-size: 1.55rem; font-weight: 800; color: #22d3ee; }
+    :root[data-theme="nta"] .goal-big { color: #0056b3; }
+    .goal-gap-badge {
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .goal-gap-badge.reached { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(74, 222, 128, 0.4); }
+    .prog-track {
+      width: 100%; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%; border-radius: 999px; transition: width 0.4s ease;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #22c55e);
+    }
+
+    /* Score Sparkline & Subject Accuracy (#4) */
+    .spark-wrap {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 10px 12px; min-height: 82px; display: flex; align-items: center; justify-content: center;
+    }
+    .spark-svg { width: 100%; height: 68px; display: block; overflow: visible; }
+    .sub-acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sub-acc-item {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px;
+    }
+    .sub-acc-top { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; margin-bottom: 5px; }
+    .sub-acc-bar { height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+    .sub-acc-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* 1-Minute Daily Warmup QOTD (#5) */
+    .qotd-card {
+      background: linear-gradient(135deg, rgba(16, 26, 48, 0.78), rgba(24, 20, 52, 0.72));
+      border: 1px solid rgba(168, 85, 247, 0.34); border-radius: 16px; padding: 18px 20px;
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--card-shadow); position: relative; overflow: hidden;
+    }
+    :root[data-theme="nta"] .qotd-card { background: #ffffff; border-color: #c4b5fd; }
+    .qotd-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #a855f7, #06b6d4, #22c55e);
+    }
+    .qotd-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .qotd-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .qotd-sub-badge {
+      font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.38);
+    }
+    :root[data-theme="nta"] .qotd-sub-badge { background: #f3e8ff; color: #7e22ce; border-color: #d8b4fe; }
+    .qotd-q-text { font-size: 0.94rem; line-height: 1.58; margin-bottom: 12px; }
+    .qotd-img { max-width: 100%; max-height: 220px; border-radius: 9px; background: #fff; padding: 6px; margin-bottom: 12px; display: block; }
+    .qotd-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .qotd-opt {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 10px 12px; text-align: left; color: var(--text-primary); cursor: pointer;
+      display: flex; align-items: flex-start; gap: 9px; font-size: 0.87rem; line-height: 1.4;
+      transition: all 0.16s ease;
+    }
+    .qotd-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--option-hover); }
+    .qotd-opt:disabled { cursor: default; }
+    .qotd-opt.correct { background: rgba(34, 197, 94, 0.16); border-color: #22c55e; }
+    .qotd-opt.wrong { background: rgba(244, 63, 94, 0.16); border-color: #f43f5e; }
+    .qotd-opt-lbl {
+      width: 22px; height: 22px; border-radius: 6px; background: rgba(148, 163, 184, 0.16);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.74rem; flex-shrink: 0;
+    }
+    .qotd-feedback {
+      display: none; margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+      background: var(--bg-card); border-left: 3px solid #22c55e; font-size: 0.84rem; line-height: 1.5;
+    }
+    .qotd-feedback.visible { display: block; }
+    .qotd-feedback.is-wrong { border-left-color: #f43f5e; }
+
+    /* Toast Notification */
+    .bmd-toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--bg-surface-solid); color: var(--text-primary);
+      border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 999px;
+      padding: 9px 18px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48); z-index: 3000;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease;
+    }
+    .bmd-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .categories-grid.inst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .categories-grid.pw-grid { grid-template-columns: 1fr; }
+      .categories-grid.inst-grid { grid-template-columns: 1fr; }
+      .dashboard-duo { grid-template-columns: 1fr; }
+      .qotd-opts { grid-template-columns: 1fr; }
+      .kbd-slash { display: none; }
+    }
+
     /* ================= 1B. INSIDE SERIES VIEW (GLASSMORPHIC) ================= */
     #categoryScreen { display: none; }
     .series-banner {
@@ -787,7 +1102,7 @@
           </div>
         </div>
         <div class="hub-title">Choose a Test Series</div>
-        <div class="hub-sub">Select a phase below to inspect syllabus, launch NTA-mode CBT exams, and analyse mistakes.</div>
+        <div class="hub-sub">Browse Physics Wallah &amp; other institution test series, search by chapter, or jump straight into a mock.</div>
       </div>
 
       <!-- Live NEET 2027 Countdown Widget -->
@@ -814,11 +1129,132 @@
       </div>
     </div>
 
+    <!-- Front-Page Global Search Bar + Smart Quick-Launch Strip (Surprise #1) -->
+    <div class="global-command-bar">
+      <div class="global-search-row">
+        <span class="global-search-icon">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="search" id="globalTestSearch" placeholder="Search any test, series, or syllabus chapter (e.g. Solutions, Rotational Motion, Frog)..." oninput="renderGlobalSearch()" />
+        <button type="button" class="global-search-clear" id="globalSearchClearBtn" onclick="clearGlobalSearch()" title="Clear search (Esc)">✕</button>
+        <kbd class="kbd-slash">/</kbd>
+      </div>
+      <div class="quick-launch-strip">
+        <div class="ql-actions">
+          <button type="button" class="ql-chip ql-primary" onclick="quickLaunchNextUnattempted()">▶ Next Unattempted</button>
+          <button type="button" class="ql-chip" onclick="quickLaunchRandom()">🎲 Surprise Mock</button>
+          <button type="button" class="ql-chip ql-warn" onclick="quickLaunchWeakest()">🔁 Weakest Paper</button>
+        </div>
+        <span class="ql-hint">Press <strong>/</strong> to search • Star <strong>☆</strong> any test to pin it here</span>
+      </div>
+    </div>
+
     <!-- Live Test Stats Pills -->
     <div class="hub-stats-bar" id="hubStats"></div>
 
-    <!-- 3 Glass Category Folder Boxes -->
-    <div class="categories-grid" id="categoriesGrid"></div>
+    <!-- Global Search Results Container (shown while typing) -->
+    <div id="globalSearchResultsWrap">
+      <div class="search-results-head">
+        <div class="hub-sec-title" id="globalSearchHeading">Search Results</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearGlobalSearch()">✕ Back to All Folders</button>
+      </div>
+      <div class="tests-grid" id="globalSearchGrid"></div>
+    </div>
+
+    <!-- Main Organised Folders & Dashboard Wrapper (hidden while searching) -->
+    <div id="hubMainContent">
+
+      <!-- Pinned / Watchlist Strip (Surprise #2) -->
+      <div class="pinned-strip" id="pinnedStrip">
+        <div class="pinned-strip-head">
+          <div class="pinned-title">📌 Pinned Up Next</div>
+          <span class="hub-sec-count" id="pinnedCountText">0 Pinned</span>
+        </div>
+        <div class="pinned-cards-row" id="pinnedCardsRow"></div>
+      </div>
+
+      <!-- ROW 1: PHYSICS WALLAH (PW) TEST SERIES -->
+      <section class="hub-section" id="pwSection">
+        <div class="hub-section-header">
+          <div class="hub-sec-left">
+            <span class="hub-sec-pill pw-pill">PW Official</span>
+            <div>
+              <div class="hub-sec-title">Physics Wallah (PW) Test Series</div>
+              <div class="hub-sec-sub">RTS Phase 1, RTS Phase 2 &amp; All India Test Series (AITS)</div>
+            </div>
+          </div>
+          <span class="hub-sec-count" id="pwSectionCount"></span>
+        </div>
+        <div class="categories-grid pw-grid" id="pwCategoriesGrid"></div>
+      </section>
+
+      <!-- ROW 2: OTHER INSTITUTIONS & CUSTOM SERIES -->
+      <section class="hub-section" id="instSection">
+        <div class="hub-section-header">
+          <div class="hub-sec-left">
+            <span class="hub-sec-pill inst-pill">Other Institutions</span>
+            <div>
+              <div class="hub-sec-title">Other Institutions &amp; Custom Series</div>
+              <div class="hub-sec-sub">NEETprep, Allen, Aakash &amp; custom series — new institutions auto-organize into folders</div>
+            </div>
+          </div>
+          <span class="hub-sec-count" id="instSectionCount"></span>
+        </div>
+        <div class="categories-grid inst-grid" id="instCategoriesGrid"></div>
+      </section>
+
+      <!-- SURPRISES #3 & #4: TARGET SCORE TRACKER + MINI SCORE SPARKLINE & SUBJECT ACCURACY -->
+      <div class="dashboard-duo">
+        <div class="dash-widget" id="goalWidget">
+          <div class="dash-head">
+            <div class="dash-title">🎯 NEET 2027 Target Tracker</div>
+            <div class="goal-presets">
+              <button type="button" class="goal-chip" data-goal="620" onclick="setTargetGoal(620)">620 GMC</button>
+              <button type="button" class="goal-chip" data-goal="660" onclick="setTargetGoal(660)">660 Top</button>
+              <button type="button" class="goal-chip" data-goal="700" onclick="setTargetGoal(700)">700 AIIMS</button>
+              <input type="text" inputmode="numeric" maxlength="3" id="customGoalInput" class="goal-custom-inp" placeholder="Custom" title="Custom target (1–720)" onchange="setTargetGoal(this.value)" />
+            </div>
+          </div>
+          <div class="goal-nums">
+            <div>
+              <span class="goal-big" id="goalBestVal">0</span>
+              <span style="font-size:0.86rem; color:var(--text-secondary); font-weight:700;"> / <span id="goalTargetVal">700</span> target</span>
+            </div>
+            <span class="goal-gap-badge" id="goalGapBadge">Set your mark</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="goalProgressFill" style="width:0%;"></div></div>
+          <div class="dash-sub" id="goalSubNote">Complete any CBT mock to track your highest score against your NEET 2027 target.</div>
+        </div>
+
+        <div class="dash-widget" id="trendWidget">
+          <div class="dash-head">
+            <div class="dash-title">📊 Score Trend &amp; Subject Accuracy</div>
+            <span class="dash-sub" id="trendMetaText">Last 10 attempts</span>
+          </div>
+          <div class="spark-wrap" id="sparklineContainer"></div>
+          <div class="sub-acc-grid" id="subAccGrid"></div>
+        </div>
+      </div>
+
+      <!-- SURPRISE #5: 1-MINUTE DAILY WARMUP (QOTD) -->
+      <div class="qotd-card" id="qotdCard">
+        <div class="qotd-head">
+          <div class="qotd-meta">
+            <div class="dash-title">🧠 1-Minute Warmup — Question of the Day</div>
+            <span class="qotd-sub-badge" id="qotdSubjectBadge">NEET MCQ</span>
+            <span class="dash-sub" id="qotdSourceLabel"></span>
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadQOTD(true)">↻ Try Another Q</button>
+          </div>
+        </div>
+        <div class="qotd-q-text" id="qotdQuestionText">Loading today's warmup question...</div>
+        <img id="qotdImage" class="qotd-img" style="display:none;" alt="Question diagram" />
+        <div class="qotd-opts" id="qotdOptionsGrid"></div>
+        <div class="qotd-feedback" id="qotdFeedback"></div>
+      </div>
+
+    </div>
 
     <footer class="subtle-credit">by Likhith</footer>
   </main>
@@ -1133,9 +1569,10 @@
     // Target: First Sunday of May 2027 (May 2, 2027, 2:00 PM IST)
     const NEET_2027_TARGET = new Date("2027-05-02T14:00:00+05:30").getTime();
 
-    const CATEGORIES = [
+    const PW_CATEGORIES = [
       {
         id: "rts-phase-1",
+        group: "pw",
         title: "RTS Phase 1",
         short: "P1",
         cardClass: "cat-p1",
@@ -1146,6 +1583,7 @@
       },
       {
         id: "rts-phase-2",
+        group: "pw",
         title: "RTS Phase 2",
         short: "P2",
         cardClass: "cat-p2",
@@ -1155,15 +1593,71 @@
         desc: "Physics Wallah Real Test Series — Dropper NEET 2027 (Phase 2)"
       },
       {
+        id: "pw-aits",
+        group: "pw",
+        title: "PW AITS",
+        short: "AITS",
+        cardClass: "cat-aits",
+        badgeClass: "cb-aits",
+        btnClass: "btn-glass-amber",
+        glowBg: "linear-gradient(90deg, #f59e0b, #f97316)",
+        desc: "Physics Wallah All India Test Series — NEET 2027 Dropper Papers"
+      }
+    ];
+
+    const BASE_INST_CATEGORIES = [
+      {
+        id: "neetprep",
+        group: "inst",
+        title: "NEETprep",
+        short: "NP",
+        cardClass: "cat-np",
+        badgeClass: "cb-np",
+        btnClass: "btn-glass-emerald",
+        glowBg: "linear-gradient(90deg, #10b981, #14b8a6)",
+        desc: "NEETprep ASCEND, Target & Warmup Test Series"
+      },
+      {
+        id: "allen",
+        group: "inst",
+        title: "Allen",
+        short: "AL",
+        cardClass: "cat-al",
+        badgeClass: "cb-al",
+        btnClass: "btn-glass-indigo",
+        glowBg: "linear-gradient(90deg, #6366f1, #3b82f6)",
+        desc: "Allen Achiever, Leader & Major NEET Mock Tests"
+      },
+      {
+        id: "aakash",
+        group: "inst",
+        title: "Aakash",
+        short: "AK",
+        cardClass: "cat-ak",
+        badgeClass: "cb-ak",
+        btnClass: "btn-glass-rose",
+        glowBg: "linear-gradient(90deg, #f43f5e, #ec4899)",
+        desc: "Aakash AIATS, NBTS & Final Test Series (FTS)"
+      },
+      {
         id: "other",
+        group: "inst",
         title: "Other Tests",
         short: "OT",
         cardClass: "cat-ot",
         badgeClass: "cb-ot",
         btnClass: "btn-glass-green",
         glowBg: "linear-gradient(90deg, #10b981, #22d3ee)",
-        desc: "All India Test Series (AITS), Mock Papers & Custom Practice Tests"
+        desc: "Custom Practice Sets, PYQs & Miscellaneous Mock Papers"
       }
+    ];
+
+    const DYNAMIC_THEMES = [
+      { cardClass: "cat-al", badgeClass: "cb-al", btnClass: "btn-glass-indigo", glowBg: "linear-gradient(90deg, #6366f1, #3b82f6)" },
+      { cardClass: "cat-np", badgeClass: "cb-np", btnClass: "btn-glass-emerald", glowBg: "linear-gradient(90deg, #10b981, #14b8a6)" },
+      { cardClass: "cat-ak", badgeClass: "cb-ak", btnClass: "btn-glass-rose", glowBg: "linear-gradient(90deg, #f43f5e, #ec4899)" },
+      { cardClass: "cat-aits", badgeClass: "cb-aits", btnClass: "btn-glass-amber", glowBg: "linear-gradient(90deg, #f59e0b, #f97316)" },
+      { cardClass: "cat-p2", badgeClass: "cb-p2", btnClass: "btn-glass-purple", glowBg: "linear-gradient(90deg, #a855f7, #ec4899)" }
     ];
 
     const BUILTIN_SYLLABUS = {
@@ -1191,6 +1685,8 @@
     const SAVE_KEY = "bmd_neet_cbt_autosave_v1";
     const BEST_KEY = "bmd_neet_cbt_bests_v1";
     const HISTORY_KEY = "bmd_neet_cbt_history_v1";
+    const PINS_KEY = "bmd_neet_cbt_pins_v1";
+    const GOAL_KEY = "bmd_neet_cbt_goal_v1";
 
     /* ================= CRISP INLINE SVG ICONS ================= */
     const IC_LIST = `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M5 6h.01M5 12h.01M5 18h.01"/></svg>`;
@@ -1302,11 +1798,125 @@
 
     /* ================= CATEGORY, SYLLABUS & LOCAL PROGRESS ================= */
     function getTestCategory(test) {
-      if (test.category) return test.category;
-      const text = ((test.id || "") + " " + (test.title || "")).toLowerCase();
+      const rawCat = (test.category || "").trim().toLowerCase();
+      if (rawCat === "aits" || rawCat === "pw-aits") return "pw-aits";
+      if (rawCat === "rts-phase-1" || rawCat === "rts-phase-2") return rawCat;
+      if (rawCat && rawCat !== "other") return rawCat;
+
+      const text = ((test.id || "") + " " + (test.title || "") + " " + (test.institution || "")).toLowerCase();
+      if (text.includes("aits") || text.includes("all india test series")) return "pw-aits";
       if (text.includes("phase 2") || text.includes("phase-2") || text.includes("p2")) return "rts-phase-2";
       if (text.includes("real test series") || text.includes("nrts") || text.includes("rts")) return "rts-phase-1";
+      if (text.includes("neetprep") || text.includes("ascend")) return "neetprep";
+      if (text.includes("allen") || text.includes("achiever") || text.includes("leader")) return "allen";
+      if (text.includes("aakash") || text.includes("aiats") || text.includes("nbts")) return "aakash";
+      if (test.institution && test.institution.trim()) {
+        return test.institution.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      }
       return "other";
+    }
+
+    function formatDynamicTitle(catId, sampleTest) {
+      if (sampleTest && sampleTest.institution && sampleTest.institution.trim()) return sampleTest.institution.trim();
+      return catId.split("-").filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    }
+
+    function getAllCategories(allTests = window.NEET_TESTS || []) {
+      const knownIds = new Set([...PW_CATEGORIES, ...BASE_INST_CATEGORIES].map(c => c.id));
+      const dynamicInstCats = [];
+      let themeIdx = 0;
+
+      allTests.forEach(t => {
+        const cid = getTestCategory(t);
+        if (!knownIds.has(cid)) {
+          knownIds.add(cid);
+          const title = formatDynamicTitle(cid, t);
+          const shortCode = title.replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "NEW";
+          const th = DYNAMIC_THEMES[themeIdx % DYNAMIC_THEMES.length];
+          themeIdx++;
+          dynamicInstCats.push({
+            id: cid,
+            group: "inst",
+            title,
+            short: shortCode,
+            cardClass: th.cardClass,
+            badgeClass: th.badgeClass,
+            btnClass: th.btnClass,
+            glowBg: th.glowBg,
+            desc: `${title} NEET 2027 Test Series & Practice Papers`
+          });
+        }
+      });
+
+      const baseWithoutOther = BASE_INST_CATEGORIES.filter(c => c.id !== "other");
+      const otherCat = BASE_INST_CATEGORIES.find(c => c.id === "other");
+      const instCats = [...baseWithoutOther, ...dynamicInstCats, otherCat];
+      return { pwCats: PW_CATEGORIES, instCats, allCats: [...PW_CATEGORIES, ...instCats] };
+    }
+
+    function getCategoryById(catId) {
+      const { allCats } = getAllCategories();
+      return allCats.find(c => c.id === catId) || allCats[0];
+    }
+
+    function getTestKey(test, fallbackIdx) {
+      return test.id || test.title || ("test_" + fallbackIdx);
+    }
+
+    function getPinnedIds() {
+      try { return JSON.parse(localStorage.getItem(PINS_KEY) || "[]"); } catch (e) { return []; }
+    }
+
+    function isTestPinned(testKey) {
+      return getPinnedIds().includes(testKey);
+    }
+
+    function togglePinTest(testIdx, ev) {
+      if (ev) ev.stopPropagation();
+      const t = (window.NEET_TESTS || [])[testIdx];
+      if (!t) return;
+      const testKey = getTestKey(t, testIdx);
+      const pins = getPinnedIds();
+      const idx = pins.indexOf(testKey);
+      let msg = "";
+      if (idx >= 0) {
+        pins.splice(idx, 1);
+        msg = "Removed from Pinned Up Next";
+      } else {
+        pins.unshift(testKey);
+        msg = "📌 Pinned to Front Page!";
+      }
+      try { localStorage.setItem(PINS_KEY, JSON.stringify(pins)); } catch (e) {}
+      showToast(msg);
+      if (document.getElementById("categoryScreen").style.display === "flex") {
+        renderCategoryTests();
+      } else {
+        renderPinnedStrip();
+        if ((document.getElementById("globalTestSearch")?.value || "").trim()) renderGlobalSearch();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("bmdToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function safeRenderMath(el, attempt = 0) {
+      if (!el) return;
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(el, {
+            delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
+          });
+        } catch (e) {}
+      } else if (attempt < 15) {
+        setTimeout(() => safeRenderMath(el, attempt + 1), 220);
+      }
     }
 
     function getTestSyllabus(test) {
@@ -1424,6 +2034,7 @@
       setInterval(updateNeetCountdown, 1000);
       updateTopStreakUI();
       renderCategoryHub();
+      loadQOTD(false);
       checkSavedExam();
       initRoughCanvas();
       logToGoogleSheet("Page Visit", { name: "—", testTitle: "Test Hub" });
@@ -1434,7 +2045,22 @@
       });
 
       document.addEventListener("keydown", (e) => {
-        if (!document.body.classList.contains("exam-active")) return;
+        const tag = e.target ? e.target.tagName : "";
+        const inInput = tag === "INPUT" || tag === "TEXTAREA";
+
+        // Front-page search shortcut: '/' to focus, 'Esc' to clear
+        if (!document.body.classList.contains("exam-active")) {
+          if (e.key === "/" && !inInput && document.getElementById("hubScreen").style.display !== "none") {
+            const gs = document.getElementById("globalTestSearch");
+            if (gs) { e.preventDefault(); gs.focus(); }
+            return;
+          }
+          if (e.key === "Escape") {
+            const gs = document.getElementById("globalTestSearch");
+            if (gs && gs.value.trim()) { clearGlobalSearch(); return; }
+          }
+          return;
+        }
         if (document.getElementById("roughPadModal").classList.contains("open")) return;
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
         const k = e.key.toLowerCase();
@@ -1458,59 +2084,500 @@
       checkSavedExam();
     }
 
-    /* ================= 1. FRONT PAGE: 3 GLASS SERIES FOLDERS ================= */
+    /* ================= 1. FRONT PAGE: TWO-TIER GLASS HUB + 5 SURPRISE FEATURES ================= */
+    function buildFolderCard(cat, allTests, bests) {
+      const testsInCat = allTests.filter(t => getTestCategory(t) === cat.id);
+      const count = testsInCat.length;
+      const qCount = testsInCat.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
+      const doneInCat = testsInCat.filter(t => t.id && bests[t.id]).length;
+
+      const box = document.createElement("div");
+      box.className = `glass-card cat-box ${cat.cardClass}`;
+      box.onclick = () => openCategory(cat.id);
+      box.innerHTML = `
+        <div class="cat-top-glow"></div>
+        <div>
+          <div class="cat-head">
+            <div class="cat-title">${cat.title}</div>
+            <span class="cat-badge ${cat.badgeClass}">${cat.short}</span>
+          </div>
+          <div class="cat-desc">${cat.desc}</div>
+          <div class="cat-metrics">
+            <div>
+              <div class="cm-val">${count} ${count === 1 ? "Test" : "Tests"}</div>
+              <div class="cm-lbl">${doneInCat > 0 ? `${doneInCat}/${count} Attempted` : "Available Papers"}</div>
+            </div>
+            <div>
+              <div class="cm-val">${qCount}</div>
+              <div class="cm-lbl">Total Questions</div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn ${cat.btnClass}" style="width:100%;">Open Series →</button>
+      `;
+      bindCardSpotlight(box);
+      return box;
+    }
+
     function renderCategoryHub() {
       const allTests = window.NEET_TESTS || [];
       const totalQs = allTests.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
-      const completedCount = Object.keys(getBestScores()).length;
+      const bests = getBestScores();
+      const completedCount = allTests.filter(t => t.id && bests[t.id]).length;
+      const { pwCats, instCats, allCats } = getAllCategories(allTests);
 
       document.getElementById("hubStats").innerHTML = `
-        <span class="pill">${IC_FOLDER} <strong>${CATEGORIES.length}</strong> Test Series</span>
+        <span class="pill">${IC_FOLDER} <strong>${allCats.length}</strong> Series Folders</span>
         <span class="pill">${IC_LIST} <strong>${allTests.length}</strong> Total Tests</span>
         <span class="pill">${IC_BOOK} <strong>${totalQs}</strong> Total Questions</span>
         <span class="pill">${IC_CHECK} <strong>${completedCount}/${allTests.length}</strong> Attempted</span>
       `;
 
-      const grid = document.getElementById("categoriesGrid");
+      // Row 1: PW Horizontal Columns
+      const pwGrid = document.getElementById("pwCategoriesGrid");
+      pwGrid.innerHTML = "";
+      let pwTestCount = 0, pwQCount = 0;
+      pwCats.forEach(cat => {
+        const list = allTests.filter(t => getTestCategory(t) === cat.id);
+        pwTestCount += list.length;
+        pwQCount += list.reduce((s, t) => s + (t.questions?.length || 0), 0);
+        pwGrid.appendChild(buildFolderCard(cat, allTests, bests));
+      });
+      document.getElementById("pwSectionCount").textContent = `${pwTestCount} ${pwTestCount === 1 ? "Test" : "Tests"} • ${pwQCount} Qs`;
+
+      // Row 2: Other Institutions Horizontal Columns
+      const instGrid = document.getElementById("instCategoriesGrid");
+      instGrid.innerHTML = "";
+      let instTestCount = 0, instQCount = 0;
+      instCats.forEach(cat => {
+        const list = allTests.filter(t => getTestCategory(t) === cat.id);
+        instTestCount += list.length;
+        instQCount += list.reduce((s, t) => s + (t.questions?.length || 0), 0);
+        instGrid.appendChild(buildFolderCard(cat, allTests, bests));
+      });
+      document.getElementById("instSectionCount").textContent = `${instTestCount} ${instTestCount === 1 ? "Test" : "Tests"} • ${instQCount} Qs`;
+
+      renderPinnedStrip();
+      renderGoalWidget();
+      renderTrendWidget();
+    }
+
+    /* ---------- GLOBAL SEARCH BAR (TESTS + SERIES + SYLLABUS CHAPTERS) ---------- */
+    function renderGlobalSearch() {
+      const inp = document.getElementById("globalTestSearch");
+      const query = (inp?.value || "").trim().toLowerCase();
+      const clearBtn = document.getElementById("globalSearchClearBtn");
+      const resultsWrap = document.getElementById("globalSearchResultsWrap");
+      const mainContent = document.getElementById("hubMainContent");
+
+      if (clearBtn) clearBtn.classList.toggle("visible", query.length > 0);
+      if (!query) {
+        resultsWrap.classList.remove("active");
+        mainContent.style.display = "block";
+        return;
+      }
+
+      resultsWrap.classList.add("active");
+      mainContent.style.display = "none";
+
+      const allTests = window.NEET_TESTS || [];
+      const bests = getBestScores();
+      const matches = [];
+
+      allTests.forEach((test, realIdx) => {
+        const cat = getCategoryById(getTestCategory(test));
+        const titleStr = (test.title || "").toLowerCase();
+        const catStr = (cat.title + " " + cat.desc).toLowerCase();
+        const syl = getTestSyllabus(test);
+
+        let matchedSnippet = "";
+        let isMatch = titleStr.includes(query) || catStr.includes(query);
+
+        if (syl) {
+          const subs = [
+            { label: "Physics", txt: syl.physics || "" },
+            { label: "Chemistry", txt: syl.chemistry || "" },
+            { label: "Biology", txt: syl.biology || "" }
+          ];
+          for (const s of subs) {
+            const idx = s.txt.toLowerCase().indexOf(query);
+            if (idx >= 0) {
+              isMatch = true;
+              const start = Math.max(0, idx - 22);
+              const end = Math.min(s.txt.length, idx + query.length + 42);
+              matchedSnippet = `Matched in ${s.label}: ${start > 0 ? "…" : ""}${s.txt.slice(start, end)}${end < s.txt.length ? "…" : ""}`;
+              break;
+            }
+          }
+        }
+        if (isMatch) matches.push({ test, realIdx, cat, matchedSnippet });
+      });
+
+      document.getElementById("globalSearchHeading").textContent =
+        `🔍 ${matches.length} ${matches.length === 1 ? "Match" : "Matches"} for "${inp.value.trim()}"`;
+
+      const grid = document.getElementById("globalSearchGrid");
+      if (matches.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-card" style="grid-column:1/-1; text-align:center; padding:34px;">
+            <div style="font-size:1rem; font-weight:800; margin-bottom:6px;">No tests or syllabus chapters matched "${inp.value.trim()}"</div>
+            <div style="font-size:0.84rem; color:var(--text-secondary);">Try searching a chapter name like <em>Solutions</em>, <em>Laws of Motion</em>, or a series like <em>AITS</em> / <em>NEETprep</em>.</div>
+          </div>`;
+        return;
+      }
+
       grid.innerHTML = "";
+      matches.forEach(({ test, realIdx, cat, matchedSnippet }) => {
+        grid.appendChild(buildTestCard(test, realIdx, cat, bests, matchedSnippet));
+      });
+    }
 
-      CATEGORIES.forEach(cat => {
-        const testsInCat = allTests.filter(t => getTestCategory(t) === cat.id);
-        const count = testsInCat.length;
-        const qCount = testsInCat.reduce((sum, t) => sum + (t.questions?.length || 0), 0);
+    function clearGlobalSearch() {
+      const inp = document.getElementById("globalTestSearch");
+      if (inp) inp.value = "";
+      renderGlobalSearch();
+    }
 
-        const box = document.createElement("div");
-        box.className = `glass-card cat-box ${cat.cardClass}`;
-        box.onclick = () => openCategory(cat.id);
-        box.innerHTML = `
-          <div class="cat-top-glow"></div>
-          <div>
-            <div class="cat-head">
-              <div class="cat-title">${cat.title}</div>
-              <span class="cat-badge ${cat.badgeClass}">${cat.short}</span>
+    /* ---------- SURPRISE #1: SMART QUICK-LAUNCH STRIP ---------- */
+    function quickLaunchNextUnattempted() {
+      const allTests = window.NEET_TESTS || [];
+      if (allTests.length === 0) { showToast("No tests loaded yet!"); return; }
+      const bests = getBestScores();
+      const idx = allTests.findIndex(t => !(t.id && bests[t.id]));
+      if (idx >= 0) {
+        openInstructionsModal(idx);
+      } else {
+        showToast("🎉 You've attempted every test! Launching a random rematch...");
+        openInstructionsModal(Math.floor(Math.random() * allTests.length));
+      }
+    }
+
+    function quickLaunchRandom() {
+      const allTests = window.NEET_TESTS || [];
+      if (allTests.length === 0) { showToast("No tests loaded yet!"); return; }
+      const idx = Math.floor(Math.random() * allTests.length);
+      openInstructionsModal(idx);
+    }
+
+    function quickLaunchWeakest() {
+      const allTests = window.NEET_TESTS || [];
+      const bests = getBestScores();
+      let worstIdx = -1;
+      let worstPct = Infinity;
+      allTests.forEach((t, idx) => {
+        if (t.id && bests[t.id]) {
+          const pct = (bests[t.id].best || 0) / (bests[t.id].max || 720);
+          if (pct < worstPct) { worstPct = pct; worstIdx = idx; }
+        }
+      });
+      if (worstIdx >= 0) {
+        openInstructionsModal(worstIdx);
+      } else {
+        showToast("Complete at least 1 test to unlock Weakest Paper rematch!");
+      }
+    }
+
+    /* ---------- SURPRISE #2: PINNED / WATCHLIST QUEUE ---------- */
+    function renderPinnedStrip() {
+      const strip = document.getElementById("pinnedStrip");
+      const row = document.getElementById("pinnedCardsRow");
+      const countEl = document.getElementById("pinnedCountText");
+      if (!strip || !row) return;
+
+      const allTests = window.NEET_TESTS || [];
+      const pins = getPinnedIds();
+      const pinnedItems = [];
+      pins.forEach(pk => {
+        const realIdx = allTests.findIndex((t, i) => getTestKey(t, i) === pk);
+        if (realIdx >= 0) pinnedItems.push({ test: allTests[realIdx], realIdx, key: pk });
+      });
+
+      if (pinnedItems.length === 0) {
+        strip.classList.remove("visible");
+        return;
+      }
+
+      strip.classList.add("visible");
+      countEl.textContent = `${pinnedItems.length} Pinned`;
+      row.innerHTML = "";
+
+      pinnedItems.forEach(({ test, realIdx, key }) => {
+        const cat = getCategoryById(getTestCategory(test));
+        const card = document.createElement("div");
+        card.className = "pinned-mini-card";
+        card.innerHTML = `
+          <div class="pinned-mini-top">
+            <span class="cat-badge ${cat.badgeClass}" style="font-size:0.68rem; padding:2px 7px;">${cat.title}</span>
+            <button type="button" class="btn-pin pinned" title="Unpin" onclick="togglePinTest(${realIdx}, event)">★</button>
+          </div>
+          <div class="pinned-mini-name">${test.title}</div>
+          <div style="display:flex; gap:6px; margin-top:auto;">
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="openSyllabusModal(${realIdx})">Syllabus</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1.2;" onclick="openInstructionsModal(${realIdx})">Start →</button>
+          </div>
+        `;
+        row.appendChild(card);
+      });
+    }
+
+    /* ---------- SURPRISE #3: TARGET SCORE & CUTOFF TRACKER ---------- */
+    function getTargetGoal() {
+      const v = parseInt(localStorage.getItem(GOAL_KEY) || "700", 10);
+      return isNaN(v) ? 700 : Math.min(720, Math.max(100, v));
+    }
+
+    function setTargetGoal(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n) || n < 100 || n > 720) {
+        showToast("Enter a target score between 100 and 720");
+        return;
+      }
+      try { localStorage.setItem(GOAL_KEY, String(n)); } catch (e) {}
+      renderGoalWidget();
+      showToast(`🎯 Target updated to ${n}/720`);
+    }
+
+    function renderGoalWidget() {
+      const target = getTargetGoal();
+      const bests = getBestScores();
+      const scores = Object.values(bests).map(b => b.best || 0);
+      const topScore = scores.length > 0 ? Math.max(...scores) : 0;
+      const pct = Math.min(100, Math.max(0, Math.round((topScore / target) * 100)));
+      const gap = Math.max(0, target - topScore);
+
+      document.getElementById("goalBestVal").textContent = topScore;
+      document.getElementById("goalTargetVal").textContent = target;
+      document.getElementById("goalProgressFill").style.width = pct + "%";
+
+      const gapBadge = document.getElementById("goalGapBadge");
+      const subNote = document.getElementById("goalSubNote");
+      if (scores.length === 0) {
+        gapBadge.textContent = `Target: ${target}/720`;
+        gapBadge.classList.remove("reached");
+        subNote.textContent = "Complete any CBT mock to track your highest score against your NEET 2027 target.";
+      } else if (gap === 0) {
+        gapBadge.textContent = "🏆 Target Crushed!";
+        gapBadge.classList.add("reached");
+        subNote.textContent = `Personal best ${topScore}/720 hits your ${target}+ mark — push for the next tier!`;
+      } else {
+        gapBadge.textContent = `${gap} marks to go`;
+        gapBadge.classList.remove("reached");
+        subNote.textContent = `${pct}% of your ${target} goal reached across ${scores.length} attempted ${scores.length === 1 ? "paper" : "papers"}.`;
+      }
+
+      document.querySelectorAll(".goal-chip").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.goal, 10) === target);
+      });
+      const customInp = document.getElementById("customGoalInput");
+      if (customInp) customInp.value = [620, 660, 700].includes(target) ? "" : target;
+    }
+
+    /* ---------- SURPRISE #4: MINI SCORE SPARKLINE & SUBJECT ACCURACY ---------- */
+    function renderTrendWidget() {
+      const hist = getHistory();
+      const sparkEl = document.getElementById("sparklineContainer");
+      const subEl = document.getElementById("subAccGrid");
+      const metaEl = document.getElementById("trendMetaText");
+      if (!sparkEl || !subEl) return;
+
+      const recent = hist.slice(0, 10).reverse();
+      metaEl.textContent = recent.length > 0 ? `Last ${recent.length} ${recent.length === 1 ? "attempt" : "attempts"}` : "No attempts yet";
+
+      if (recent.length === 0) {
+        sparkEl.innerHTML = `<div style="font-size:0.8rem; color:var(--text-secondary); text-align:center;">Your live score trend graph will appear here after your first mock submission.</div>`;
+      } else {
+        const w = 320, h = 64, padX = 14, padY = 12;
+        const pts = recent.map((item, i) => {
+          const maxM = item.maxMarks || 720;
+          const norm = Math.max(0, Math.min(1, (item.score || 0) / maxM));
+          const x = recent.length === 1 ? w / 2 : padX + (i / (recent.length - 1)) * (w - padX * 2);
+          const y = h - padY - norm * (h - padY * 2);
+          return { x, y, score: item.score, maxM, title: item.title };
+        });
+        const polyPts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const areaPts = pts.length > 1
+          ? `${pts[0].x.toFixed(1)},${h - 4} ${polyPts} ${pts[pts.length - 1].x.toFixed(1)},${h - 4}`
+          : "";
+
+        sparkEl.innerHTML = `
+          <svg class="spark-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            ${areaPts ? `<polygon points="${areaPts}" fill="url(#sparkGrad)"/>` : ""}
+            ${pts.length > 1 ? `<polyline points="${polyPts}" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+            ${pts.map((p, idx) => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${idx === pts.length - 1 ? 4.5 : 3}" fill="${idx === pts.length - 1 ? '#4ade80' : '#22d3ee'}">
+                <title>${p.title}: ${p.score}/${p.maxM}</title>
+              </circle>
+            `).join("")}
+            <text x="${pts[pts.length - 1].x.toFixed(1)}" y="${Math.max(10, pts[pts.length - 1].y - 7).toFixed(1)}" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="800">${pts[pts.length - 1].score}</text>
+          </svg>
+        `;
+      }
+
+      // Subject accuracy aggregation
+      const subTotals = { Physics: [], Chemistry: [], Biology: [] };
+      hist.forEach(h => {
+        if (h.subAcc) {
+          if (typeof h.subAcc.Physics === "number") subTotals.Physics.push(h.subAcc.Physics);
+          if (typeof h.subAcc.Chemistry === "number") subTotals.Chemistry.push(h.subAcc.Chemistry);
+          if (typeof h.subAcc.Biology === "number") subTotals.Biology.push(h.subAcc.Biology);
+        }
+      });
+
+      const subDefs = [
+        { key: "Physics", label: "Physics", color: "#38bdf8" },
+        { key: "Chemistry", label: "Chemistry", color: "#fbbf24" },
+        { key: "Biology", label: "Biology", color: "#4ade80" }
+      ];
+      subEl.innerHTML = subDefs.map(sd => {
+        const arr = subTotals[sd.key];
+        const avg = arr.length > 0 ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+        return `
+          <div class="sub-acc-item">
+            <div class="sub-acc-top">
+              <span style="color:${sd.color};">${sd.label}</span>
+              <span>${avg !== null ? avg + "%" : "—"}</span>
             </div>
-            <div class="cat-desc">${cat.desc}</div>
-            <div class="cat-metrics">
-              <div>
-                <div class="cm-val">${count} ${count === 1 ? "Test" : "Tests"}</div>
-                <div class="cm-lbl">Available Papers</div>
-              </div>
-              <div>
-                <div class="cm-val">${qCount}</div>
-                <div class="cm-lbl">Total Questions</div>
-              </div>
+            <div class="sub-acc-bar"><div class="sub-acc-fill" style="width:${avg || 0}%; background:${sd.color};"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ---------- SURPRISE #5: 1-MINUTE DAILY WARMUP (QOTD) ---------- */
+    let currentQotd = null;
+    let qotdAnswered = false;
+
+    function loadQOTD(isRandom = false) {
+      const card = document.getElementById("qotdCard");
+      const allTests = window.NEET_TESTS || [];
+      const pool = [];
+      allTests.forEach((t, tIdx) => {
+        (t.questions || []).forEach((q, qIdx) => {
+          pool.push({ testTitle: t.title, tIdx, qIdx, q });
+        });
+      });
+
+      if (pool.length === 0) {
+        if (card) card.style.display = "none";
+        return;
+      }
+      if (card) card.style.display = "block";
+
+      let pickIdx = 0;
+      if (isRandom) {
+        pickIdx = Math.floor(Math.random() * pool.length);
+      } else {
+        // Deterministic date-seeded hash (IST date) so all peers get the same daily warmup
+        const istDay = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+        let hash = 0;
+        for (let i = 0; i < istDay.length; i++) hash = ((hash * 31) + istDay.charCodeAt(i)) >>> 0;
+        pickIdx = hash % pool.length;
+      }
+
+      currentQotd = pool[pickIdx];
+      qotdAnswered = false;
+      const { q, testTitle, qIdx } = currentQotd;
+
+      document.getElementById("qotdSubjectBadge").textContent = q.subject || getSubjectForIndex(qIdx, q);
+      document.getElementById("qotdSourceLabel").textContent = `from ${testTitle} (Q${qIdx + 1})`;
+      document.getElementById("qotdQuestionText").innerHTML = q.question;
+
+      const imgEl = document.getElementById("qotdImage");
+      if (q.image) {
+        imgEl.src = q.image;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
+
+      const labels = ["A", "B", "C", "D"];
+      const optsEl = document.getElementById("qotdOptionsGrid");
+      optsEl.innerHTML = (q.options || []).map((opt, idx) => `
+        <button type="button" class="qotd-opt" data-idx="${idx}" onclick="answerQOTD(${idx})">
+          <span class="qotd-opt-lbl">${labels[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+
+      const fb = document.getElementById("qotdFeedback");
+      fb.className = "qotd-feedback";
+      fb.innerHTML = "";
+
+      safeRenderMath(card);
+    }
+
+    function answerQOTD(selectedIdx) {
+      if (!currentQotd || qotdAnswered) return;
+      qotdAnswered = true;
+      const { q } = currentQotd;
+      const isCorrect = selectedIdx === q.answer;
+      const labels = ["A", "B", "C", "D"];
+
+      document.querySelectorAll("#qotdOptionsGrid .qotd-opt").forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("qotdFeedback");
+      fb.className = `qotd-feedback visible ${isCorrect ? "" : "is-wrong"}`;
+      fb.innerHTML = `
+        <div style="font-weight:800; margin-bottom:4px; color:${isCorrect ? "#4ade80" : "#fb7185"};">
+          ${isCorrect ? "✅ Spot on! (+4 Marks)" : `❌ Incorrect (-1 Mark) • Correct Answer: Option ${labels[q.answer]}`}
+        </div>
+        <div>${q.explanation || "Review this concept in NCERT."}</div>
+      `;
+      safeRenderMath(fb);
+    }
+
+    /* ---------- SHARED TEST CARD BUILDER & SERIES SCREEN ---------- */
+    function buildTestCard(test, realIdx, cat, bests, matchedSnippet = "") {
+      const qCount = test.questions?.length || 0;
+      const mins = test.durationMinutes || 180;
+      const maxMarks = qCount * 4;
+      const rec = test.id ? bests[test.id] : null;
+      const bestHtml = rec ? `<span class="best-score-badge">★ Best: ${rec.best}/${rec.max} (${rec.attempts}x)</span>` : "";
+      const key = getTestKey(test, realIdx);
+      const pinned = isTestPinned(key);
+
+      const box = document.createElement("div");
+      box.className = `glass-card test-box ${cat.cardClass}`;
+      box.innerHTML = `
+        <div class="cat-top-glow"></div>
+        <div>
+          <div class="test-head-row">
+            <span class="test-tag">${cat.title.toUpperCase()}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${bestHtml}
+              <button type="button" class="btn-pin ${pinned ? "pinned" : ""}" title="${pinned ? "Unpin test" : "Pin to Front Page"}" onclick="togglePinTest(${realIdx}, event)">${pinned ? "★" : "☆"}</button>
             </div>
           </div>
-          <button type="button" class="btn ${cat.btnClass}" style="width:100%;">Open Series →</button>
-        `;
-        bindCardSpotlight(box);
-        grid.appendChild(box);
-      });
+          <div class="test-name">${test.title}</div>
+          ${matchedSnippet ? `<div class="match-snippet">${matchedSnippet}</div>` : ""}
+          <div class="test-meta">
+            <span class="meta-chip">${IC_LIST} ${qCount} Qs</span>
+            <span class="meta-chip">${IC_TROPHY} ${maxMarks} Marks</span>
+            <span class="meta-chip">${IC_CLOCK} ${mins} Mins</span>
+          </div>
+        </div>
+        <div class="test-actions-row">
+          <button class="btn btn-outline btn-syllabus" onclick="openSyllabusModal(${realIdx})">${IC_BOOK} Syllabus</button>
+          <button class="btn btn-primary btn-start" onclick="openInstructionsModal(${realIdx})">Start Test →</button>
+        </div>
+      `;
+      bindCardSpotlight(box);
+      return box;
     }
 
     function openCategory(catId) {
       activeCategoryId = catId;
-      const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+      const cat = getCategoryById(catId);
       document.getElementById("catPageTitle").textContent = cat.title;
       document.getElementById("catPageSub").textContent = cat.desc;
       const badgeEl = document.getElementById("catPageBadge");
@@ -1538,7 +2605,7 @@
       const query = (document.getElementById("testSearch")?.value || "").trim().toLowerCase();
       const allTests = window.NEET_TESTS || [];
       const bests = getBestScores();
-      const cat = CATEGORIES.find(c => c.id === activeCategoryId) || CATEGORIES[0];
+      const cat = getCategoryById(activeCategoryId);
 
       const inCat = allTests
         .map((t, realIdx) => ({ test: t, realIdx }))
@@ -1550,7 +2617,16 @@
         <span class="pill">${IC_BOOK} <strong>${catQs}</strong> Questions</span>
       `;
 
-      const filtered = inCat.filter(({ test }) => !query || (test.title || "").toLowerCase().includes(query));
+      const filtered = inCat.filter(({ test }) => {
+        if (!query) return true;
+        if ((test.title || "").toLowerCase().includes(query)) return true;
+        const syl = getTestSyllabus(test);
+        if (syl) {
+          const joined = ((syl.physics || "") + " " + (syl.chemistry || "") + " " + (syl.biology || "")).toLowerCase();
+          if (joined.includes(query)) return true;
+        }
+        return false;
+      });
 
       if (filtered.length === 0) {
         grid.innerHTML = `
@@ -1563,35 +2639,7 @@
 
       grid.innerHTML = "";
       filtered.forEach(({ test, realIdx }) => {
-        const qCount = test.questions?.length || 0;
-        const mins = test.durationMinutes || 180;
-        const maxMarks = qCount * 4;
-        const rec = test.id ? bests[test.id] : null;
-        const bestHtml = rec ? `<span class="best-score-badge">★ Best: ${rec.best}/${rec.max} (${rec.attempts}x)</span>` : "";
-
-        const box = document.createElement("div");
-        box.className = `glass-card test-box ${cat.cardClass}`;
-        box.innerHTML = `
-          <div class="cat-top-glow"></div>
-          <div>
-            <div class="test-head-row">
-              <span class="test-tag">${cat.title.toUpperCase()}</span>
-              ${bestHtml}
-            </div>
-            <div class="test-name">${test.title}</div>
-            <div class="test-meta">
-              <span class="meta-chip">${IC_LIST} ${qCount} Qs</span>
-              <span class="meta-chip">${IC_TROPHY} ${maxMarks} Marks</span>
-              <span class="meta-chip">${IC_CLOCK} ${mins} Mins</span>
-            </div>
-          </div>
-          <div class="test-actions-row">
-            <button class="btn btn-outline btn-syllabus" onclick="openSyllabusModal(${realIdx})">${IC_BOOK} Syllabus</button>
-            <button class="btn btn-primary btn-start" onclick="openInstructionsModal(${realIdx})">Start Test →</button>
-          </div>
-        `;
-        bindCardSpotlight(box);
-        grid.appendChild(box);
+        grid.appendChild(buildTestCard(test, realIdx, cat, bests));
       });
     }
 
@@ -2216,6 +3264,15 @@
       analysisCache = { netScore, maxMarks, totalCorrect, totalWrong, totalSkipped, accuracy, totalTime, subStats };
 
       saveBestScore(activeTest.id, netScore, maxMarks);
+      const phyAtt = subStats.Physics?.attempted || 0;
+      const chemAtt = subStats.Chemistry?.attempted || 0;
+      const bioAtt = (subStats.Botany?.attempted || 0) + (subStats.Zoology?.attempted || 0);
+      const bioCor = (subStats.Botany?.correct || 0) + (subStats.Zoology?.correct || 0);
+      const subAcc = {
+        Physics: phyAtt > 0 ? Math.round((subStats.Physics.correct / phyAtt) * 100) : null,
+        Chemistry: chemAtt > 0 ? Math.round((subStats.Chemistry.correct / chemAtt) * 100) : null,
+        Biology: bioAtt > 0 ? Math.round((bioCor / bioAtt) * 100) : null
+      };
       recordAttemptHistory({
         title: activeTest.title,
         name: candidateName,
@@ -2223,6 +3280,7 @@
         maxMarks,
         accuracy,
         attempted,
+        subAcc,
         timeUsed: formatSec(totalTime),
         dateStr: new Date().toLocaleDateString('en-IN'),
         dayKey: new Date().toISOString().slice(0, 10)
@@ -2514,5 +3572,6 @@
       return `${m}m ${s}s`;
     }
   </script>
+  <div id="bmdToast" class="bmd-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
