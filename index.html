@@ -1554,16 +1554,16 @@
 
   <!-- === PASTE NEW TEST SCRIPT TAGS BELOW THIS LINE === -->
   <script src="tests/aits-02-neet.js"></script>
+  <script src="tests/neetprep-ascend-warmup-02.js"></script>
+  <script src="tests/nrts-09-neet.js"></script>
   <script src="tests/nrts-08-neet.js"></script>
-    <script src="tests/nrts-07-neet.js"></script>
-    <script src="tests/nrts-06-neet.js"></script>
-    <script src="tests/neetprep-ascend-warmup-02.js"></script>
-    <script src="tests/nrts-05-neet.js"></script>
-    <script src="tests/nrts-09-neet.js"></script>
-    <script src="tests/nrts-04-neet.js"></script>
-    <script src="tests/nrts-03-neet.js"></script>
-    <script src="tests/nrts-02-neet.js"></script>
-    <script src="tests/nrts-01-neet.js"></script>
+  <script src="tests/nrts-07-neet.js"></script>
+  <script src="tests/nrts-06-neet.js"></script>
+  <script src="tests/nrts-05-neet.js"></script>
+  <script src="tests/nrts-04-neet.js"></script>
+  <script src="tests/nrts-03-neet.js"></script>
+  <script src="tests/nrts-02-neet.js"></script>
+  <script src="tests/nrts-01-neet.js"></script>
   <!-- === PASTE NEW TEST SCRIPT TAGS ABOVE THIS LINE === -->
 
   <script>
@@ -2034,8 +2034,38 @@
       }
     }
 
+    /* ================= AUTO-SORT TESTS (NEWEST DATE FIRST: 09 -> 08 -> 07...) ================= */
+    function getTestDateMs(test) {
+      const m = (test.title || "").match(/\((\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\)/);
+      if (m) return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10)).getTime();
+      if (test.date) {
+        const d = new Date(test.date).getTime();
+        if (!isNaN(d)) return d;
+      }
+      return 0;
+    }
+
+    function getTestOrderNum(test) {
+      const m = (test.title || "").match(/\[(\d+)\]/);
+      if (m) return parseInt(m[1], 10);
+      const idm = (test.id || "").match(/(\d+)/);
+      return idm ? parseInt(idm[1], 10) : 0;
+    }
+
+    function sortNeetTestsNewestFirst() {
+      if (!Array.isArray(window.NEET_TESTS)) return;
+      window.NEET_TESTS.sort((a, b) => {
+        const dateDiff = getTestDateMs(b) - getTestDateMs(a);
+        if (dateDiff !== 0) return dateDiff;
+        const numDiff = getTestOrderNum(b) - getTestOrderNum(a);
+        if (numDiff !== 0) return numDiff;
+        return (a.title || "").localeCompare(b.title || "");
+      });
+    }
+
     /* ================= INIT ================= */
     window.addEventListener("DOMContentLoaded", () => {
+      sortNeetTestsNewestFirst();
       updateNeetCountdown();
       setInterval(updateNeetCountdown, 1000);
       updateTopStreakUI();
