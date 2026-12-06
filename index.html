@@ -200,7 +200,7 @@
       flex: 1; display: flex; flex-direction: column;
     }
 
-    /* Frosted Glass Hero Banner (Option 1 Signature Element) */
+    /* Frosted Glass Hero Banner */
     .hero-glass {
       background: linear-gradient(135deg, rgba(16, 26, 48, 0.82), rgba(22, 22, 52, 0.74));
       border: 1px solid rgba(56, 189, 248, 0.26);
@@ -284,7 +284,7 @@
     }
     .pill strong { color: var(--text-primary); }
 
-    /* ================= 3 INTERACTIVE GLASS CATEGORY CARDS ================= */
+    /* ================= INTERACTIVE GLASS CATEGORY CARDS ================= */
     .categories-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
@@ -296,7 +296,6 @@
       box-shadow: var(--card-shadow); position: relative; overflow: hidden;
       transition: transform 0.2s cubic-bezier(.22,.61,.36,1), border-color 0.2s, box-shadow 0.2s;
     }
-    /* Cursor-tracking spotlight overlay */
     .glass-card::after {
       content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
       transition: opacity 0.25s ease;
@@ -339,7 +338,6 @@
     .cm-val { font-size: 1.05rem; font-weight: 800; color: var(--text-primary); }
     .cm-lbl { font-size: 0.73rem; color: var(--text-secondary); margin-top: 2px; }
 
-
     /* ================= V5: GLOBAL COMMAND BAR, QUICK LAUNCH & TWO-TIER HUB ================= */
     .btn-glass-amber {
       background: rgba(245, 158, 11, 0.13); color: #fbbf24;
@@ -376,7 +374,6 @@
       background: var(--accent); color: #fff; border-color: var(--accent);
     }
 
-    /* Additional Category Glow Themes */
     .cat-aits { --spot-color: rgba(251, 191, 36, 0.16); }
     .cat-aits:hover { border-color: rgba(251, 191, 36, 0.65); box-shadow: 0 12px 32px rgba(245, 158, 11, 0.18); }
     .cat-aits .cat-top-glow { background: linear-gradient(90deg, #f59e0b, #f97316); box-shadow: 0 0 14px #f59e0b; }
@@ -405,7 +402,6 @@
     :root[data-theme="nta"] .cb-ak { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
     :root[data-theme="nta"] .cb-ot { background: #dcfce7; color: #15803d; border-color: #86efac; }
 
-    /* Global Command Search Bar + Quick Launch */
     .global-command-bar {
       background: var(--bg-surface); border: 1px solid rgba(56, 189, 248, 0.26);
       border-radius: 15px; padding: 14px 16px; margin-bottom: 16px;
@@ -451,7 +447,6 @@
     :root[data-theme="nta"] .ql-chip.ql-warn { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
     .ql-hint { font-size: 0.74rem; color: var(--text-secondary); }
 
-    /* Global Search Inline Results */
     #globalSearchResultsWrap { display: none; margin-bottom: 22px; }
     #globalSearchResultsWrap.active { display: block; }
     .search-results-head {
@@ -465,7 +460,6 @@
     }
     :root[data-theme="nta"] .match-snippet { color: #0369a1; background: #f0f9ff; border-color: #bae6fd; }
 
-    /* Pinned Watchlist Strip (Surprise #2) */
     .pinned-strip {
       display: none; background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(6, 182, 212, 0.06));
       border: 1px solid rgba(251, 191, 36, 0.34); border-radius: 14px; padding: 13px 16px;
@@ -497,7 +491,6 @@
     .btn-pin.pinned { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.55); color: #fbbf24; }
     :root[data-theme="nta"] .btn-pin.pinned { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
 
-    /* Two-Tier Organized Institution Rows */
     .hub-section { margin-bottom: 24px; }
     .hub-section-header {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -529,7 +522,7 @@
     .inst-grid .cat-title { font-size: 1.12rem; }
     .inst-grid .cat-desc { min-height: 38px; font-size: 0.81rem; margin-bottom: 14px; }
 
-    /* ================= SURPRISES #3, #4, #5: PERFORMANCE & DAILY WARMUP DECK ================= */
+    /* ================= PERFORMANCE & DAILY WARMUP DECK ================= */
     .dashboard-duo {
       display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-bottom: 18px;
     }
@@ -542,7 +535,6 @@
     .dash-title { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
     .dash-sub { font-size: 0.75rem; color: var(--text-secondary); }
 
-    /* Target Score Card (#3) */
     .goal-presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .goal-chip {
       padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
@@ -572,7 +564,6 @@
       background: linear-gradient(90deg, #06b6d4, #3b82f6, #22c55e);
     }
 
-    /* Score Sparkline & Subject Accuracy (#4) */
     .spark-wrap {
       background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
       padding: 10px 12px; min-height: 82px; display: flex; align-items: center; justify-content: center;
@@ -586,7 +577,6 @@
     .sub-acc-bar { height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
     .sub-acc-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
-    /* 1-Minute Daily Warmup QOTD (#5) */
     .qotd-card {
       background: linear-gradient(135deg, rgba(16, 26, 48, 0.78), rgba(24, 20, 52, 0.72));
       border: 1px solid rgba(168, 85, 247, 0.34); border-radius: 16px; padding: 18px 20px;
@@ -632,7 +622,6 @@
     .qotd-feedback.visible { display: block; }
     .qotd-feedback.is-wrong { border-left-color: #f43f5e; }
 
-    /* Toast Notification */
     .bmd-toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: var(--bg-surface-solid); color: var(--text-primary);
@@ -654,7 +643,7 @@
       .kbd-slash { display: none; }
     }
 
-    /* ================= 1B. INSIDE SERIES VIEW (GLASSMORPHIC) ================= */
+    /* ================= 1B. INSIDE SERIES VIEW ================= */
     #categoryScreen { display: none; }
     .series-banner {
       background: linear-gradient(135deg, rgba(16, 26, 48, 0.84), rgba(18, 26, 52, 0.72));
@@ -672,9 +661,7 @@
       display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
     }
-    .test-box {
-      padding: 20px;
-    }
+    .test-box { padding: 20px; }
     .test-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .test-tag {
       display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 3px 9px;
@@ -696,14 +683,13 @@
     .test-actions-row .btn-syllabus { flex: 0.9; }
     .test-actions-row .btn-start { flex: 1.3; }
 
-    /* Subtle Low-Visibility Footer Credit */
     .subtle-credit {
       margin-top: auto; padding-top: 34px; text-align: center;
       font-size: 0.74rem; letter-spacing: 0.4px; color: var(--text-secondary);
       opacity: 0.34; user-select: none;
     }
 
-    /* ================= MODALS (GLASS POPUPS) ================= */
+    /* ================= MODALS ================= */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(2, 6, 18, 0.78);
       z-index: 2000; align-items: center; justify-content: center; padding: 16px;
@@ -759,7 +745,6 @@
       padding-top: 14px; border-top: 1px solid var(--border-color); flex-wrap: wrap;
     }
 
-    /* ================= PROGRESS & HISTORY MODAL ================= */
     .prog-stats-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-bottom: 16px;
     }
@@ -775,7 +760,6 @@
       padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
-    /* ================= ROUGH SCRATCHPAD MODAL (SURPRISE #3) ================= */
     .scratch-canvas-wrap {
       background: #0b1120; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
       overflow: hidden; touch-action: none; position: relative; margin-bottom: 10px;
@@ -838,7 +822,6 @@
     }
     .q-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Live Per-Question Timer Pill (Surprise #5) */
     .q-live-timer {
       font-family: monospace; font-size: 0.8rem; font-weight: 700; padding: 3px 9px;
       border-radius: 999px; background: rgba(34, 197, 94, 0.14); color: #4ade80;
@@ -872,7 +855,6 @@
       background: var(--option-selected); border-color: var(--option-selected-border);
       box-shadow: 0 0 14px rgba(6, 182, 212, 0.16);
     }
-    /* Option Elimination Strikethrough (Surprise #1) */
     .option-card.eliminated { opacity: 0.44; border-style: dashed; }
     .option-card.eliminated .opt-text-body { text-decoration: line-through; color: var(--text-secondary); }
     .opt-main { display: flex; align-items: flex-start; gap: 12px; flex: 1; }
@@ -898,7 +880,6 @@
     }
     .kbd-hint { font-size: 0.72rem; color: var(--text-secondary); opacity: 0.72; }
 
-    /* Right Sidebar Palette */
     .palette-pane {
       width: 295px; min-height: 0; border-left: 1px solid var(--border-color); background: var(--bg-surface);
       display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0; backdrop-filter: var(--glass-blur);
@@ -938,7 +919,7 @@
     .palette-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 900; }
     .palette-backdrop.open { display: block; }
 
-    /* ================= POST-TEST ANALYSER & VISUAL CHARTS ================= */
+    /* ================= POST-TEST ANALYSER ================= */
     #resultScreen { display: none; max-width: 1120px; margin: 24px auto; padding: 0 16px 40px; width: 100%; }
     .card {
       background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
@@ -951,7 +932,6 @@
     }
     .stat-val { font-size: 1.72rem; font-weight: 800; margin-top: 4px; }
 
-    /* Score Zone Meter + What-If Simulator (Surprise #2) */
     .zone-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
     @media (max-width: 780px) { .zone-grid { grid-template-columns: 1fr; } }
     .meter-track {
@@ -1129,7 +1109,7 @@
       </div>
     </div>
 
-    <!-- Front-Page Global Search Bar + Smart Quick-Launch Strip (Surprise #1) -->
+    <!-- Front-Page Global Search Bar + Smart Quick-Launch Strip -->
     <div class="global-command-bar">
       <div class="global-search-row">
         <span class="global-search-icon">
@@ -1164,7 +1144,7 @@
     <!-- Main Organised Folders & Dashboard Wrapper (hidden while searching) -->
     <div id="hubMainContent">
 
-      <!-- Pinned / Watchlist Strip (Surprise #2) -->
+      <!-- Pinned / Watchlist Strip -->
       <div class="pinned-strip" id="pinnedStrip">
         <div class="pinned-strip-head">
           <div class="pinned-title">📌 Pinned Up Next</div>
@@ -1203,7 +1183,7 @@
         <div class="categories-grid inst-grid" id="instCategoriesGrid"></div>
       </section>
 
-      <!-- SURPRISES #3 & #4: TARGET SCORE TRACKER + MINI SCORE SPARKLINE & SUBJECT ACCURACY -->
+      <!-- TARGET SCORE TRACKER + MINI SCORE SPARKLINE & SUBJECT ACCURACY -->
       <div class="dashboard-duo">
         <div class="dash-widget" id="goalWidget">
           <div class="dash-head">
@@ -1236,7 +1216,7 @@
         </div>
       </div>
 
-      <!-- SURPRISE #5: 1-MINUTE DAILY WARMUP (QOTD) -->
+      <!-- 1-MINUTE DAILY WARMUP (QOTD) -->
       <div class="qotd-card" id="qotdCard">
         <div class="qotd-head">
           <div class="qotd-meta">
@@ -1259,7 +1239,7 @@
     <footer class="subtle-credit">by Likhith</footer>
   </main>
 
-  <!-- ==================== 1B. INSIDE SERIES PAGE (GLASSMORPHIC) ==================== -->
+  <!-- ==================== 1B. INSIDE SERIES PAGE ==================== -->
   <section id="categoryScreen" class="hub-container">
     <div class="series-banner" id="seriesBanner">
       <div class="cat-top-glow" id="seriesBannerGlow"></div>
@@ -1285,7 +1265,7 @@
     <footer class="subtle-credit">by Likhith</footer>
   </section>
 
-  <!-- ==================== MY PROGRESS & STREAK MODAL (SURPRISE #4) ==================== -->
+  <!-- ==================== MY PROGRESS & STREAK MODAL ==================== -->
   <div class="modal-backdrop" id="progressModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -1323,7 +1303,7 @@
     </div>
   </div>
 
-  <!-- ==================== INSTRUCTIONS POPUP MODAL (STRICT NAME REQUIRED) ==================== -->
+  <!-- ==================== INSTRUCTIONS POPUP MODAL ==================== -->
   <div class="modal-backdrop" id="instructionsModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -1365,7 +1345,7 @@
     </div>
   </div>
 
-  <!-- ==================== ROUGH SCRATCHPAD MODAL (SURPRISE #3) ==================== -->
+  <!-- ==================== ROUGH SCRATCHPAD MODAL ==================== -->
   <div class="modal-backdrop" id="roughPadModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -1415,7 +1395,6 @@
         <div class="q-header">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span id="qNumberLabel">Question 1 of 180 • Physics</span>
-            <!-- Live Per-Question Timer Pill (Surprise #5) -->
             <span class="q-live-timer" id="qLiveTimer" title="Time spent on this question">⏱ 00:00</span>
           </div>
           <div class="q-header-right">
@@ -1502,7 +1481,6 @@
 
     <div class="score-hero" id="scoreHeroCards"></div>
 
-    <!-- Surprise #2: Score Zone Meter + What-If Negative Marking Simulator -->
     <div class="zone-grid" id="zoneGrid"></div>
 
     <div class="mentor-box" id="mentorDiagnosis"></div>
@@ -1526,7 +1504,6 @@
       </table>
     </div>
 
-    <!-- Mistake Tag Tracker Summary -->
     <div class="mistake-summary-card" id="mistakeSummaryCard">
       <h3 style="font-size:1rem;">🏷️ Mistake Tag Analysis <span class="no-print" style="font-size:0.78rem; font-weight:500; color:var(--text-secondary);">(Tag your mistakes below—saved automatically in Mistake Book PDF)</span></h3>
       <div class="mistake-summary-pills" id="mistakeSummaryPills"></div>
@@ -1564,22 +1541,20 @@
   <script src="tests/nrts-03-neet.js"></script>
   <script src="tests/nrts-02-neet.js"></script>
   <script src="tests/nrts-01-neet.js"></script>
-    <script src="tests/nrts-p2-04-neet.js"></script>
-    <script src="tests/nrts-p2-03-neet.js"></script>
-    <script src="tests/neetprep_warmup_test_03_06_09_2026.js"></script>
-    <script src="tests/real_test_series_02_phase_2_dropper_neet_11_10_2026.js"></script>
-    <script src="tests/real_test_series_01_phase_2_dropper_neet_27_09_2026.js"></script>
-    <script src="tests/neetprep_warmup_test_04_27_09_2026.js"></script>
-    <script src="tests/neetprep-11-oct-2026.js"></script>
+  <script src="tests/nrts-p2-04-neet.js"></script>
+  <script src="tests/nrts-p2-03-neet.js"></script>
+  <script src="tests/neetprep_warmup_test_03_06_09_2026.js"></script>
+  <script src="tests/real_test_series_02_phase_2_dropper_neet_11_10_2026.js"></script>
+  <script src="tests/real_test_series_01_phase_2_dropper_neet_27_09_2026.js"></script>
+  <script src="tests/neetprep_warmup_test_04_27_09_2026.js"></script>
+  <script src="tests/neetprep-11-oct-2026.js"></script>
   <!-- === PASTE NEW TEST SCRIPT TAGS ABOVE THIS LINE === -->
 
   <script>
     /* ================= GOOGLE SHEET LIVE TRACKER CONFIG ================= */
-    // Paste your deployed Google Apps Script Web App URL between the quotes below:
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz5ts3Yw5hW3Rto7kYbu7z3rSX0SJ5jwtvytT1SleaFz35z7DBYbTPPC0DafjVmvi2-VQ/exec";
 
     /* ================= CONFIG & CONSTANTS ================= */
-    // Target: First Sunday of May 2027 (May 2, 2027, 2:00 PM IST)
     const NEET_2027_TARGET = new Date("2027-05-02T14:00:00+05:30").getTime();
 
     const PW_CATEGORIES = [
@@ -1737,12 +1712,22 @@
     function logToGoogleSheet(eventName, extra = {}) {
       if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes("PASTE_YOUR_APPS_SCRIPT")) return;
       const dev = getDeviceInfo();
+      const catObj = activeTest ? getCategoryById(getTestCategory(activeTest)) : null;
       const payload = {
         event: eventName,
         name: extra.name || candidateName || "—",
         testTitle: extra.testTitle || (activeTest ? activeTest.title : "—"),
+        category: extra.category || (catObj ? catObj.title : "—"),
+        theme: document.documentElement.getAttribute("data-theme") === "nta" ? "NTA White" : "Cyber Dark",
         score: extra.score !== undefined ? extra.score : "—",
         accuracy: extra.accuracy !== undefined ? extra.accuracy : "—",
+        correct: extra.correct !== undefined ? extra.correct : "—",
+        wrong: extra.wrong !== undefined ? extra.wrong : "—",
+        unattempted: extra.unattempted !== undefined ? extra.unattempted : "—",
+        physics: extra.physics !== undefined ? extra.physics : "—",
+        chemistry: extra.chemistry !== undefined ? extra.chemistry : "—",
+        botany: extra.botany !== undefined ? extra.botany : "—",
+        zoology: extra.zoology !== undefined ? extra.zoology : "—",
         timeUsed: extra.timeUsed || "—",
         deviceType: dev.deviceType,
         os: dev.os,
@@ -1773,7 +1758,7 @@
     let responses = [];
     let statuses = [];
     let timeSpent = [];
-    let eliminated = []; // per question: [bool, bool, bool, bool]
+    let eliminated = [];
     let questionMistakeTags = {};
     let activeSolFilter = "mistakes";
     let activeTagFilter = null;
@@ -2032,16 +2017,15 @@
     }
 
     function clearLocalHistory() {
-      if (confirm("Clear your local attempt history and best scores on this device?")) {
-        localStorage.removeItem(HISTORY_KEY);
-        localStorage.removeItem(BEST_KEY);
-        updateTopStreakUI();
-        openProgressModal();
-        renderCategoryHub();
-      }
+      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(BEST_KEY);
+      updateTopStreakUI();
+      openProgressModal();
+      renderCategoryHub();
+      showToast("Local history cleared");
     }
 
-    /* ================= AUTO-SORT TESTS (NEWEST DATE FIRST: 09 -> 08 -> 07...) ================= */
+    /* ================= AUTO-SORT TESTS (NEWEST DATE FIRST) ================= */
     function getTestDateMs(test) {
       const m = (test.title || "").match(/\((\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\)/);
       if (m) return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10)).getTime();
@@ -2091,7 +2075,6 @@
         const tag = e.target ? e.target.tagName : "";
         const inInput = tag === "INPUT" || tag === "TEXTAREA";
 
-        // Front-page search shortcut: '/' to focus, 'Esc' to clear
         if (!document.body.classList.contains("exam-active")) {
           if (e.key === "/" && !inInput && document.getElementById("hubScreen").style.display !== "none") {
             const gs = document.getElementById("globalTestSearch");
@@ -2127,7 +2110,7 @@
       checkSavedExam();
     }
 
-    /* ================= 1. FRONT PAGE: TWO-TIER GLASS HUB + 5 SURPRISE FEATURES ================= */
+    /* ================= 1. FRONT PAGE: TWO-TIER GLASS HUB ================= */
     function buildFolderCard(cat, allTests, bests) {
       const testsInCat = allTests.filter(t => getTestCategory(t) === cat.id);
       const count = testsInCat.length;
@@ -2176,7 +2159,6 @@
         <span class="pill">${IC_CHECK} <strong>${completedCount}/${allTests.length}</strong> Attempted</span>
       `;
 
-      // Row 1: PW Horizontal Columns
       const pwGrid = document.getElementById("pwCategoriesGrid");
       pwGrid.innerHTML = "";
       let pwTestCount = 0, pwQCount = 0;
@@ -2188,7 +2170,6 @@
       });
       document.getElementById("pwSectionCount").textContent = `${pwTestCount} ${pwTestCount === 1 ? "Test" : "Tests"} • ${pwQCount} Qs`;
 
-      // Row 2: Other Institutions Horizontal Columns
       const instGrid = document.getElementById("instCategoriesGrid");
       instGrid.innerHTML = "";
       let instTestCount = 0, instQCount = 0;
@@ -2205,7 +2186,6 @@
       renderTrendWidget();
     }
 
-    /* ---------- GLOBAL SEARCH BAR (TESTS + SERIES + SYLLABUS CHAPTERS) ---------- */
     function renderGlobalSearch() {
       const inp = document.getElementById("globalTestSearch");
       const query = (inp?.value || "").trim().toLowerCase();
@@ -2281,7 +2261,6 @@
       renderGlobalSearch();
     }
 
-    /* ---------- SURPRISE #1: SMART QUICK-LAUNCH STRIP ---------- */
     function quickLaunchNextUnattempted() {
       const allTests = window.NEET_TESTS || [];
       if (allTests.length === 0) { showToast("No tests loaded yet!"); return; }
@@ -2320,7 +2299,6 @@
       }
     }
 
-    /* ---------- SURPRISE #2: PINNED / WATCHLIST QUEUE ---------- */
     function renderPinnedStrip() {
       const strip = document.getElementById("pinnedStrip");
       const row = document.getElementById("pinnedCardsRow");
@@ -2344,7 +2322,7 @@
       countEl.textContent = `${pinnedItems.length} Pinned`;
       row.innerHTML = "";
 
-      pinnedItems.forEach(({ test, realIdx, key }) => {
+      pinnedItems.forEach(({ test, realIdx }) => {
         const cat = getCategoryById(getTestCategory(test));
         const card = document.createElement("div");
         card.className = "pinned-mini-card";
@@ -2363,7 +2341,6 @@
       });
     }
 
-    /* ---------- SURPRISE #3: TARGET SCORE & CUTOFF TRACKER ---------- */
     function getTargetGoal() {
       const v = parseInt(localStorage.getItem(GOAL_KEY) || "700", 10);
       return isNaN(v) ? 700 : Math.min(720, Math.max(100, v));
@@ -2415,7 +2392,6 @@
       if (customInp) customInp.value = [620, 660, 700].includes(target) ? "" : target;
     }
 
-    /* ---------- SURPRISE #4: MINI SCORE SPARKLINE & SUBJECT ACCURACY ---------- */
     function renderTrendWidget() {
       const hist = getHistory();
       const sparkEl = document.getElementById("sparklineContainer");
@@ -2462,7 +2438,6 @@
         `;
       }
 
-      // Subject accuracy aggregation
       const subTotals = { Physics: [], Chemistry: [], Biology: [] };
       hist.forEach(h => {
         if (h.subAcc) {
@@ -2492,7 +2467,6 @@
       }).join("");
     }
 
-    /* ---------- SURPRISE #5: 1-MINUTE DAILY WARMUP (QOTD) ---------- */
     let currentQotd = null;
     let qotdAnswered = false;
 
@@ -2516,7 +2490,6 @@
       if (isRandom) {
         pickIdx = Math.floor(Math.random() * pool.length);
       } else {
-        // Deterministic date-seeded hash (IST date) so all peers get the same daily warmup
         const istDay = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
         let hash = 0;
         for (let i = 0; i < istDay.length; i++) hash = ((hash * 31) + istDay.charCodeAt(i)) >>> 0;
@@ -2579,7 +2552,6 @@
       safeRenderMath(fb);
     }
 
-    /* ---------- SHARED TEST CARD BUILDER & SERIES SCREEN ---------- */
     function buildTestCard(test, realIdx, cat, bests, matchedSnippet = "") {
       const qCount = test.questions?.length || 0;
       const mins = test.durationMinutes || 180;
@@ -2832,12 +2804,12 @@
     }
 
     function discardSavedExam() {
-      if (confirm("Discard your saved unfinished test progress?")) {
-        clearSavedExam(); checkSavedExam();
-      }
+      clearSavedExam();
+      checkSavedExam();
+      showToast("Saved unfinished test discarded");
     }
 
-    /* ================= ROUGH SCRATCHPAD CANVAS (SURPRISE #3) ================= */
+    /* ================= ROUGH SCRATCHPAD CANVAS ================= */
     let roughCtx = null, isDrawing = false, penColor = "#22d3ee";
 
     function initRoughCanvas() {
@@ -2976,7 +2948,7 @@
 
     function startMistakesReattempt() {
       const mistakeQs = questions.filter((q, idx) => responses[idx] !== q.answer);
-      if (mistakeQs.length === 0) { alert("Zero mistakes! You got 100% correct!"); return; }
+      if (mistakeQs.length === 0) { showToast("🎉 Zero mistakes! You got 100% correct!"); return; }
       isMistakeReattempt = true;
       const baseTitle = activeTest.title.replace(" [Mistakes Re-attempt]", "");
       activeTest = {
@@ -3045,7 +3017,7 @@
         if (tickCounter % 5 === 0) persistExamState();
         if (totalSecondsLeft <= 0) {
           clearInterval(timerInterval);
-          alert("Time is up! Your test is being submitted automatically.");
+          showToast("⏰ Time is up! Submitting your test automatically...");
           finishExam();
         }
       }, 1000);
@@ -3147,7 +3119,6 @@
       persistExamState();
     }
 
-    /* Surprise #1: Option Elimination Strikethrough */
     function toggleEliminateOption(oIdx) {
       if (!eliminated[currentIdx]) eliminated[currentIdx] = [false, false, false, false];
       eliminated[currentIdx][oIdx] = !eliminated[currentIdx][oIdx];
@@ -3242,9 +3213,28 @@
       document.getElementById("paletteTotalAns").textContent = `Total: ${overallAns}/${questions.length}`;
     }
 
+    let submitArmTimer = null;
     function confirmSubmit() {
+      const btn = document.querySelector(".palette-footer .btn-danger");
       const answeredCount = responses.filter(r => r !== null).length;
-      if (confirm(`Submit test now?\nAnswered: ${answeredCount} / ${questions.length}\nUnattempted: ${questions.length - answeredCount}`)) {
+      if (btn && btn.dataset.armed === "1") {
+        clearTimeout(submitArmTimer);
+        btn.dataset.armed = "0";
+        btn.textContent = "Submit Test";
+        closeMobilePalette();
+        finishExam();
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = "1";
+        btn.textContent = `Confirm Submit (${answeredCount}/${questions.length})?`;
+        showToast(`Click Submit again to finish (${answeredCount}/${questions.length} answered)`);
+        clearTimeout(submitArmTimer);
+        submitArmTimer = setTimeout(() => {
+          btn.dataset.armed = "0";
+          btn.textContent = "Submit Test";
+        }, 4500);
+      } else {
         closeMobilePalette();
         finishExam();
       }
@@ -3340,8 +3330,15 @@
       logToGoogleSheet(isMistakeReattempt ? "Mistake Re-attempt Submitted" : "Test Submitted", {
         name: candidateName,
         testTitle: activeTest.title,
-        score: `${netScore}/${maxMarks}`,
+        score: netScore,
         accuracy: `${accuracy}%`,
+        correct: totalCorrect,
+        wrong: totalWrong,
+        unattempted: totalSkipped,
+        physics: `${subStats.Physics?.score ?? 0}/${(subStats.Physics?.total ?? 45) * 4}`,
+        chemistry: `${subStats.Chemistry?.score ?? 0}/${(subStats.Chemistry?.total ?? 45) * 4}`,
+        botany: `${subStats.Botany?.score ?? 0}/${(subStats.Botany?.total ?? 45) * 4}`,
+        zoology: `${subStats.Zoology?.score ?? 0}/${(subStats.Zoology?.total ?? 45) * 4}`,
         timeUsed: formatSec(totalTime)
       });
 
@@ -3355,7 +3352,6 @@
         <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.82rem;">NEGATIVE LOSS</div><div class="stat-val" style="color:#fb7185">-${totalWrong} Marks</div></div>
       `;
 
-      /* Surprise #2: Score Zone Meter + What-If Negative Marking Simulator */
       const pct = maxMarks > 0 ? Math.max(0, Math.min(100, Math.round((netScore / maxMarks) * 100))) : 0;
       let zoneLabel = "Building Momentum", zoneColor = "#fbbf24";
       if (pct >= 90) { zoneLabel = "🏆 AIIMS Top Rank Zone (90%+)"; zoneColor = "#4ade80"; }
@@ -3400,7 +3396,6 @@
 
       document.getElementById("mentorDiagnosis").innerHTML = `<strong>🩺 Post-Test Diagnosis:</strong><br><div style="margin-top:6px;">${mentorLines.join("<br>")}</div>`;
 
-      /* Visual Subject Progress Bars + Table */
       const barColors = { Physics: "#38bdf8", Chemistry: "#fbbf24", Botany: "#4ade80", Zoology: "#c084fc" };
       const barsEl = document.getElementById("subjectVisualBars");
       const tbody = document.getElementById("subjectTableBody");
@@ -3605,7 +3600,7 @@
       if (tagSummary) lines.push(`🏷️ *Mistakes:* ${tagSummary}`);
 
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
-        alert("Scorecard copied! Paste it directly in your Telegram group.");
+        showToast("📋 Scorecard copied! Paste it in your Telegram group.");
       });
     }
 
