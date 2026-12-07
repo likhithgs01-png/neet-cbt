@@ -511,15 +511,18 @@
     .hub-sec-count { font-size: 0.77rem; font-weight: 700; color: var(--text-secondary); }
 
     .categories-grid.pw-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
     .categories-grid.inst-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
+    .pw-grid .glass-card,
     .inst-grid .glass-card { padding: 18px; }
+    .pw-grid .cat-title,
     .inst-grid .cat-title { font-size: 1.12rem; }
+    .pw-grid .cat-desc,
     .inst-grid .cat-desc { min-height: 38px; font-size: 0.81rem; margin-bottom: 14px; }
 
     /* ================= PERFORMANCE & DAILY WARMUP DECK ================= */
@@ -633,6 +636,7 @@
     .bmd-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 1024px) {
+      .categories-grid.pw-grid,
       .categories-grid.inst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 860px) {
@@ -1160,7 +1164,7 @@
             <span class="hub-sec-pill pw-pill">PW Official</span>
             <div>
               <div class="hub-sec-title">Physics Wallah (PW) Test Series</div>
-              <div class="hub-sec-sub">RTS Phase 1, RTS Phase 2 &amp; All India Test Series (AITS)</div>
+              <div class="hub-sec-sub">RTS Phase 1, RTS Phase 2, PW AITS &amp; PW Reality Check</div>
             </div>
           </div>
           <span class="hub-sec-count" id="pwSectionCount"></span>
@@ -1591,6 +1595,17 @@
         btnClass: "btn-glass-amber",
         glowBg: "linear-gradient(90deg, #f59e0b, #f97316)",
         desc: "Physics Wallah All India Test Series — NEET 2027 Dropper Papers"
+      },
+      {
+        id: "pw-reality-check",
+        group: "pw",
+        title: "PW Reality Check",
+        short: "RC",
+        cardClass: "cat-al",
+        badgeClass: "cb-al",
+        btnClass: "btn-glass-indigo",
+        glowBg: "linear-gradient(90deg, #6366f1, #3b82f6)",
+        desc: "Physics Wallah NEET Reality Check — Dropper NEET 2027 Papers"
       }
     ];
 
@@ -1799,10 +1814,12 @@
     function getTestCategory(test) {
       const rawCat = (test.category || "").trim().toLowerCase();
       if (rawCat === "aits" || rawCat === "pw-aits") return "pw-aits";
+      if (rawCat === "pw-reality-check" || rawCat === "reality-check") return "pw-reality-check";
       if (rawCat === "rts-phase-1" || rawCat === "rts-phase-2") return rawCat;
       if (rawCat && rawCat !== "other") return rawCat;
 
       const text = ((test.id || "") + " " + (test.title || "") + " " + (test.institution || "")).toLowerCase();
+      if (text.includes("reality check") || text.includes("reality-check")) return "pw-reality-check";
       if (text.includes("aits") || text.includes("all india test series")) return "pw-aits";
       if (text.includes("phase 2") || text.includes("phase-2") || text.includes("p2")) return "rts-phase-2";
       if (text.includes("real test series") || text.includes("nrts") || text.includes("rts")) return "rts-phase-1";
@@ -1822,6 +1839,7 @@
 
     function getAllCategories(allTests = window.NEET_TESTS || []) {
       const knownIds = new Set([...PW_CATEGORIES, ...BASE_INST_CATEGORIES].map(c => c.id));
+      const dynamicPwCats = [];
       const dynamicInstCats = [];
       let themeIdx = 0;
 
@@ -1833,9 +1851,11 @@
           const shortCode = title.replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "NEW";
           const th = DYNAMIC_THEMES[themeIdx % DYNAMIC_THEMES.length];
           themeIdx++;
-          dynamicInstCats.push({
+          const isPwSeries = cid.startsWith("pw-") || title.toLowerCase().startsWith("pw ");
+          const targetArr = isPwSeries ? dynamicPwCats : dynamicInstCats;
+          targetArr.push({
             id: cid,
-            group: "inst",
+            group: isPwSeries ? "pw" : "inst",
             title,
             short: shortCode,
             cardClass: th.cardClass,
@@ -1847,10 +1867,11 @@
         }
       });
 
+      const pwCats = [...PW_CATEGORIES, ...dynamicPwCats];
       const baseWithoutOther = BASE_INST_CATEGORIES.filter(c => c.id !== "other");
       const otherCat = BASE_INST_CATEGORIES.find(c => c.id === "other");
       const instCats = [...baseWithoutOther, ...dynamicInstCats, otherCat];
-      return { pwCats: PW_CATEGORIES, instCats, allCats: [...PW_CATEGORIES, ...instCats] };
+      return { pwCats, instCats, allCats: [...pwCats, ...instCats] };
     }
 
     function getCategoryById(catId) {
