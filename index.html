@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BishwasMedDiaries — NEET CBT Practice Portal</title>
+  <title>NEET CBT Practice Portal — NEET 2027</title>
   <!-- KaTeX for crisp Physics & Chemistry formulas -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -1151,13 +1151,7 @@
     <div class="hero-glass">
       <div class="hero-left">
         <div class="hero-brand-row">
-          <div class="corner-brand-box">
-            <img src="logo.jpg" alt="BishwasMedDiaries" class="corner-logo-jpg" onerror="this.style.display='none';" />
-            <div>
-              <div class="corner-brand-name">BishwasMedDiaries</div>
-              <div class="corner-brand-tag">NEET 2027 Practice Hub</div>
-            </div>
-          </div>
+          <span class="hub-sec-pill pw-pill">NEET 2027 Practice Hub</span>
         </div>
         <div class="hub-title">Choose a Test Series</div>
         <div class="hub-sub">Browse Physics Wallah &amp; other institution test series, search by chapter, or jump straight into a mock.</div>
@@ -1577,7 +1571,7 @@
       <aside class="palette-pane" id="palettePane">
         <div class="candidate-strip">
           <div class="cand-left">
-            <div class="avatar" id="avatarInitial">B</div>
+            <div class="avatar" id="avatarInitial">N</div>
             <div>
               <div style="font-weight:700;" id="displayCandidateName">NEET Aspirant</div>
               <div style="font-size:0.73rem; color:var(--text-secondary);" id="examModeSub">NEET CBT Mode</div>
@@ -1620,7 +1614,7 @@
       <div class="no-print" style="display:flex; gap:9px; flex-wrap:wrap;">
         <button class="btn btn-warning" id="reattemptMistakesBtn" onclick="startMistakesReattempt()">🔁 Re-attempt Mistakes</button>
         <button class="btn btn-primary" onclick="downloadMistakePDF()">📄 Save Mistake Book PDF</button>
-        <button class="btn btn-success" onclick="copyTelegramSummary()">📋 Copy Score for Telegram</button>
+        <button class="btn btn-success" onclick="copyTelegramSummary()">📋 Copy Scorecard</button>
         <button class="btn btn-outline" onclick="location.reload()">↻ Back to Test Hub</button>
       </div>
     </div>
@@ -3526,7 +3520,7 @@
       });
 
       document.getElementById("resHeaderTitle").textContent = `${candidateName} — ${activeTest.title}`;
-      document.getElementById("resSubTitle").textContent = `BishwasMedDiaries • ${new Date().toLocaleDateString('en-IN')} • Time Used: ${formatSec(totalTime)}`;
+      document.getElementById("resSubTitle").textContent = `NEET CBT Practice Portal • ${new Date().toLocaleDateString('en-IN')} • Time Used: ${formatSec(totalTime)}`;
 
       document.getElementById("scoreHeroCards").innerHTML = `
         <div class="stat-card"><div style="color:var(--text-secondary);font-size:0.82rem;">NET SCORE</div><div class="stat-val" style="color:#22d3ee">${netScore} <span style="font-size:1rem;color:var(--text-secondary)">/ ${maxMarks}</span></div></div>
@@ -3776,7 +3770,7 @@
         .join(" | ");
 
       const lines = [
-        `📊 *BishwasMedDiaries — NEET CBT Scorecard*`,
+        `📊 *NEET CBT Scorecard*`,
         `👤 *Name:* ${candidateName}`,
         `📝 *Test:* ${activeTest.title}`,
         `🏆 *Score:* *${netScore} / ${maxMarks}* (${accuracy}% Accuracy)`,
@@ -3788,7 +3782,7 @@
       if (tagSummary) lines.push(`🏷️ *Mistakes:* ${tagSummary}`);
 
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
-        alert("Scorecard copied! Paste it directly in your Telegram group.");
+        alert("Scorecard copied! You can paste and share it anywhere.");
       });
     }
 
